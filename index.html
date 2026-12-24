@@ -203,6 +203,8 @@ $('form').addEventListener('submit', e => {
   location.href = 'mailto:chris@turnerjonesmgmt.com?subject=' + encodeURIComponent('Website: ' + v('f-topic')) + '&body=' + encodeURIComponent(body);
 });
 }
+/* Counts a visit: one number per day, nothing about the visitor. */
+fetch('https://uqkycimmzuooavqpkzho.supabase.co/rest/v1/rpc/card_site_visit', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json', apikey:'sb_publishable_qhoLJb5qPeJuD41IHe5RPQ_vJ41Vblz'}, body:'{}'}).catch(() => {});
 </script>
 </body>
 </html>
