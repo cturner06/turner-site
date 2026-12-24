@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Turner Jones admin</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="../image/icon-192.png">
+<link rel="apple-touch-icon" href="../image/admin-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TJ Admin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1620;--panel:#18212D;--chip:#1D2836;--line:#2A394B;--text:#F2EDE4;--mute:#A9B6C4;--acc:#E0B15C;--accink:#14100A;--bad:#F09A8A}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.35 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2{font-family:"Space Grotesk",Inter,system-ui,sans-serif;margin:0}
+h1{font-size:24px;line-height:1.15}h2{font-size:15px}
+a{color:var(--acc)}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{max-width:460px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.mute{color:var(--mute)}.small{font-size:12px}.err{color:var(--bad);font-size:12px;min-height:16px}
+.center{padding:64px 20px;display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:center}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--text)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.btn.out{background:transparent;border-color:var(--acc);color:var(--acc)}
+.btn.sm{min-height:36px;padding:0 10px;font-size:12px}
+.btn.danger{border-color:var(--bad);color:var(--bad);background:transparent}
+.btn:disabled{opacity:.55;cursor:default}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row{display:flex;gap:8px;align-items:center}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}
+.col{display:flex;flex-direction:column;gap:8px}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=search],input[type=date],select,textarea{width:100%;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel);padding:6px 10px;color:var(--text)}
+textarea{min-height:64px;resize:vertical}
+input[type=color]{width:44px;height:40px;padding:2px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--chip);color:#C9D4E0;border:1px solid transparent}
+button.chip{cursor:pointer;min-height:32px}button.chip.on{background:var(--acc);color:var(--accink);font-weight:600}
+.sec{padding:12px 16px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--chip)}
+/* owner */
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px}
+.main{flex:1;padding-bottom:64px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#131B26;border-top:1px solid var(--chip);padding-bottom:env(safe-area-inset-bottom)}
+.nav div{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.nav button{min-height:52px;background:none;border:0;font-size:12px;font-weight:600;color:var(--mute);cursor:pointer}
+.nav button.on{color:var(--acc)}
+.tile{position:relative;height:72px;border-radius:10px;border:1px dashed var(--line);background:var(--panel) center/cover no-repeat;display:flex;align-items:flex-end;justify-content:center;font-size:11px;color:var(--mute);overflow:hidden;cursor:pointer}
+.tile span{background:rgba(15,22,32,.8);padding:2px 6px;border-radius:6px 6px 0 0}
+.tile input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.lrow{display:grid;grid-template-columns:96px 1fr;gap:6px;padding:8px;border-radius:10px;background:var(--panel)}
+.lrow .full{grid-column:1/-1}
+.tick{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);min-height:32px}
+.crow{display:flex;align-items:center;gap:8px;min-height:52px;padding:5px 0;border-bottom:1px solid var(--chip);cursor:pointer}
+.crow .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .m{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ico{width:40px;height:40px;border-radius:10px;background:var(--panel);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ico svg{stroke:var(--acc)}
+.dot{width:8px;height:8px;border-radius:50%;background:#5FD3B0;flex-shrink:0}
+.st{font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.st.lead{background:#3A2E12;color:#F0CB85}.st.active{background:#12303A;color:#8FD3E8}.st.contract{background:#2B2145;color:#C9B6F5}
+.st.tj-cold{background:#16304A;color:#9CCBF5}.st.tj-warm{background:#3F2F10;color:#F5CB7A}.st.tj-hot{background:#4A1D18;color:#F9B0A3}
+.st.closed{background:#17341F;color:#9BD9AC}.st.past{background:#33261F;color:#E5B89C}.st.network{background:#1D2836;color:#C9D4E0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stat{background:var(--panel);border-radius:10px;padding:8px;text-align:center}.stat b{display:block;font:700 20px "Space Grotesk",sans-serif}
+.stat span{font-size:11px;color:var(--mute)}
+.bar{height:8px;border-radius:4px;background:var(--acc);min-width:2px}
+.kv{display:flex;align-items:center;gap:8px;font-size:13px;min-height:28px}.kv .k{width:92px;flex-shrink:0;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kv .v{width:28px;text-align:right;flex-shrink:0}
+/* sheet + toast */
+#sheet{position:fixed;inset:0;background:rgba(5,8,12,.7);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+#sheet[hidden],#toast[hidden]{display:none}
+#sheet .box{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#F2EDE4;color:#14100A;padding:8px 14px;border-radius:999px;font-weight:600;font-size:13px;z-index:30;max-width:90vw;text-align:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sig{background:#fff;border-radius:8px;padding:10px;overflow:auto}
+/* build 10: sign-in screen */
+.authwrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px 20px;text-align:center;border-top:4px solid var(--acc)}
+.authlogo{width:76px;height:76px;border-radius:20px;background:#0A1018;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.authbox{width:100%;max-width:340px;display:flex;flex-direction:column;gap:8px;padding:16px;margin:10px 0 6px;border-radius:14px;background:var(--panel);border:1px solid var(--line);text-align:left}
+.authbox input{background:var(--bg)}.authbox .btn{width:100%}
+.or{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:11px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.lnk{background:none;border:0;color:var(--acc);font-weight:600;font-size:13px;cursor:pointer;min-height:32px;padding:0}
+/* build 14: campaign ticks */
+.ckc{display:inline-flex;align-items:center;gap:5px;min-height:28px;cursor:pointer}.ckc input{margin:0;accent-color:var(--acc)}.ckc:has(input:checked){border-color:var(--acc)}
+.fcard{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:10px;background:var(--panel)}
+/* build 16: admin side */
+.own .main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.nav{z-index:10}.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;padding:0;position:relative}
+.nav svg{stroke:currentColor}.nav i{position:absolute;top:4px;left:calc(50% + 7px);min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--acc);color:var(--accink);font:700 10px/16px Inter,sans-serif}
+.li{display:flex;align-items:center;gap:8px;min-height:46px;padding:4px 0;border-bottom:1px solid var(--chip)}
+.li .t{display:flex;align-items:center;gap:6px;min-width:0}.li .t b{font-weight:600}
+.li .m{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.li .m.full{white-space:normal}
+.li button.grow{background:none;border:0;padding:0;text-align:left;cursor:pointer;min-height:38px}
+.li .at{font-size:11px;color:var(--mute);white-space:nowrap}
+.day{width:38px;height:38px;border-radius:9px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;color:var(--mute);line-height:1.15}.day b{font-size:14px;color:var(--text)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.four>*{flex-direction:column;gap:3px;font-size:12px;min-height:54px;padding:0}.four svg{stroke:var(--acc)}
+.own .btn{font-size:13px}.own button.chip.big{min-height:36px;padding:0 12px}
+.lbl{display:flex;align-items:center;gap:8px;flex:1;min-width:0;cursor:pointer}
+/* build 8: compact owner screens */
+.own{font-size:13px}
+.own .top{padding:8px 12px 6px;gap:6px;justify-content:flex-start}.own .top h1{font-size:17px}.own .top select{width:auto;max-width:150px}
+.seg{display:flex;gap:2px;padding:3px;margin:0 12px 4px;border-radius:10px;background:var(--panel)}
+.pvhome .pc{min-height:0}.x.star{color:var(--mute)}.x.star.on{color:var(--acc);border-color:var(--acc)}
+.seg button{flex:1 1 auto;white-space:nowrap;min-height:30px;border:0;border-radius:8px;background:none;color:#C9D4E0;font-size:11px;font-weight:600;cursor:pointer;padding:0 2px}.seg button.on{background:var(--acc);color:var(--accink)}
+.own .sec{padding:8px 12px;gap:6px}
+.own h2{font:700 11px Inter,system-ui,sans-serif;color:var(--acc);letter-spacing:.05em;text-transform:uppercase}
+.own input[type=text],.own input[type=email],.own input[type=tel],.own input[type=search],.own input[type=date],.own select,.own textarea{min-height:30px;padding:3px 8px;font-size:13px;border-radius:7px}
+.own textarea{min-height:30px}.own input[type=color]{width:30px;height:28px;padding:1px}
+.own .btn.sm{min-height:28px;padding:0 9px;font-size:12px;border-radius:7px}
+.own .chip{padding:2px 9px;font-size:12px}.own button.chip{min-height:26px}.own .chips{gap:4px}
+.own label.f{gap:1px;font-size:11px}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.x{min-width:28px;height:28px;padding:0 6px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--bad);font-size:15px;line-height:1;cursor:pointer;flex-shrink:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.frow{display:grid;grid-template-columns:76px 1fr;gap:6px;align-items:center;font-size:12px;color:var(--mute)}
+.irow{display:grid;grid-template-columns:104px 1fr auto auto;gap:4px;align-items:center}
+.cnote{grid-column:1/-1;margin:-2px 0 2px;text-align:right}.frow3{grid-template-columns:76px 1fr auto}
+.own .btn.sm.cb{min-width:38px;padding:0 5px}.own .btn.sm.cb.part{border-color:var(--acc);color:var(--acc)}
+.qrow{display:grid;grid-template-columns:32px 1fr 76px auto;gap:4px;align-items:center}.qrow .full{grid-column:2/-1}
+.srow{display:flex;align-items:center;gap:6px;min-height:28px;border-bottom:1px solid var(--chip);font-size:12px}
+.colh,.swc{width:44px;flex-shrink:0;display:flex;justify-content:center;text-align:center;font-size:9px;line-height:1.1;color:var(--mute)}
+.sw{appearance:none;-webkit-appearance:none;width:32px;height:18px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;flex-shrink:0}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#8C9AAA}
+.sw:checked{background:var(--acc)}.sw:checked::after{left:16px;background:var(--accink)}
+.cardrow{display:grid;grid-template-columns:26px 1fr auto;column-gap:8px;row-gap:1px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--panel)}
+.cardrow .cthumb{grid-row:1/3}.cardrow .cbtn{display:flex;gap:4px;justify-content:flex-end}
+.cthumb{width:26px;height:38px;flex-shrink:0;border-radius:5px;border:1px solid var(--line);display:flex;justify-content:center;padding-top:6px}.cthumb span{width:12px;height:12px;border-radius:50%}
+.orow{display:grid;grid-template-columns:84px 1fr;gap:6px;align-items:center;font-size:12px;color:var(--mute)}
+.dprev{position:relative;border-bottom:1px solid var(--chip)}.dprev .pc h1{font-size:20px}
+.dbtns{position:absolute;top:6px;right:6px;display:flex;gap:4px}.dbtns .btn{background:rgba(15,22,32,.85);color:#F2EDE4;border-color:#2A394B}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pth{position:relative;aspect-ratio:1/1;border-radius:8px;border:2px solid transparent;background:var(--panel) center/cover no-repeat;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;color:var(--mute);font-size:12px;padding:0}
+.pth.logo{background-color:#fff;background-size:contain}.pth.banner{aspect-ratio:2/1;grid-column:span 2}.pth.add{border:1px dashed var(--line)}.pth.on{border-color:var(--acc)}
+.pth input{position:absolute;inset:0;opacity:0;cursor:pointer}.pth .x{position:absolute;top:2px;right:2px;background:rgba(15,22,32,.85)}
+.swatch{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}.swatch.on{border-color:var(--text)}
+/* website admin: the website's own colors, and bigger targets */
+:root{--bg:#FFFFFF;--panel:#F4F4F6;--chip:#E3E5E9;--line:#C9CCD2;--text:#111111;--mute:#3B404A;--acc:#B09552;--accink:#111111;--deep:#6B5719;--bad:#A3271B}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a,.lnk,.own h2,.nav button.on,.btn.out{color:var(--deep)}.btn.out{border-color:var(--deep)}
+.btn{background:#fff;border-radius:4px;color:var(--text)}.ico{background:#fff;border:1px solid var(--line);border-radius:4px;width:44px;height:44px}.ico svg,.four svg{stroke:var(--deep)}
+.own .btn.sm{min-height:44px;padding:0 13px;font-size:13px;border-radius:4px}.own{font-size:14px}.own .top{padding:14px 16px 8px;gap:8px}.own .top h1{font-size:24px}.own .sec{padding:10px 16px;gap:8px}
+.own h2{font:600 15px "Space Grotesk",Inter,sans-serif;letter-spacing:0;text-transform:none}
+.chip{color:var(--text)}.own .chip{font-size:13px}.own button.chip,.own button.chip.big{min-height:44px;padding:0 14px}.own .chips{gap:6px}.own .ckc{min-height:36px}
+.nav{background:#fff;border-top-color:var(--line)}.nav button{min-height:56px;border-top:3px solid transparent}.nav button.on{border-top-color:var(--acc);color:var(--text)}.nav button.on svg{stroke:var(--deep)}
+.li{min-height:58px;border-bottom-color:var(--line)}.li button.grow{min-height:48px}.li .at{font-size:12px}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=search],input[type=date],input[type=datetime-local],select,textarea{background:#fff!important;border-color:#8A8F99!important}
+.own input[type=text],.own input[type=email],.own input[type=tel],.own input[type=search],.own input[type=date],.own select,.own textarea,#sheet input,#sheet select,#sheet textarea{min-height:46px;font-size:16px;padding:8px 12px;border-radius:4px}
+.sw,.own .sw{width:48px;height:28px;background:#8A8F99}.sw::after{width:22px;height:22px;top:3px;left:3px;background:#fff}.sw:checked::after{left:23px;background:#fff}.sw:checked{background:var(--deep)}
+#sheet{background:rgba(17,17,17,.55)}#toast{background:#111;color:#fff;border-radius:4px;border:0}
+.authwrap{border-top-color:var(--acc);text-align:left}.authwrap>*{width:100%;max-width:340px}.authbox{background:none;border:0;padding:0;margin:6px 0}.authbox .btn{min-height:48px}
+.st{border-radius:4px}.st.lead,.st.web{background:#F3ECDB;color:#5A4814}.st.active{background:#DCEEF5;color:#0F4A60}.st.contract{background:#E9E3FA;color:#43307F}.st.tj-cold{background:#DEEBFA;color:#174A7C}.st.tj-warm{background:#FBE9C6;color:#6A4400}.st.tj-hot{background:#FADDD8;color:#8A1F12}
+.st.closed{background:#DDF1E2;color:#1B5A2D}.st.past{background:#F1E4DC;color:#6B3E22}.st.network{background:#E8E9ED;color:#333842}
+.x{min-width:44px;height:44px;border-radius:4px}.fcard,.stat{border-radius:6px}.day{width:44px;height:44px;border-radius:4px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border-radius:6px;padding:12px 0;margin:4px 16px 0;text-align:center}.strip b{display:block;font:700 24px "Space Grotesk",sans-serif}.strip span{font-size:12px;color:var(--mute)}
+.msg{background:var(--panel);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}.msg p{margin:0;white-space:pre-line;line-height:1.5;color:var(--mute)}
+.own label.w{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--text)}.own label.w textarea{line-height:1.45;font-weight:400}.own label.w input{font-weight:400}
+.pv{border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;overflow-wrap:anywhere}.pv.dark{background:#111;color:#fff;border-color:#111}.pv p{margin:0;font-size:14px;line-height:1.5}
+.pv .h{font:700 24px/1.15 "Space Grotesk",sans-serif}.pv .b{background:var(--acc);color:#111;border-radius:4px;padding:10px 16px;font-weight:600;font-size:13px}
+[hidden]{display:none!important}#df .two{grid-template-columns:1fr}
+</style>
+</head>
+<body>
+<div id="app"><div class="center mute">Loading…</div></div>
+<div id="sheet" hidden></div>
+<div id="toast" hidden role="status"></div>
+<script>
+'use strict';
+/* Website admin. Built from Digital Card build 16 by make_admin.py: change the CRM there, and the website screens in admin-extra.js. */
+const BUILD = 1;
+const APP_NAME = 'Turner Jones admin';
+const CARD = 'https://card.turnerjonesmgmt.com/';
+const SUPABASE_URL = 'https://uqkycimmzuooavqpkzho.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_qhoLJb5qPeJuD41IHe5RPQ_vJ41Vblz';
+const SB_SRC = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js';
+const STAGES = [['lead','Lead'],['active','Active'],['contract','Contract'],['closed','Closed'],['past','Past client'],['network','Network']];
+/* build 14: lead level and campaigns are tags. In BoldTrail, each tag starts the Smart Campaign of the same name. */
+const LEVELS = [['tj-cold','Cold'],['tj-warm','Warm'],['tj-hot','Hot']];
+const CAMPAIGNS = [['tj-news','Marketing'],['tj-pastclient','Past client'],['tj-survey','Survey'],['tj-update','Contact update'],['tj-wishlist','Wish list']];
+const TJ = new Set(LEVELS.concat(CAMPAIGNS).map(x => x[0]));
+const levelOf = c => LEVELS.find(l => (c.tags || []).includes(l[0]));
+const FORMS = {wish:'Home wish list', update:'Contact update', survey:'Survey'};
+/* ---------------- helpers ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const app = $('#app'), sheetEl = $('#sheet'), toastEl = $('#toast');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const digits = v => String(v || '').replace(/[^0-9+]/g, '');
+const stageName = s => (STAGES.find(x => x[0] === s) || [s, s])[1];
+function href(kind, v){
+  v = String(v || '').trim(); if(!v) return '#';
+  if(kind === 'call') return 'tel:' + digits(v);
+  if(kind === 'text') return 'sms:' + digits(v);
+  if(kind === 'email') return 'mailto:' + encodeURIComponent(v).replace(/%40/g, '@');
+  return /^https?:\/\//i.test(v) ? v : 'https://' + v.replace(/^[\/:]+/, '');
+}
+function fmtDate(d){ if(!d) return ''; const x = new Date(String(d).length === 10 ? d + 'T12:00:00' : d); if(isNaN(x)) return ''; const o = {month:'short', day:'numeric'}; if(x.getFullYear() !== new Date().getFullYear()) o.year = 'numeric'; return x.toLocaleDateString(undefined, o); }
+const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+let toastTimer; function toast(m){ toastEl.textContent = m; toastEl.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.hidden = true, 2600); }
+function openSheet(html){ sheetEl.innerHTML = `<div class="box" role="dialog" aria-modal="true">${html}</div>`; sheetEl.hidden = false; }
+function closeSheet(){ sheetEl.hidden = true; sheetEl.innerHTML = ''; delete sheetEl.dataset.lock; }
+sheetEl.addEventListener('click', e => { if(e.target === sheetEl && !sheetEl.dataset.lock) closeSheet(); });
+function loadScript(src){ return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load a required file. Check your connection.')); document.head.appendChild(s); }); }
+const ICON = {
+  booking:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  text:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  today:'<path d="M4 11l8-7 8 7v9H4z"/>',
+  people:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 5a4 4 0 0 1 0 7M19 15c2 1 3 3 3 6"/>',
+  clients:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  control:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  note:'<path d="M5 3h10l4 4v14H5zM9 12h6M9 16h6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'
+};
+const svg = (k, n = 20) => `<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k] || ICON.web}</svg>`;
+/* =====================================================================
+   PUBLIC CARD  (no sign-in; talks to three public functions only)
+   ===================================================================== */
+/* build 13: BoldTrail. The edge function card-boldtrail holds the token and does the work; this only says "someone just left their info". */
+const btCall = (op, token, keepalive, quick) => fetch(`${SUPABASE_URL}/functions/v1/site-boldtrail`, {method:'POST', keepalive: !!keepalive,
+  headers:{'Content-Type':'application/json', apikey: SUPABASE_KEY, Authorization:'Bearer ' + (token || SUPABASE_KEY)}, body: JSON.stringify({op, quick: !!quick})});
+/* build 12: Google Wallet. The edge function card-wallet signs the pass; no key lives in this page.
+   WALLET_PUBLIC stays false until Google grants publishing access (before that only test accounts can save a pass). */
+/* =====================================================================
+   OWNER APP  (sign-in follows "09 Standard – Sign-in & Access")
+   ===================================================================== */
+let sb = null;
+const S = {user:null, people:null, items:[], photos:[], cards:[], contacts:[], forms:[], cur:null, tab:'today', person:null, inq:null, inqs:[], web:{}, page:null, draft:{}, words:null, af:'all', act:[], ports:[], dates:[], pset:null, alerts:null, site:[], cviews:0, boss:false, crm:'contacts', stage:'all', q:'', days:7, bt:null, btl:{}, btBusy:false};
+const RECOVERY = /type=recovery/.test(location.hash);
+/* Shared sign-in across the family apps: the session lives in a cookie on .turnerjonesmgmt.com.
+   Copied from To-Do (build 43). Do not change the adapter or the 'tp-auth' key. */
+const COOKIE_DOMAIN='turnerjonesmgmt.com';
+const useCookie=location.protocol==='https:'&&location.hostname.endsWith(COOKIE_DOMAIN);
+function slimSession(v){
+  try{ const s=JSON.parse(v); if(!s||!s.access_token) return v; const u=s.user||{};
+    return JSON.stringify({access_token:s.access_token,refresh_token:s.refresh_token,token_type:s.token_type||'bearer',expires_in:s.expires_in,expires_at:s.expires_at,
+      user:{id:u.id,email:u.email,aud:u.aud||'authenticated',role:u.role||'authenticated',app_metadata:u.app_metadata||{},user_metadata:{},created_at:u.created_at||''}});
+  }catch{ return v; }
+}
+function readCookie(k){ const m=document.cookie.match(new RegExp('(?:^|; )'+k.replace(/[.$?*|{}()\[\]\\\/+^]/g,'\\$&')+'=([^;]*)')); return m?decodeURIComponent(m[1]):null; }
+const cookieStorage={
+  getItem:k=>{ const c=readCookie(k); if(c) return c; try{ return localStorage.getItem(k); }catch{ return null; } },
+  setItem:(k,v)=>{ document.cookie=k+'='+encodeURIComponent(slimSession(v))+'; Domain=.'+COOKIE_DOMAIN+'; Path=/; Max-Age=31536000; Secure; SameSite=Lax'; try{ localStorage.setItem(k,v); }catch{} },
+  removeItem:k=>{ document.cookie=k+'=; Domain=.'+COOKIE_DOMAIN+'; Path=/; Max-Age=0; Secure; SameSite=Lax'; try{ localStorage.removeItem(k); }catch{} }
+};
+
+async function ownerBoot(){
+  try{ await loadScript(SB_SRC); }catch(e){ app.innerHTML = `<div class="center"><h1>${APP_NAME}</h1><p>${esc(e.message)}</p><button class="btn" id="retry">Try again</button></div>`; $('#retry').onclick = () => location.reload(); return; }
+  sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, useCookie?{auth:{storage:cookieStorage,storageKey:'tp-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}:undefined);
+  let recovering = RECOVERY;
+  sb.auth.onAuthStateChange(ev => { if(ev === 'PASSWORD_RECOVERY' && !recovering){ recovering = true; setTimeout(recoveryScreen, 0); } });
+  const {data:{session}} = await sb.auth.getSession();
+  if(RECOVERY) return recoveryScreen();
+  if(recovering) return;
+  if(!session) return authScreen();
+  S.user = session.user; start();
+}
+function passwordBox(title, onDone, cancel){
+  return {html: `<h2>${esc(title)}</h2><p class="mute small" style="margin:0">Same login for every family app.</p>
+    <label class="f">New password<input type="password" id="np1" autocomplete="new-password"></label>
+    <label class="f">Type it again<input type="password" id="np2" autocomplete="new-password"></label>
+    <div class="err" id="nperr" role="alert"></div>
+    <div class="two">${cancel ? '<button class="btn" id="npcancel">Cancel</button>' : '<span></span>'}<button class="btn pri" id="npsave">Save password</button></div>`,
+  wire(){ if(cancel) $('#npcancel').onclick = closeSheet;
+    $('#npsave').onclick = async () => { const a = $('#np1').value, b = $('#np2').value, er = $('#nperr');
+      if(a.length < 8){ er.textContent = 'Use 8 or more characters.'; return; } if(a !== b){ er.textContent = 'The two passwords do not match.'; return; }
+      const {error} = await sb.auth.updateUser({password: a}); if(error){ er.textContent = error.message; return; } onDone(); }; }};
+}
+function recoveryScreen(){
+  const box = passwordBox('Set new password', async () => { history.replaceState(null, '', location.pathname); const {data:{session}} = await sb.auth.getSession(); if(session){ S.user = session.user; toast('Password saved'); start(); } else authScreen('Password saved. Sign in.'); }, false);
+  app.innerHTML = `<div class="center" style="text-align:left">${box.html}</div>`; box.wire();
+}
+async function signOutLocal(){ await sb.auth.signOut({scope:'local'}); S.user = null; authScreen(); }
+const need = r => { if(r.error) throw r.error; return r.data; };
+/* Card types are starting points only. Anything can be changed on the card afterwards. */
+const cardName = id => { const c = S.cards.find(x => x.id === id); return c ? c.name : ''; };
+const main = () => $('#crmmain') || $('#main');
+/* build 13: the database hands back 1,000 rows at a time, so read on until there are no more. */
+async function allRows(q){ const out = []; for(let i = 0;; i += 1000){ const d = need(await q().range(i, i + 999)); out.push(...d); if(d.length < 1000) return out; } }
+const readContacts = () => allRows(() => sb.from('card_contacts').select('*').eq('owner_id', S.user.id).order('met_at', {ascending:false}).order('id'));
+async function loadContacts(){ S.contacts = await readContacts(); }
+/* build 13: BoldTrail status. Quietly does nothing until the database side is installed. */
+async function loadBt(){
+  const [s, l] = await Promise.all([sb.from('card_bt_settings').select('*').eq('owner_id', S.user.id).maybeSingle(),
+    allRows(() => sb.from('card_bt_links').select('contact_id,bt_id,state,err').eq('owner_id', S.user.id).order('id')).catch(() => [])]);
+  S.bt = s.error || !s.data || !s.data.enabled ? null : s.data; S.btl = {};
+  if(S.bt) l.forEach(x => { if(x.contact_id) S.btl[x.contact_id] = x; });
+}
+function btLine(){
+  if(!S.bt) return '';
+  const t = S.bt.last_run ? new Date(S.bt.last_run).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) : '', e = S.bt.last_error;
+  return `<div class="row" id="btline"><span class="grow small ${e && !S.btBusy ? 'err' : 'mute'}">BoldTrail: ${S.btBusy ? 'syncing…' : e ? esc(e) : t ? 'synced ' + esc(t) : 'not synced yet'}</span><button class="btn sm" data-act="btsync" ${S.btBusy ? 'disabled' : ''}>Sync</button></div>`;
+}
+function btTag(id){ const l = S.btl[id]; if(!S.bt || !l) return ''; return l.state === 'error' ? ` · <span class="err">BoldTrail: ${esc(l.err)}</span>` : l.bt_id ? ' · in BoldTrail' : ''; }
+let btAgain = false;
+async function btSync(manual, quick){ // quick: send what was just saved, skip reading BoldTrail back
+  if(!S.bt) return; if(S.btBusy){ btAgain = true; return; }
+  S.btBusy = true; const paint = () => { const el = $('#btline'); if(el) el.outerHTML = btLine(); }; paint();
+  let msg = '';
+  try{
+    let more = true;
+    for(let n = 0; more && n < 20; n++){
+      const {data} = await sb.auth.getSession(), r = await btCall('sync', data.session && data.session.access_token, false, quick), j = await r.json().catch(() => ({}));
+      if(!r.ok) throw new Error(j.error || 'BoldTrail sync failed'); more = !!j.more && j.sent > 0;
+    }
+    msg = 'BoldTrail is up to date';
+  }catch(e){ msg = e.message; }
+  try{ await Promise.all([loadContacts(), loadBt()]); }catch{}
+  S.btBusy = false; paint();
+  if(manual) toast(msg);
+  if(!S.user) return;
+  // Redraw only the list, never an open form or the search box being typed in.
+  if(S.tab === 'crm' && !S.person && S.crm === 'contacts') drawContactList();
+  if(S.tab === 'crm' && !S.person && S.crm === 'follow' && sheetEl.hidden) tabFollow();
+  await loadAdmin(); adminRedraw();
+  if(btAgain){ btAgain = false; btSync(false, true); }
+}
+async function loadAll(){
+  const uid = S.user.id;
+  const [pe, it, ph, ca, co] = await Promise.all([
+    sb.from('card_people').select('*').eq('owner_id', uid).maybeSingle(),
+    sb.from('card_info_items').select('*').eq('owner_id', uid).order('sort').order('id'),
+    sb.from('card_photos').select('*').eq('owner_id', uid).order('created_at'),
+    sb.from('card_profiles').select('*').eq('owner_id', uid).order('created_at'),
+    readContacts()]);
+  S.people = need(pe) || {full_name:'', goes_by:'', bio:''}; S.items = need(it); S.photos = need(ph); S.cards = need(ca); S.contacts = co;
+}
+/* =====================================================================
+   ADMIN SIDE (build 16)
+   Reads the history in card_activity and the portal's own tables. Anything not installed yet simply shows as empty.
+   ===================================================================== */
+const TZ = 'America/Chicago';
+const dayOf = v => new Date(v).toLocaleDateString('sv-SE', {timeZone: TZ});
+const clock = v => new Date(v).toLocaleTimeString('en-US', {timeZone: TZ, hour:'numeric', minute:'2-digit'});
+const ago = v => dayOf(v) === dayOf(Date.now()) ? clock(v) : fmtDate(dayOf(v));
+/* What the clock says in Auburn, to the moment it means (same as the portal page). */
+function central(v){
+  const guess = Date.parse(v + ':00Z'), shown = t => Date.parse(new Date(t).toLocaleString('sv-SE', {timeZone: TZ}).replace(' ', 'T') + 'Z');
+  let t = guess - (shown(guess) - guess); t += guess - shown(t); return new Date(t).toISOString();
+}
+let adminAt = 0;
+async function loadAdmin(){
+  if(!S.user) return; const uid = S.user.id, soft = async q => { try{ const x = await q; return x.error ? null : x.data; }catch{ return null; } };
+  const dayStart = central(dayOf(Date.now()) + 'T00:00');
+  const [inqs, web, boss, act, forms, ports, dates, pset, alerts, site] = await Promise.all([
+    soft(sb.from('site_inquiries').select('*').eq('owner_id', uid).order('created_at', {ascending:false}).limit(200)), soft(sb.from('site_content').select('*')),
+    soft(sb.rpc('core_is_owner')),
+    soft(sb.from('card_activity').select('*').eq('owner_id', uid).neq('kind', 'morning').order('at', {ascending:false}).order('id', {ascending:false}).limit(300)),
+    soft(sb.from('card_forms').select('*').eq('owner_id', uid).order('created_at', {ascending:false}).limit(200)),
+    soft(sb.from('port_clients').select('*').eq('owner_id', uid).order('name')),
+    soft(sb.from('port_events').select('*').eq('owner_id', uid).gte('starts_at', dayStart).order('starts_at')),
+    soft(sb.from('port_settings').select('*').eq('owner_id', uid).maybeSingle()), soft(sb.from('card_alerts').select('*').eq('owner_id', uid).maybeSingle()),
+    soft(sb.from('card_site_days').select('*').order('day', {ascending:false}).limit(90))]);
+  if(!S.user) return;
+  Object.assign(S, {boss: boss === true, act: act || S.act, forms: forms || S.forms, ports: ports || S.ports, dates: dates || S.dates, pset: pset || S.pset, alerts: alerts || S.alerts, site: site || S.site, inqs: inqs || S.inqs, web: web ? Object.fromEntries(web.map(x => [x.page, x])) : S.web});
+  adminAt = Date.now();
+}
+/* Repaint after fresh data, but never under an open form or while something is being typed. */
+function adminRedraw(){
+  if(!S.user || !$('#main')) return;
+  badge(); if(!sheetEl.hidden || (document.activeElement && document.activeElement.matches('#app input,#app textarea,#app select'))) return;
+  if(['today','clients','cal','control','web'].includes(S.tab) || S.person){ const y = scrollY; render(); scrollTo(0, y); }
+}
+async function refresh(){ try{ await Promise.all([loadContacts(), loadAdmin()]); }catch{} adminRedraw(); }
+document.addEventListener('visibilitychange', () => { if(!document.hidden && S.user && adminAt && Date.now() - adminAt > 60000){ adminAt = Date.now(); refresh(); } });
+function badge(){ const el = $('#nbadge'); if(!el) return; const n = needsYou(), k = n.inqs.length + n.forms.length + n.fresh.length + n.due.length; el.hidden = !k; el.textContent = k > 99 ? '99+' : k; if(navigator.setAppBadge) (k ? navigator.setAppBadge(k) : navigator.clearAppBadge()).catch(() => {}); }
+const li = (t, m, end = '', o = {}) => `<div class="li">${o.pre || ''}${o.act ? `<button class="grow" data-act="${o.act}" data-id="${esc(o.id || '')}">` : '<div class="grow">'}<div class="t"><b class="ell">${esc(t)}</b>${o.tag || ''}</div><div class="m${o.full ? ' full' : ''}">${esc(m)}</div>${o.act ? '</button>' : '</div>'}${end}</div>`;
+const lvTag = c => { const l = c && levelOf(c); return l ? `<span class="st ${l[0]}">${l[1]}</span>` : ''; };
+const reach = c => c.phone ? `<a class="ico" href="${esc(href('call', c.phone))}" aria-label="Call ${esc(c.full_name)}">${svg('call', 18)}</a><a class="ico" href="${esc(href('text', c.phone))}" aria-label="Text ${esc(c.full_name)}">${svg('text', 18)}</a>` : c.email ? `<a class="ico" href="${esc(href('email', c.email))}" aria-label="Email ${esc(c.full_name)}">${svg('email', 18)}</a>` : '';
+const srcLine = c => c.source === 'exchange' ? 'Sent info from your card' : c.source === 'import' ? 'New from BoldTrail' : 'Added by you';
+const EV = {showing:'Showing', inspection:'Inspection', closing:'Closing', event:'Event'};
+const portOf = id => S.ports.find(p => p.id === id);
+const evLine = e => [clock(e.starts_at), EV[e.kind], e.client_id ? (portOf(e.client_id) || {}).name : 'Every invited client', e.place].filter(Boolean).join(' · ');
+
+/* ---------------- one person ---------------- */
+function personPage(c){
+  const has = t => (c.tags || []).includes(t), p = S.ports.find(x => x.contact_id === c.id), t = dayOf(Date.now());
+  const plus = n => { const d = new Date(t + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const go = (k, v, l) => v ? `<a class="btn" href="${esc(href(k, v))}">${svg(k)}${l}</a>` : `<button class="btn" disabled>${svg(k)}${l}</button>`;
+  main().innerHTML = `<div class="sec"><div class="mute small">${esc([stageName(c.stage), srcLine(c), c.phone, c.email].filter(Boolean).join(' · '))}${btTag(c.id)}</div>
+      <div class="four">${go('call', c.phone, 'Call')}${go('text', c.phone, 'Text')}${go('email', c.email, 'Email')}<button class="btn" data-act="notefocus">${svg('note')}Note</button></div></div>
+    <div class="sec"><h2>Lead level</h2><div class="chips">${LEVELS.map(l => `<button class="chip big ${has(l[0]) ? 'on' : ''}" aria-pressed="${has(l[0])}" data-act="setlevel" data-k="${l[0]}">${l[1]}</button>`).join('')}</div>
+      <h2>Campaigns</h2><div class="chips">${CAMPAIGNS.map(l => `<button class="chip big ${has(l[0]) ? 'on' : ''}" aria-pressed="${has(l[0])}" data-act="setcamp" data-k="${l[0]}">${l[1]}</button>`).join('')}</div>
+      <span class="mute small">${c.email ? 'Turning one on emails this person once that campaign is set up in BoldTrail, so it asks for a second tap.' : 'No email on file, so campaign emails cannot reach this person.'}</span></div>
+    <div class="sec"><h2>Follow up</h2><div class="row wrap"><input type="date" id="pfu" value="${esc(c.follow_up_on || '')}" aria-label="Follow up on" style="width:auto">${[['Tomorrow',1],['3 days',3],['1 week',7]].map(x => `<button class="btn sm" data-act="setfu" data-d="${plus(x[1])}">${x[0]}</button>`).join('')}${c.follow_up_on ? '<button class="btn sm" data-act="setfu" data-d="">Clear</button>' : ''}</div>
+      ${S.boss ? li('Client portal', p ? (p.active ? (p.level === 'invited' ? 'Invited' : 'Monthly report only') : 'Shut off') + (p.last_seen_at ? ', last opened ' + ago(p.last_seen_at) : ', has not opened it') : 'No access yet', `<a class="btn sm ${p ? '' : 'pri'}" href="${CARD}portal.html?contact=${esc(c.id)}">${p ? 'Open' : 'Invite'}</a>`) : ''}</div>
+    <div class="sec" style="border:0"><h2>History</h2><form class="row" id="pnf"><input type="text" id="pnote" class="grow" maxlength="1000" placeholder="Add a note (call, showing, next step)" aria-label="Note"><button class="btn sm">Add</button></form>
+      ${c.note ? `<div class="small"><span class="mute">About</span> ${esc(c.note)}</div>` : ''}${Object.entries(c.answers || {}).map(a => `<div class="small"><span class="mute">${esc(a[0])}</span> ${esc(a[1])}</div>`).join('')}
+      <div id="phist"><span class="mute small">Loading…</span></div></div>`;
+  $('#pfu').onchange = e => { if(!e.target.value || e.target.value > '2000') savePerson(c, {follow_up_on: e.target.value || null}, 'Follow-up saved'); };
+  $('#pnf').onsubmit = async e => {
+    e.preventDefault(); const b = $('#pnote'), v = b.value.trim(), go = e.target.querySelector('button'); if(!v || go.disabled) return; go.disabled = true;
+    const x = await sb.from('card_notes').insert({contact_id:c.id, owner_id:S.user.id, body:v}); go.disabled = false; if(x.error) return toast(x.error.message);
+    b.value = ''; b.blur(); personHistory(c); btSync(false, true);
+  };
+  personHistory(c);
+  if(c.is_new){ c.is_new = false; badge(); sb.from('card_contacts').update({is_new:false}).eq('id', c.id).then(() => {}); }
+}
+async function personHistory(c){
+  const [n, a] = await Promise.all([sb.from('card_notes').select('*').eq('contact_id', c.id).order('created_at', {ascending:false}), sb.from('card_activity').select('*').eq('contact_id', c.id).order('at', {ascending:false}).limit(100)]);
+  const el = $('#phist'); if(!el || S.person !== c.id) return;
+  if(n.error){ el.innerHTML = `<span class="err">${esc(n.error.message)}</span>`; return; }
+  const all = n.data.map(x => ({at:x.created_at, t:'Note', m:x.body})).concat((a.data || []).map(x => ({at:x.at, t:x.body, m:''}))).sort((x, y) => Date.parse(y.at) - Date.parse(x.at));
+  el.innerHTML = all.map(x => `<div class="li"><div class="grow">${x.m ? `<div class="m full" style="color:var(--text);white-space:pre-line">${esc(x.m)}</div>` : `<div class="m full">${esc(x.t)}</div>`}</div><span class="at">${esc(ago(x.at))}</span></div>`).join('') || `<p class="mute small" style="margin:6px 0">Nothing yet. ${c.source === 'import' ? 'Came from BoldTrail ' : 'Added '}${esc(fmtDate(c.met_at))}.</p>`;
+}
+async function savePerson(c, patch, msg){
+  const x = await sb.from('card_contacts').update(patch).eq('id', c.id).select().single(); if(x.error){ toast(x.error.message); return render(); }
+  const now = S.contacts.find(k => k.id === c.id); if(now) Object.assign(now, x.data); toast(msg); render(); if('tags' in patch) btSync(false, true); else loadAdmin().then(badge);
+}
+
+/* ---------------- Clients ---------------- */
+function tabClients(){
+  if(!S.boss){ main().innerHTML = '<p class="sec mute">The client portal belongs to the site owner.</p>'; return; }
+  const next = S.dates.slice(0, 5);
+  main().innerHTML = `<div class="sec"><h2>Coming up</h2><div>${next.map(e => dateRow(e)).join('') || '<p class="mute" style="margin:6px 0">No dates coming up.</p>'}</div>${S.dates.length > 5 ? '<button class="btn sm" data-act="tab" data-tab="cal">See the calendar</button>' : ''}</div>
+    <div class="sec"><h2>Portal access</h2><div>${S.ports.map(p => li(p.name, p.last_seen_at ? 'Last opened ' + ago(p.last_seen_at) : 'Has not opened it yet', `<a class="btn sm" href="${CARD}portal.html${p.contact_id ? '?contact=' + esc(p.contact_id) : ''}">Open</a>`,
+        {act: p.contact_id && S.contacts.some(c => c.id === p.contact_id) ? 'open' : '', id:p.contact_id, tag:`<span class="st ${!p.active ? 'past' : p.level === 'invited' ? 'closed' : 'network'}">${!p.active ? 'Off' : p.level === 'invited' ? 'Invited' : 'Report only'}</span>`})).join('') || '<p class="mute" style="margin:6px 0">No clients have a login yet. Tap Add client to give one access.</p>'}</div></div>
+    <div class="sec" style="border:0"><h2>For every client</h2>${li('Resources and monthly reports', 'Files, links and area reports', '<a class="btn sm" href="${CARD}portal.html">Manage</a>')}</div>`;
+}
+function dateRow(e, del){ const d = new Date(e.starts_at), f = o => d.toLocaleDateString('en-US', {timeZone: TZ, ...o}); return li(e.title, evLine(e), del ? `<button class="x" data-act="deldate" data-id="${esc(e.id)}" aria-label="Delete ${esc(e.title)}">×</button>` : '', {pre:`<div class="day">${f({weekday:'short'})}<b>${f({day:'numeric'})}</b></div>`, full:true}); }
+
+/* ---------------- Calendar: portal dates and follow-ups in one list ---------------- */
+function tabCal(){
+  const by = {}, put = (d, h) => (by[d] = by[d] || []).push(h), t = dayOf(Date.now());
+  S.dates.forEach(e => put(dayOf(e.starts_at), dateRow(e, true)));
+  S.contacts.filter(c => c.follow_up_on).sort((a, b) => a.full_name.localeCompare(b.full_name)).forEach(c => put(c.follow_up_on < t ? t : c.follow_up_on, li(c.full_name, c.follow_up_on < t ? 'Follow-up was due ' + fmtDate(c.follow_up_on) : 'Follow up', reach(c) + `<button class="btn sm" data-act="fdone" data-id="${c.id}">Done</button>`, {act:'open', id:c.id, tag:lvTag(c)})));
+  const days = Object.keys(by).sort();
+  main().innerHTML = days.map(d => `<div class="sec"><h2>${d === t ? 'Today' : new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {timeZone:'UTC', weekday:'long', month:'long', day:'numeric'})}</h2><div>${by[d].join('')}</div></div>`).join('') || '<p class="sec mute">Nothing on the calendar. Add a date, or set a follow-up on a person.</p>';
+}
+function dateSheet(){
+  openSheet(`<div class="row"><h2 class="grow">Add a date</h2><button class="btn sm" id="dclose">Close</button></div><form id="df" class="col">
+    <label class="f">Who sees it<select name="client" required><option value="">Pick a client</option>${S.ports.filter(p => p.active && p.level === 'invited').map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}<option value="all">Every invited client</option></select></label>
+    <div class="two"><label class="f">Type<select name="kind">${Object.entries(EV).map(k => `<option value="${k[0]}">${k[1]}</option>`).join('')}</select></label><label class="f">When<input type="datetime-local" name="at" required style="width:100%;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel);padding:6px 8px"></label></div>
+    <label class="f">Title<input type="text" name="title" maxlength="160" required></label><label class="f">Place<input type="text" name="place" maxlength="200"></label>
+    <span class="mute small">This shows on the client's own calendar. For a private reminder, use Follow up on the person instead.</span><div class="err" id="derr" role="alert"></div><button class="btn pri">Save</button></form>`);
+  $('#dclose').onclick = closeSheet;
+  $('#df').onsubmit = async e => { e.preventDefault(); const f = new FormData(e.target), b = e.target.querySelector('.pri'), cl = f.get('client'); b.disabled = true;
+    const x = await sb.from('port_events').insert({owner_id:S.user.id, client_id: cl === 'all' ? null : cl, kind:f.get('kind'), title:String(f.get('title')).trim(), starts_at:central(f.get('at')), place:String(f.get('place')).trim()});
+    if(x.error){ b.disabled = false; $('#derr').textContent = x.error.message; return; }
+    closeSheet(); toast('Date added'); await loadAdmin(); render(); };
+}
+
+/* ---------------- Control ---------------- */
+const swc = () => { try{ return navigator.serviceWorker || null; }catch{ return null; } }; // some private modes refuse even to be asked
+const canPush = () => !!swc() && 'PushManager' in window && 'Notification' in window;
+const pushSub = async () => { if(!canPush()) return null; const g = await navigator.serviceWorker.getRegistration('./'); return g ? g.pushManager.getSubscription() : null; };
+const sw = (k, on, label) => `<input type="checkbox" class="sw" role="switch" data-sw="${k}" ${on ? 'checked' : ''} aria-label="${label}">`;
+async function paintPush(){
+  const el = $('#pushline'); if(!el) return; const box = $('[data-sw=phone]'), ios = /iPhone|iPad/.test(navigator.userAgent) && !matchMedia('(display-mode: standalone)').matches;
+  let on = false; try{ on = !!(await pushSub()) && Notification.permission === 'granted'; }catch{}
+  if(!el.isConnected) return; box.checked = on; box.disabled = !canPush();
+  el.textContent = on ? 'On. Your choices below decide what buzzes.' : ios ? 'Add this app to your Home Screen first, then open it from there.' : !canPush() ? 'This browser cannot show alerts.' : Notification.permission === 'denied' ? 'Blocked. Allow notifications for this app in your phone settings.' : 'Off on this phone';
+}
+async function setPush(on){
+  if(!on){ const s = await pushSub(); if(s){ need(await sb.from('card_push_devices').delete().eq('endpoint', s.endpoint)); await s.unsubscribe(); } return 'Alerts are off on this phone'; }
+  if(await Notification.requestPermission() !== 'granted') throw new Error('Your phone did not allow notifications.');
+  await navigator.serviceWorker.register('sw.js'); const g = await navigator.serviceWorker.ready;
+  const k = await (await fetch(`${SUPABASE_URL}/functions/v1/card-push`, {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE_KEY}, body:'{"op":"key"}'})).json(); if(!k.key) throw new Error('Alerts are not set up yet.');
+  const raw = Uint8Array.from(atob(k.key.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const s = (await g.pushManager.getSubscription()) || await g.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:raw}), j = s.toJSON();
+  const x = await sb.from('card_push_devices').upsert({owner_id:S.user.id, endpoint:s.endpoint, p256dh:j.keys.p256dh, auth:j.keys.auth}, {onConflict:'endpoint'});
+  if(x.error){ await s.unsubscribe(); throw x.error; }
+  return 'Alerts are on for this phone';
+}
+async function flip(t){
+  const k = t.dataset.sw, on = t.checked; t.disabled = true;
+  try{
+    if(k.startsWith('s-')){ await showSet(k.slice(2), on); return; }
+    if(k === 'phone') toast(await setPush(on));
+    else if(k === 'homes'){
+      if(on && !t.dataset.sure){ t.checked = false; t.dataset.sure = '1'; toast('Only once the MLS approves. Tap again to turn on.'); setTimeout(() => delete t.dataset.sure, 4000); return; }
+      need(await sb.from('port_settings').update({listings_on:on}).eq('owner_id', S.user.id)); S.pset.listings_on = on; toast(on ? 'Homes are on in the portal' : 'Homes are off in the portal');
+    } else if(k === 'card'){
+      const c = S.cards.find(x => x.type === 'Real estate'), x = need(await sb.from('card_profiles').update({published:on}).eq('id', c.id).select().single()); Object.assign(c, x); toast(on ? 'Card is live' : 'Card is hidden');
+    } else { need(await sb.from('card_alerts').update({[k]:on}).eq('owner_id', S.user.id)); S.alerts[k] = on; toast('Saved'); }
+    if(k !== 'phone' && S.tab === 'control') tabControl();
+  }catch(e){ t.checked = !on; toast(e.message || 'Could not save'); }
+  finally{ t.disabled = false; if(k === 'phone') paintPush(); }
+}
+/* Where an alert or the phone's back button lands. */
+if(swc()) swc().addEventListener('message', e => { if(e.data && e.data.go && S.user && sheetEl.hidden) refresh().then(() => { goTo(e.data.go); }); });
+
+/* Home: the account's primary card, exactly as visitors see it (saved version, buttons inert). */
+function primary(){ return S.cards.find(c => c.id === (S.people && S.people.primary_card_id)) || S.cards[0]; }
+/* ---------------- tab: contacts (CRM: unchanged for now apart from the card tag) ---------------- */
+function tabCrm(){
+  $('#main').innerHTML = `<div class="sec" style="border:0;padding-bottom:0"><div class="chips">${[['contacts','Contacts'],['follow','Follow-ups'],['forms','Forms'],['insights','Insights']].map(t => `<button class="chip ${S.crm === t[0] ? 'on' : ''}" data-act="crm" data-crm="${t[0]}">${t[1]}</button>`).join('')}</div></div><div id="crmmain"></div>`;
+  ({contacts:tabContacts, follow:tabFollow, forms:tabForms, insights:tabInsights})[S.crm]();
+}
+
+/* ---------------- tab: contacts ---------------- */
+function contactMeta(c){ return ['Met ' + fmtDate(c.met_at), cardName(c.card_id), c.met_place, c.company, c.note].filter(Boolean).join(' · '); }
+function contactRow(c, extra = ''){
+  return `<div class="crow" data-act="open" data-id="${c.id}" role="button" tabindex="0">
+    ${c.is_new ? '<span class="dot" title="New from your card"></span>' : ''}
+    <div class="grow"><div class="row"><span class="n">${esc(c.full_name)}</span><span class="st ${esc(c.stage)}">${esc(stageName(c.stage))}</span>${levelOf(c) ? `<span class="st ${levelOf(c)[0]}">${levelOf(c)[1]}</span>` : ''}</div><div class="m">${esc(extra || contactMeta(c))}</div></div>
+    ${c.phone ? `<a class="ico" href="${esc(href('text', c.phone))}" aria-label="Text ${esc(c.full_name)}">${svg('text', 18)}</a><a class="ico" href="${esc(href('call', c.phone))}" aria-label="Call ${esc(c.full_name)}">${svg('call', 18)}</a>`
+              : c.email ? `<a class="ico" href="${esc(href('email', c.email))}" aria-label="Email ${esc(c.full_name)}">${svg('email', 18)}</a>` : ''}
+  </div>`;
+}
+function tabContacts(){
+  const count = s => S.contacts.filter(c => s === 'all' || c.stage === s).length;
+  main().innerHTML = `
+    <div class="sec" style="border:0;padding-bottom:4px">
+      <div class="row"><input type="search" id="q" placeholder="Name, phone, company, tag, note" value="${esc(S.q)}" aria-label="Search contacts" class="grow"><button class="btn sm pri" data-act="addcontact">Add</button></div>
+      <div class="chips">${[['all','All']].concat(STAGES).map(s => `<button class="chip ${S.stage === s[0] ? 'on' : ''}" data-act="stage" data-stage="${s[0]}">${s[1]} ${count(s[0])}</button>`).join('')}</div>
+      ${btLine()}
+    </div>
+    <div style="padding:0 16px" id="clist"></div>`;
+  drawContactList();
+}
+function drawContactList(){
+  const el = $('#clist'); if(!el) return; const q = S.q.trim().toLowerCase();
+  const rows = S.contacts.filter(c => (S.stage === 'all' || c.stage === S.stage) &&
+    (!q || [c.full_name, c.phone, c.email, c.company, c.title, c.note, c.met_place, (c.tags || []).join(' ')].join(' ').toLowerCase().includes(q)));
+  el.innerHTML = rows.length ? rows.slice(0, 200).map(c => contactRow(c)).join('') + (rows.length > 200 ? `<p class="mute small" style="padding:12px 0">Showing 200 of ${rows.length.toLocaleString()}. Search to find the rest.</p>` : '') : `<p class="mute" style="padding:16px 0">${S.contacts.length ? 'No contacts match.' : 'No contacts yet. People who tap "Send me your info" on your card land here.'}</p>`;
+}
+async function contactSheet(id){
+  const isNew = !id;
+  const c = isNew ? {full_name:'', phone:'', email:'', company:'', title:'', stage:'lead', tags:[], note:'', met_place:'', follow_up_on:null, met_at:new Date().toISOString()} : S.contacts.find(x => x.id === id);
+  if(!c) return;
+  const t = (f, label, type = 'text', max = 200) => `<label class="f">${label}<input type="${type}" name="${f}" value="${esc(c[f] || '')}" maxlength="${max}"></label>`;
+  openSheet(`
+    <div class="row"><h2 class="grow">${isNew ? 'Add contact' : esc(c.full_name)}</h2><button class="btn sm" id="cclose">Close</button></div>
+    ${isNew ? '' : `<span class="mute small">Met ${esc(fmtDate(c.met_at))} · ${c.source === 'exchange' ? 'came from your ' + esc(cardName(c.card_id) || 'card') + ' card' : c.source === 'import' ? 'came from BoldTrail' : 'added by you'}${btTag(id)}</span>
+      ${Object.keys(c.answers || {}).length ? `<div class="col" style="gap:2px;padding:8px;border-radius:10px;background:var(--panel)">${Object.entries(c.answers).map(a => `<div class="small"><span class="mute">${esc(a[0])}</span> ${esc(a[1])}</div>`).join('')}</div>` : ''}
+      <div class="row wrap">${c.phone ? `<a class="btn sm" href="${esc(href('call', c.phone))}">Call</a><a class="btn sm" href="${esc(href('text', c.phone))}">Text</a>` : ''}${c.email ? `<a class="btn sm" href="${esc(href('email', c.email))}">Email</a>` : ''}${S.bt ? `<a class="btn sm" href="${CARD}portal.html?contact=${esc(id)}">Client portal</a>` : ''}</div>`}
+    <form id="cf" class="col">
+      ${t('full_name', 'Name', 'text', 120)}
+      <div class="two">${t('phone', 'Phone', 'tel', 40)}${t('email', 'Email', 'email')}</div>
+      <div class="two">${t('company', 'Company', 'text', 120)}${t('title', 'Title', 'text', 120)}</div>
+      <div class="two"><label class="f">Stage<select name="stage">${STAGES.map(s => `<option value="${s[0]}" ${c.stage === s[0] ? 'selected' : ''}>${s[1]}</option>`).join('')}</select></label>
+        <label class="f">Follow up on<input type="date" name="follow_up_on" value="${esc(c.follow_up_on || '')}"></label></div>
+      ${t('met_place', 'Where you met', 'text', 120)}
+      <label class="f">Lead level<select name="level"><option value="">Not set</option>${LEVELS.map(l => `<option value="${l[0]}" ${(c.tags || []).includes(l[0]) ? 'selected' : ''}>${l[1]}</option>`).join('')}</select></label>
+      <div class="col" style="gap:3px"><span class="mute" style="font-size:11px">Campaigns</span><div class="chips">${CAMPAIGNS.map(k => `<label class="chip ckc"><input type="checkbox" name="camp" value="${k[0]}" ${(c.tags || []).includes(k[0]) ? 'checked' : ''}>${k[1]}</label>`).join('')}</div>
+        <span class="mute small">${c.email || isNew ? 'A new level or campaign emails this person once it is set up in BoldTrail.' : 'No email on file, so level and campaign emails cannot reach this person.'}</span></div>
+      <label class="f">Other tags (comma separated)<input type="text" name="tags" value="${esc((c.tags || []).filter(x => !TJ.has(x)).join(', '))}" maxlength="200"></label>
+      <label class="f">About<textarea name="note" maxlength="1000">${esc(c.note || '')}</textarea></label>
+      <div class="err" id="cerr" role="alert"></div>
+      <div class="two">${isNew ? '<span></span>' : '<button type="button" class="btn danger" id="cdel">Delete</button>'}<button class="btn pri" id="csave">Save</button></div>
+    </form>
+    ${isNew ? '' : `<h2>Notes</h2><div class="row"><input type="text" id="nbody" placeholder="Add a note (call, showing, next step)" maxlength="1000" class="grow"><button class="btn sm" id="nadd">Add</button></div><div class="col" id="nlist"><span class="mute small">Loading…</span></div>`}`);
+  $('#cclose').onclick = closeSheet;
+  $('#cf').onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target), er = $('#cerr');
+    const row = {full_name:String(f.get('full_name')).trim(), phone:String(f.get('phone')).trim(), email:String(f.get('email')).trim().toLowerCase(), company:String(f.get('company')).trim(), title:String(f.get('title')).trim(),
+      stage:f.get('stage'), follow_up_on:f.get('follow_up_on') || null, met_place:String(f.get('met_place')).trim(), tags:[f.get('level'), ...f.getAll('camp'), ...String(f.get('tags')).split(',').map(s => s.trim()).filter(s => s && !TJ.has(s)).slice(0, 12)].filter(Boolean), note:String(f.get('note')).trim(), is_new:false};
+    if(!row.full_name){ er.textContent = 'A name is required.'; return; }
+    const r = isNew ? await sb.from('card_contacts').insert({...row, owner_id:S.user.id, card_id:null, source:'manual'}) : await sb.from('card_contacts').update(row).eq('id', id);
+    if(r.error){ er.textContent = r.error.message; return; }
+    try{ await loadContacts(); }catch{} closeSheet(); toast('Saved'); render(); loadAdmin().then(adminRedraw); btSync(false, true);
+  };
+  if(isNew) return;
+  let armed = false;
+  $('#cdel').onclick = async e => {
+    if(!armed){ armed = true; e.target.textContent = 'Tap again to delete'; setTimeout(() => { armed = false; if(e.target.isConnected) e.target.textContent = 'Delete'; }, 3000); return; }
+    const r = await sb.from('card_contacts').delete().eq('id', id); if(r.error){ $('#cerr').textContent = r.error.message; return; }
+    S.contacts = S.contacts.filter(x => x.id !== id); closeSheet(); toast('Deleted'); render();
+  };
+  const drawNotes = async () => {
+    const r = await sb.from('card_notes').select('*').eq('contact_id', id).order('created_at', {ascending:false}); const el = $('#nlist'); if(!el) return;
+    el.innerHTML = r.error ? `<span class="err">${esc(r.error.message)}</span>` : r.data.length ? r.data.map(n => `<div class="small"><span class="mute">${esc(fmtDate(n.created_at))}</span> · ${esc(n.body)}</div>`).join('') : '<span class="mute small">No notes yet.</span>';
+  };
+  $('#nadd').onclick = async () => { const b = $('#nbody'), v = b.value.trim(); if(!v) return; const r = await sb.from('card_notes').insert({contact_id:id, owner_id:S.user.id, body:v}); if(r.error) return toast(r.error.message); b.value = ''; drawNotes(); btSync(false, true); };
+  drawNotes();
+  if(c.is_new){ c.is_new = false; badge(); sb.from('card_contacts').update({is_new:false}).eq('id', id).then(() => {}); }
+}
+
+/* ---------------- tab: follow-ups ---------------- */
+function tabFollow(){
+  const t = todayISO(), rows = S.contacts.filter(c => c.follow_up_on).sort((a, b) => a.follow_up_on.localeCompare(b.follow_up_on));
+  const when = c => c.follow_up_on < t ? 'Overdue · ' + fmtDate(c.follow_up_on) : c.follow_up_on === t ? 'Today' : fmtDate(c.follow_up_on);
+  const fresh = S.contacts.filter(c => c.is_new);
+  main().innerHTML = `<div style="padding:0 16px">
+    ${fresh.length ? `<h2 style="padding:8px 0 2px">New (${fresh.length})</h2>${fresh.map(c => contactRow(c)).join('')}` : ''}
+    <h2 style="padding:12px 0 2px">Scheduled (${rows.length})</h2>
+    ${rows.length ? rows.map(c => `<div class="row">${`<div class="grow">${contactRow(c, when(c) + (c.note ? ' · ' + c.note : ''))}</div>`}<button class="btn sm" data-act="fdone" data-id="${c.id}">Done</button></div>`).join('')
+      : '<p class="mute">Nothing scheduled. Open a contact and set "Follow up on".</p>'}</div>`;
+}
+
+/* ---------------- tab: forms (build 14) ---------------- */
+const formUrl = k => CARD + 'form.html?u=' + (S.cards.find(c => c.type === 'Real estate' && c.published) || primary()).slug + '&f=' + k;
+async function tabForms(){
+  main().innerHTML = `<div class="sec"><h2>Links to send</h2>${Object.entries(FORMS).map(k => `<div class="row"><span class="grow">${k[1]}</span><a class="btn sm" href="${esc(formUrl(k[0]))}" target="_blank" rel="noopener">Open</a><button class="btn sm" data-act="formlink" data-k="${k[0]}">Copy link</button></div>`).join('')}</div>
+    <div class="sec" style="border:0" id="flist"><span class="mute">Loading…</span></div>`;
+  try{ S.forms = need(await sb.from('card_forms').select('*').eq('owner_id', S.user.id).order('created_at', {ascending:false}).limit(200)); }
+  catch(e){ const el = $('#flist'); if(el) el.innerHTML = `<span class="err">Could not load answers: ${esc(e.message)}</span>`; return; }
+  drawForms();
+}
+function formCard(x){
+  const c = S.contacts.find(k => k.id === x.contact_id), l = c && S.btl[c.id], was = (label, a, b, same) => b && !same ? `<div class="small"><span class="mute">${label}</span> ${a ? `<s class="mute">${esc(a)}</s> ` : ''}${esc(b)}</div>` : '';
+  const diff = x.kind === 'update' && c && x.status === 'new' ? was('Name', c.full_name, x.name, c.full_name.trim().toLowerCase() === x.name.toLowerCase()) + was('Email', c.email, x.email, c.email.toLowerCase() === x.email) + was('Cell', c.phone, x.phone, digits(c.phone).slice(-10) === digits(x.phone).slice(-10))
+    : was('Email', '', x.email) + was('Cell', '', x.phone);
+  return `<div class="fcard"><div class="row"><b class="grow ell">${esc(c ? c.full_name : x.name)}</b><span class="st ${x.status === 'new' ? 'lead' : 'network'}">${FORMS[x.kind]}</span><span class="mute small">${esc(fmtDate(x.created_at))}</span></div>
+    ${c ? '' : '<span class="small err">Nobody on file matched this person.</span>'}
+    ${diff}${Object.entries(x.data || {}).map(a => `<div class="small"><span class="mute">${esc(a[0])}</span> ${esc(a[1])}</div>`).join('')}
+    ${x.status !== 'new' ? '' : `<div class="row wrap">${c ? `<button class="btn sm" data-act="open" data-id="${c.id}">Contact</button>` : `<button class="btn sm pri" data-act="formadd" data-id="${x.id}">Add as contact</button>`}
+      ${x.kind === 'wish' && l && l.bt_id ? `<a class="btn sm pri" href="https://app.boldtrail.com/contacts/${l.bt_id}/new-alert" target="_blank" rel="noopener">Set home alert</a>` : ''}
+      ${x.kind === 'update' ? (c ? `<button class="btn sm pri" data-act="formapply" data-id="${x.id}">Update contact</button><button class="btn sm" data-act="formdone" data-id="${x.id}">Ignore</button>` : `<button class="btn sm" data-act="formdone" data-id="${x.id}">Ignore</button>`)
+        : `<button class="btn sm" data-act="formdone" data-id="${x.id}">Done</button>`}</div>`}</div>`;
+}
+function drawForms(){
+  const el = $('#flist'); if(!el) return; const open = S.forms.filter(x => x.status === 'new'), done = S.forms.filter(x => x.status === 'done');
+  el.innerHTML = `<h2>To review (${open.length})</h2>${open.length ? open.map(formCard).join('') : '<span class="mute">Nothing waiting. Answers land here when a client sends a form.</span>'}${done.length ? `<h2>Done (${done.length})</h2>${done.slice(0, 50).map(formCard).join('')}` : ''}`;
+}
+async function formSet(x, p){ need(await sb.from('card_forms').update(p).eq('id', x.id)); Object.assign(x, p); }
+const formNote = x => (FORMS[x.kind] + Object.entries(x.data || {}).map(a => `\n${a[0]}: ${a[1]}`).join('')).slice(0, 1000);
+async function formSave(b, fn, msg){
+  const x = S.forms.find(k => k.id === b.dataset.id); if(!x) return; b.disabled = true;
+  try{ await fn(x); toast(msg); try{ await loadContacts(); }catch{} drawForms(); btSync(false, true); }catch(e){ toast(e.message || 'Could not save'); b.disabled = false; }
+}
+
+/* ---------------- tab: insights ---------------- */
+async function tabInsights(){
+  main().innerHTML = `<div class="sec" style="border:0"><div class="chips">${[7, 30, 90].map(d => `<button class="chip ${S.days === d ? 'on' : ''}" data-act="days" data-days="${d}">Last ${d} days</button>`).join('')}</div><div id="ins" class="col"><span class="mute">Loading…</span></div></div>`;
+  const r = await sb.rpc('card_insights2', {p_days: S.days, p_card: null}); const el = $('#ins'); if(!el) return;
+  if(r.error){ el.innerHTML = `<span class="err">${esc(r.error.message)}</span>`; return; }
+  const d = r.data || {}, tot = d.totals || {}, lk = d.items || {};
+  const byDay = {}; (d.days || []).forEach(x => { (byDay[x.day] = byDay[x.day] || {})[x.kind] = x.c; });
+  const days = Object.keys(byDay).sort().reverse(), maxV = Math.max(1, ...days.map(k => byDay[k].view || 0));
+  const maxL = Math.max(1, ...S.items.map(l => lk[l.id] || 0));
+  const byCard = S.cards.map(c => [c.name, S.contacts.filter(x => x.card_id === c.id).length]), maxC = Math.max(1, ...byCard.map(x => x[1]));
+  const stageCount = STAGES.map(s => [s[1], S.contacts.filter(c => c.stage === s[0]).length]), maxS = Math.max(1, ...stageCount.map(s => s[1]));
+  const src = [['From your card', S.contacts.filter(c => c.source === 'exchange').length], ['Added by you', S.contacts.filter(c => c.source === 'manual').length], ['From BoldTrail', S.contacts.filter(c => c.source === 'import').length]].filter(x => x[1] || x[0] !== 'From BoldTrail');
+  const kv = (k, v, max) => `<div class="kv"><span class="k">${esc(k)}</span><div class="grow"><div class="bar" style="width:${Math.round(100 * v / max)}%;${v ? '' : 'opacity:.25'}"></div></div><span class="v">${v}</span></div>`;
+  el.innerHTML = `
+    <div class="stats">${[['view','Views'],['save','Saves'],['exchange','Info sent'],['tap','Link taps']].map(k => `<div class="stat"><b>${tot[k[0]] || 0}</b><span>${k[1]}</span></div>`).join('')}</div>
+    ${S.boss ? `<h2>Website visits</h2>${(ds => ds.length ? ds.map(x => kv(fmtDate(x.day), x.visits, Math.max(1, ...ds.map(y => y.visits)))).join('') : '<span class="mute small">None counted yet.</span>')(S.site.filter(x => Date.now() - Date.parse(x.day) < S.days * 864e5))}` : ''}
+    <h2>Taps by item</h2>${S.items.length ? S.items.map(l => kv(l.label || l.grp, lk[l.id] || 0, maxL)).join('') : '<span class="mute small">Nothing on My info yet.</span>'}
+    <h2>Contacts by card</h2>${byCard.map(s => kv(s[0], s[1], maxC)).join('')}
+    <h2>By day (views)</h2>${days.length ? days.map(k => kv(fmtDate(k), byDay[k].view || 0, maxV)).join('') : '<span class="mute small">No activity in this period.</span>'}
+    <h2>Contacts by stage</h2>${stageCount.map(s => kv(s[0], s[1], maxS)).join('')}
+    <h2>Contacts by source</h2>${src.map(s => kv(s[0], s[1], Math.max(1, S.contacts.length))).join('')}`;
+}
+
+/* ---------------- events ---------------- */
+function twoTap(b, label, fn){
+  if(b.dataset.armed){ delete b.dataset.armed; fn(); return; }
+  const old = b.textContent; b.dataset.armed = '1'; b.textContent = label;
+  setTimeout(() => { if(b.isConnected && b.dataset.armed){ delete b.dataset.armed; b.textContent = old; } }, 3500);
+}
+/* Levels and campaigns can email the person, so turning one on takes two taps. Turning one off takes one. */
+function tagTap(b, level){
+  const c = S.contacts.find(x => x.id === S.person), k = b.dataset.k, on = (c.tags || []).includes(k), names = level ? LEVELS : CAMPAIGNS, name = names.find(l => l[0] === k)[1];
+  const run = () => savePerson(c, {tags:(c.tags || []).filter(t => t !== k && !(level && LEVELS.some(l => l[0] === t))).concat(on ? [] : [k])}, on ? name + ' off' : name + ' on');
+  if(on || !c.email) run(); else twoTap(b, name + '? Tap again', run);
+}
+/* =====================================================================
+   WEBSITE ADMIN: the screens Digital Card does not have
+   ===================================================================== */
+const NAV = [['today','Today','today'], ['crm','People','people'], ['clients','Clients','clients'], ['cal','Calendar','booking'], ['web','Website','web']];
+const GEAR = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B5719" stroke-width="2" stroke-linecap="round"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="3"/><circle cx="9" cy="16" r="3"/></svg>';
+/* Every part of the site that can be reworded. Names match data-e in the website's index.html, which holds the original wording.
+   [name, label, rows (1 = one line), how the preview shows it] */
+const PAGES = {
+  home:['Home page', 'First screen, headline, intro, buttons', [['splash_h','First screen headline',1,'h'],['splash_p','First screen text',4,'p'],['h','Inside headline',1,'h'],['p','Inside intro',5,'p'],['btn','Main button',1,'b']]],
+  realestate:['Real Estate', 'Text and topics', [['h','Heading',1,'h'],['p','Text',4,'p'],['topics','Topics',2,'p']], 'The eXp Realty line always stays on the page.'],
+  technology:['Technology', 'Text', [['h','Heading',1,'h'],['p','Text',4,'p']]],
+  learn:['Learn', 'Guides, workshops, one-on-one', [['h','Heading',1,'h'],['p','Text',2,'p'],['guides','Guides',4,'p'],['guides_s','Guides status',1,'p'],['workshops','Workshops',4,'p'],['workshops_s','Workshops status',1,'p'],['one','One-on-one',4,'p']]],
+  founder:['Founder', 'Your bio', [['creed','Who you are',4,'h'],['bio','Bio',6,'p']]],
+  contact:['Contact', 'Heading and text over the form', [['h','Heading',2,'h'],['p','Text',3,'p']]],
+  show:['Notice at the top', '', [['notice','Notice',3,'p']]]
+};
+const webData = p => (S.web[p] && S.web[p].data) || {};
+const shows = k => k === 'notice_on' ? webData('show').notice_on === true : webData('show')[k] !== false;
+const original = (p, k) => (S.words && S.words[p + '.' + k]) || '';
+async function loadWords(){ // the wording built into the live page is the starting point, so it is read from there and never copied here
+  if(S.words) return;
+  const r = await fetch('../index.html', {cache:'no-store'}); if(!r.ok) throw new Error('Could not read the website.');
+  const d = new DOMParser().parseFromString(await r.text(), 'text/html'), w = {};
+  d.querySelectorAll('[data-e]').forEach(el => { if(!(el.dataset.e in w)) w[el.dataset.e] = el.textContent.trim(); }); S.words = w;
+}
+async function saveWeb(page, data){
+  const r = need(await sb.rpc('site_save', {p_page: page, p_data: data})); S.web[page] = Array.isArray(r) ? r[0] : r;
+}
+async function showSet(k, on){
+  if(k === 'notice_on' && on && !String(webData('show').notice || '').trim()){ toast('Write the notice first'); S.page = 'show'; S.tab = 'edit'; mark(); render(); return; }
+  await saveWeb('show', {...webData('show'), [k]: on}); toast(on ? 'Showing on the website' : 'Hidden from the website'); if(S.tab === 'web') tabWeb();
+}
+
+/* ---------------- install ---------------- */
+let installer = null;
+const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; const el = $('#inst'); if(el) el.hidden = false; });
+addEventListener('appinstalled', () => { installer = null; const el = $('#inst'); if(el) el.hidden = true; toast('Installed. Look for the Turner Jones icon.'); });
+async function install(){
+  if(!installer) return toast(/iPhone|iPad/.test(navigator.userAgent) ? 'Tap Share, then Add to Home Screen' : 'Open your browser menu, then Add to Home screen');
+  const p = installer; installer = null; p.prompt(); try{ await p.userChoice; }catch{}
+}
+
+/* ---------------- sign-in, start and the frame around every screen ---------------- */
+function authScreen(msg){
+  app.className = 'auth';
+  app.innerHTML = `<div class="authwrap"><div><img src="../image/logo-light-bg.png" width="260" height="60" alt="Turner Jones Management Group" style="width:260px;height:auto;margin-bottom:16px"></div>
+      <h1>Admin sign-in</h1><p class="mute" style="margin:0">Same login as Digital Card. If you're signed in there, you skip this screen.</p>
+      <form class="authbox" id="af"><label class="f">Email<input type="email" id="aem" autocomplete="email" required></label><label class="f">Password<input type="password" id="apw" autocomplete="current-password" required></label>
+        <div class="err" id="aerr" role="alert">${esc(msg || '')}</div><button class="btn pri">Sign in</button><button type="button" class="btn" id="ggl">Continue with Google</button><button type="button" class="lnk" id="afor" style="align-self:flex-start">Forgot password?</button></form>
+      <div id="inst" ${installer ? '' : 'hidden'} style="border-top:1px solid var(--line);padding-top:16px"><b>Put this on your phone</b><p class="mute small" style="margin:4px 0 10px">Adds a Turner Jones icon to your home screen that opens straight to Today.</p><button class="btn" id="ainst" style="width:100%">Install</button></div></div>`;
+  const er = $('#aerr'), here = location.origin + location.pathname;
+  $('#ainst').onclick = install;
+  $('#ggl').onclick = async () => { const {error} = await sb.auth.signInWithOAuth({provider:'google', options:{redirectTo: here}}); if(error) er.textContent = error.message; };
+  $('#af').onsubmit = async e => { e.preventDefault(); er.textContent = ''; const {data, error} = await sb.auth.signInWithPassword({email: $('#aem').value.trim(), password: $('#apw').value}); if(error){ er.textContent = error.message; return; } S.user = data.user; start(); };
+  $('#afor').onclick = async () => { const em = $('#aem').value.trim(); if(!em){ er.textContent = 'Type your email first, then tap Forgot password.'; return; }
+    const {error} = await sb.auth.resetPasswordForEmail(em, {redirectTo: here}); er.textContent = error ? error.message : 'Check your email for a reset link.'; };
+}
+function stopScreen(text, retry){
+  app.className = ''; app.innerHTML = `<div class="center"><h1>${APP_NAME}</h1><p>${esc(text)}</p>${retry ? '<button class="btn pri" id="eretry">Try again</button>' : ''}<button class="btn" id="eout">Sign out</button></div>`;
+  if(retry) $('#eretry').onclick = start; $('#eout').onclick = signOutLocal;
+}
+async function start(){
+  app.innerHTML = '<div class="center mute">Loading…</div>';
+  try{
+    if(!need(await sb.rpc('core_is_owner'))) return stopScreen('This page is only for the owner of turnerjonesmgmt.com. You are signed in as ' + S.user.email + '.');
+    await Promise.all([loadAll(), loadAdmin()]);
+    goTo(new URLSearchParams(location.search).get('go'), true); render();
+    loadBt().then(() => { if(S.bt) btSync(false); }).catch(() => {});
+  }catch(e){ stopScreen('Could not load: ' + (e && e.message || e), true); }
+}
+function render(){
+  const who = S.tab === 'crm' && S.person && S.contacts.find(c => c.id === S.person), q = S.tab === 'inq' && S.inqs.find(x => x.id === S.inq), pg = S.tab === 'edit' && PAGES[S.page];
+  if(!who) S.person = null; if((S.tab === 'inq' && !q) || (S.tab === 'edit' && !pg)) S.tab = 'today';
+  const deep = who || q || pg || S.tab === 'control', title = who ? who.full_name : q ? q.name : pg ? pg[0] : S.tab === 'control' ? 'Settings' : NAV.find(t => t[0] === S.tab)[1];
+  const under = q ? 'Website inquiry, ' + ago(q.created_at) : S.tab === 'today' ? new Date().toLocaleDateString('en-US', {timeZone: TZ, weekday:'long', month:'long', day:'numeric'}) : S.tab === 'web' ? 'turnerjonesmgmt.com' : '';
+  const home = {inq:'today', edit:'web'}[S.tab] || S.tab;
+  app.className = 'own';
+  app.innerHTML = `<div class="top">${deep ? '<button class="btn sm" data-act="back" aria-label="Back" style="font-size:20px;min-width:44px;padding:0">‹</button>' : ''}<div class="grow"><h1 class="ell">${esc(title)}</h1>${under ? `<div class="mute small">${esc(under)}</div>` : ''}</div>
+      ${who ? '<button class="btn sm" data-act="editperson">Edit</button>' : ''}${S.tab === 'today' ? '<button class="btn sm" data-act="find" aria-label="Search people" style="padding:0;min-width:44px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B5719" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></button>' : ''}
+      ${NAV.some(t => t[0] === S.tab) && S.tab !== 'web' && !who ? `<button class="btn sm" data-act="tab" data-tab="control" aria-label="Settings and alerts" style="padding:0;min-width:44px">${GEAR}</button>` : ''}
+      ${S.tab === 'clients' ? `<a class="btn sm pri" href="${CARD}portal.html">Add client</a>` : ''}${S.tab === 'cal' ? '<button class="btn sm pri" data-act="adddate">Add date</button>' : ''}
+      ${S.tab === 'web' ? '<a class="btn sm" href="../" target="_blank" rel="noopener">View site</a>' : ''}${pg ? '<button class="btn sm pri" data-act="weblive">Put it live</button>' : ''}</div>
+    <div class="main" id="main"></div>
+    <nav class="nav" aria-label="Main"><div>${NAV.map(t => `<button data-act="tab" data-tab="${t[0]}" class="${home === t[0] ? 'on' : ''}" ${home === t[0] ? 'aria-current="page"' : ''}>${svg(t[2])}${t[1]}${t[0] === 'today' ? '<i id="nbadge" hidden></i>' : ''}</button>`).join('')}</div></nav>`;
+  ({crm:who ? () => personPage(who) : tabCrm, today:tabToday, clients:tabClients, cal:tabCal, control:tabControl, web:tabWeb, inq:() => inqPage(q), edit:tabEdit})[S.tab]();
+  badge();
+}
+
+/* ---------------- Today ---------------- */
+const AF = [['all','All'], ['web','Website'], ['lead','Leads'], ['form','Forms'], ['client','Clients']];
+const afHas = (f, a) => f === 'all' || a.kind === f || (f === 'lead' && a.kind === 'level') || (f === 'web' && (a.kind === 'inquiry' || a.kind === 'site'));
+function needsYou(){
+  const t = dayOf(Date.now()), inqs = S.inqs.filter(x => x.status === 'new'), forms = S.forms.filter(x => x.status === 'new'), formed = new Set(forms.map(x => x.contact_id));
+  return {inqs, forms, fresh: S.contacts.filter(c => c.is_new && !formed.has(c.id)), due: S.contacts.filter(c => c.follow_up_on && c.follow_up_on <= t && !c.is_new && !formed.has(c.id)).sort((a, b) => a.follow_up_on.localeCompare(b.follow_up_on)),
+    dates: S.dates.filter(e => dayOf(e.starts_at) === t)};
+}
+function tabToday(){
+  const n = needsYou(), cap = 5, t = dayOf(Date.now()), more = (k, f) => k > cap ? `<button class="btn sm" data-act="crmto" data-crm="${f}">See all ${k.toLocaleString()}</button>` : '';
+  const tag = x => `<span class="st web">${x}</span>`;
+  const rows = n.dates.map(e => li(e.title, evLine(e), '', {act:'tab2', id:'cal'})).concat(
+    n.inqs.map(x => li(x.name, x.topic + ', ' + ago(x.created_at), `<button class="btn sm pri" data-act="inq" data-id="${x.id}" aria-label="Read ${esc(x.name)}">Read</button>`, {tag:tag('Website')})),
+    n.forms.slice(0, cap).map(x => li((S.contacts.find(c => c.id === x.contact_id) || {}).full_name || x.name, FORMS[x.kind] + (x.data && x.data.Areas ? ': ' + x.data.Areas : x.data && x.data.Score ? ', score ' + x.data.Score : ''), '<button class="btn sm" data-act="crmto" data-crm="forms">Review</button>', {tag:tag('Form')})), more(n.forms.length, 'forms'),
+    n.fresh.slice(0, cap).map(c => li(c.full_name, srcLine(c) + ', ' + ago(c.created_at), reach(c), {act:'open', id:c.id, tag:lvTag(c)})), more(n.fresh.length, 'follow'),
+    n.due.slice(0, cap).map(c => li(c.full_name, 'Follow up ' + (c.follow_up_on < t ? 'was due ' + fmtDate(c.follow_up_on) : 'today'), reach(c) + `<button class="btn sm" data-act="fdone" data-id="${c.id}">Done</button>`, {act:'open', id:c.id, tag:lvTag(c)})), more(n.due.length, 'follow'));
+  const num = [[(S.site.find(d => d.day === t) || {}).visits || 0, 'Visits today'], [S.inqs.filter(x => x.status === 'new').length, 'New inquiries'], [S.act.filter(a => a.kind === 'client' && /^Opened/.test(a.body) && dayOf(a.at) === t).length, 'Portal opens']];
+  main().innerHTML = `<div class="strip">${num.map(x => `<div><b>${x[0].toLocaleString()}</b><span>${x[1]}</span></div>`).join('')}</div>
+    <div class="sec" id="inst" ${installer ? '' : 'hidden'}>${li('Put this on your phone', 'Opens straight to Today', '<button class="btn sm pri" data-act="install">Install</button>')}</div>
+    <div class="sec" style="border:0"><h2>Needs you</h2><div>${rows.filter(Boolean).join('') || '<p class="mute" style="margin:6px 0">All caught up.</p>'}</div></div>
+    <div class="sec" style="border:0"><h2>All activity</h2><div class="chips">${AF.map(a => `<button class="chip ${S.af === a[0] ? 'on' : ''}" data-act="af" data-k="${a[0]}">${a[1]}</button>`).join('')}</div><div>${activity()}</div></div>`;
+}
+function activity(){
+  const list = S.act.filter(a => afHas(S.af, a)).slice(0, 60);
+  return list.map(a => { const c = S.contacts.find(x => x.id === a.contact_id), q = a.kind === 'inquiry' && S.inqs.find(x => x.created_at === a.at);
+    return li(c && !q ? c.full_name : a.title, a.body, `<span class="at">${esc(ago(a.at))}</span>`, {act: q ? 'inq' : c ? 'open' : a.client_id || a.kind === 'site' ? 'tab2' : '', id: q ? q.id : c ? c.id : a.kind === 'site' ? 'web' : 'clients', tag:lvTag(c)}); }).join('')
+    || '<p class="mute" style="margin:8px 0">Nothing yet. Inquiries, new leads, forms and client visits land here.</p>';
+}
+
+/* ---------------- one inquiry ---------------- */
+function inqPage(x){
+  const c = S.contacts.find(k => k.id === x.contact_id), re = S.cards.find(k => k.type === 'Real estate'), sync = !c && S.bt && re, isRe = /real estate/i.test(x.topic);
+  const go = (k, h, l) => h ? `<a class="btn" href="${esc(h)}">${svg(k)}${l}</a>` : `<button class="btn" disabled>${svg(k)}${l}</button>`;
+  main().innerHTML = `<div class="sec" style="border:0"><div class="four" style="grid-template-columns:repeat(3,1fr)">${go('call', x.phone && href('call', x.phone), 'Call')}${go('text', x.phone && href('text', x.phone), 'Text')}${go('email', href('email', x.email) + '?subject=' + encodeURIComponent('Re: ' + x.topic), 'Email')}</div>
+      <div class="msg"><b>${esc(x.topic)}</b><p>${esc(x.message)}</p></div></div>
+    <div class="sec" style="border:0"><h2>What they sent</h2><div>${x.org ? li('Organization', x.org, '', {full:true}) : ''}${li('Email', x.email, '', {full:true})}${x.phone ? li('Phone', x.phone) : ''}</div></div>
+    <div class="sec" style="border:0"><h2>What to do with it</h2>${x.status === 'done' ? li('Done', c ? 'Saved to ' + c.full_name : 'Not saved to People', c ? `<button class="btn sm" data-act="open" data-id="${c.id}">Open</button>` : `<button class="btn sm" data-act="inqnew" data-id="${x.id}">Reopen</button>`) : `<div>
+      ${c ? li('Already in People', c.full_name + ' has this email', `<button class="btn sm" data-act="open" data-id="${c.id}">Open</button>`) : ''}
+      ${sync ? li('Send to BoldTrail', isRe ? 'BoldTrail may email them as a new lead' : 'Off, this isn\'t about real estate', `<input type="checkbox" class="sw" role="switch" id="ibt" ${isRe ? 'checked' : ''} aria-label="Send to BoldTrail">`, {full:true}) : ''}
+      <div class="li"><label class="grow" for="ifu"><b>Follow up</b><span class="m" style="display:block">Optional</span></label><input type="date" id="ifu" style="width:auto"></div></div>
+      <div class="two"><button class="btn" data-act="inqdone" data-id="${x.id}">Done, don't save</button><button class="btn pri" data-act="inqsave" data-id="${x.id}">${c ? 'Add to their history' : 'Save to People'}</button></div>`}</div>`;
+}
+
+/* ---------------- Website ---------------- */
+function tabWeb(){
+  const week = S.site.filter(x => Date.now() - Date.parse(x.day) < 7 * 864e5).reduce((n, x) => n + x.visits, 0), d = webData('show');
+  main().innerHTML = `<div class="sec" style="border:0"><h2>Change the words</h2><div>${Object.entries(PAGES).filter(p => p[0] !== 'show').map(([k, p]) => li(p[0], S.draft[k] ? 'Changes not live yet' : p[1], `<button class="btn sm" data-act="webedit" data-id="${k}" aria-label="Edit ${p[0]}">Edit</button>`)).join('')}</div></div>
+    <div class="sec" style="border:0"><h2>Show or hide</h2><div>${li('Notice at the top', d.notice || 'For news or holiday hours', '<button class="btn sm" data-act="webedit" data-id="show" aria-label="Edit the notice">Edit</button>' + sw('s-notice_on', shows('notice_on'), 'Notice at the top'))}
+      ${li('Guides', 'On the Learn section', sw('s-guides', shows('guides'), 'Guides'))}${li('Workshops', 'On the Learn section', sw('s-workshops', shows('workshops'), 'Workshops'))}${li('Contact form', shows('form') ? 'On. Inquiries come to Today' : 'Off. Your email and phone still show', sw('s-form', shows('form'), 'Contact form'))}</div></div>
+    <div class="sec" style="border:0"><h2>Numbers</h2>${li('Visits, last 7 days', week.toLocaleString() + (week === 1 ? ' visit' : ' visits'), '<button class="btn sm" data-act="crmto" data-crm="insights">See days</button>')}</div>`;
+}
+const wordNow = (p, k) => { const d = S.draft[p], v = d && k in d ? d[k] : webData(p)[k]; return v === undefined ? original(p, k) : v; };
+async function tabEdit(){
+  const p = S.page, pg = PAGES[p]; main().innerHTML = '<p class="sec mute">Loading…</p>';
+  try{ await loadWords(); }catch(e){ if(S.tab === 'edit') main().innerHTML = `<p class="sec err">${esc(e.message)}</p>`; return; }
+  if(S.tab !== 'edit' || S.page !== p) return;
+  const r = S.web[p], undo = p !== 'show' && r && r.prev;
+  main().innerHTML = `<div class="sec" style="border:0;gap:14px">${pg[2].map(f => `<label class="w">${f[1]}${f[2] === 1 ? `<input type="text" data-w="${f[0]}" maxlength="120" value="${esc(wordNow(p, f[0]))}">` : `<textarea data-w="${f[0]}" rows="${f[2]}" maxlength="1200">${esc(wordNow(p, f[0]))}</textarea>`}</label>`).join('')}
+      <span class="mute small">${p === 'show' ? 'Turn the notice on or off under Website.' : 'Empty a box to go back to the original wording.'} ${esc(pg[3] || '')}</span></div>
+    <div class="sec" style="border:0"><h2>How it will look</h2><div class="pv ${p === 'founder' ? 'dark' : ''}" id="pv"></div></div>
+    <div class="sec row" style="border:0;flex-direction:row"><span class="grow mute small">${r ? 'Last changed ' + esc(ago(r.updated_at)) : 'Original wording'}</span>${undo ? '<button class="btn sm" data-act="webundo">Undo last change</button>' : ''}</div>`;
+  drawPv();
+}
+function drawPv(){ const el = $('#pv'); if(!el) return; el.innerHTML = PAGES[S.page][2].map(f => { const v = wordNow(S.page, f[0]).trim() || original(S.page, f[0]); return v ? `<${f[3] === 'p' ? 'p' : 'div'} class="${f[3]}">${esc(v)}</${f[3] === 'p' ? 'p' : 'div'}>` : ''; }).join(''); }
+
+/* ---------------- Settings ---------------- */
+function tabControl(){
+  const a = S.alerts || {}, t = S.bt && S.bt.last_run;
+  const link = (n, m, h) => li(n, m, `<a class="btn sm" href="${h}" aria-label="Open ${esc(n)}">Open</a>`);
+  main().innerHTML = `${S.alerts ? `<div class="sec" style="border:0"><h2>Alerts</h2><div>${li('Alerts on this phone', 'Checking…', sw('phone', false, 'Alerts on this phone'), {full:true}).replace('class="m full"', 'class="m full" id="pushline"')}
+      ${li('New inquiry, lead or form', 'Right away', sw('leads', a.leads, 'New inquiry, lead or form alerts'))}${li('Client opens the portal', 'Always shows in Activity either way', sw('clients', a.clients, 'Client portal alerts'))}${li('Morning list', 'Follow-ups and dates, 7 AM', sw('morning', a.morning, 'Morning list'))}</div>
+      <span class="mute small">These choices are shared with Digital Card. If alerts are on in both apps, this phone buzzes twice.</span></div>` : ''}
+    <div class="sec" style="border:0"><h2>Switches</h2><div>${S.bt ? li('BoldTrail sync', S.btBusy ? 'Syncing…' : S.bt.last_error || (t ? 'Last run ' + ago(t) + ', no errors' : 'Not synced yet'), `<button class="btn sm" data-act="btsync2" ${S.btBusy ? 'disabled' : ''}>Sync now</button>`) : ''}
+      ${S.pset ? li('Homes in the client portal', S.pset.listings_on ? 'On' : 'Off until the MLS says yes', sw('homes', S.pset.listings_on, 'Homes in the client portal')) : ''}</div></div>
+    <div class="sec" style="border:0"><h2>Manage</h2><div>${installed() ? '' : li('Put this on your phone', 'Opens straight to Today', '<button class="btn sm" data-act="install">Install</button>')}${link('Client portal', 'Logins, resources, monthly reports', CARD + 'portal.html')}${link('Digital Card', 'Your cards, share, QR', CARD)}</div></div>
+    <div class="sec" style="border:0"><span class="mute small">${esc(S.user.email)} · build ${BUILD}</span><div class="row wrap"><button class="btn sm" data-act="chpw">Password</button><button class="btn sm" data-act="out">Sign out</button></div></div>`;
+  paintPush();
+}
+
+/* Where an alert or the phone's back button lands. */
+function goTo(go, quiet){
+  if(!go) return; go = String(go); S.person = null;
+  if(go === 'forms'){ S.tab = 'crm'; S.crm = 'forms'; } else if(NAV.some(t => t[0] === go)) S.tab = go;
+  else if(S.contacts.some(c => c.id === go)){ S.tab = 'crm'; S.person = go; } else S.tab = 'today';
+  if(location.search) history.replaceState(null, '', location.pathname); if(!quiet) render();
+}
+const mark = () => history.pushState({tab:S.tab, person:S.person, crm:S.crm, inq:S.inq, page:S.page}, '');
+addEventListener('popstate', e => { if(!S.user || !$('#main')) return; if(!sheetEl.hidden) closeSheet(); const s = e.state || {tab:'today'}; if(!s.tab) return; S.tab = s.tab; S.person = s.person || null; S.crm = s.crm || S.crm; S.inq = s.inq || null; S.page = s.page || null; render(); });
+app.addEventListener('input', e => {
+  const t = e.target;
+  if(t.id === 'q'){ S.q = t.value; drawContactList(); }
+  else if(t.dataset.w && S.tab === 'edit'){ (S.draft[S.page] = S.draft[S.page] || {})[t.dataset.w] = t.value; drawPv(); }
+});
+app.addEventListener('change', e => { if(e.target.dataset.sw) flip(e.target); });
+async function inqSet(b, patch, msg){ const x = S.inqs.find(k => k.id === b.dataset.id); b.disabled = true; const r = await sb.from('site_inquiries').update(patch).eq('id', x.id); if(r.error){ b.disabled = false; return toast(r.error.message); } Object.assign(x, patch); toast(msg); if(patch.status === 'done') S.tab = 'today'; render(); }
+const ACT = {
+  install(){ install(); },
+  find(){ ACT.tab({dataset:{tab:'crm'}}); $('#q').focus(); },
+  inq(b){ S.tab = 'inq'; S.inq = b.dataset.id; S.person = null; mark(); window.scrollTo(0, 0); render(); },
+  inqdone(b){ inqSet(b, {status:'done'}, 'Done'); },
+  inqnew(b){ inqSet(b, {status:'new'}, 'Back on Today'); },
+  async inqsave(b){
+    const x = S.inqs.find(k => k.id === b.dataset.id), fu = $('#ifu').value || null, bt = $('#ibt') && $('#ibt').checked; b.disabled = true;
+    try{
+      let c = S.contacts.find(k => k.id === x.contact_id);
+      if(!c){
+        c = need(await sb.from('card_contacts').insert({owner_id:S.user.id, card_id: bt ? S.cards.find(k => k.type === 'Real estate').id : null, full_name:x.name, email:x.email, phone:x.phone, company:x.org, source:'manual', follow_up_on:fu, met_at:x.created_at, met_place:'Website', is_new:false}).select().single());
+        S.contacts.unshift(c); need(await sb.from('site_inquiries').update({contact_id:c.id}).eq('id', x.id)); x.contact_id = c.id; // saved first, so a retry can never add the person twice
+      } else if(fu){ need(await sb.from('card_contacts').update({follow_up_on:fu}).eq('id', c.id)); c.follow_up_on = fu; }
+      need(await sb.from('card_notes').insert({contact_id:c.id, owner_id:S.user.id, body:('Website: ' + x.topic + '\n' + x.message).slice(0, 1000)}));
+      need(await sb.from('site_inquiries').update({status:'done'}).eq('id', x.id)); x.status = 'done';
+      toast('Saved to People'); ACT.open({dataset:{id:c.id}}, {target:b}); if(bt || S.btl[c.id]) btSync(false, true);
+    }catch(e){ toast(e.message || 'Could not save'); b.disabled = false; }
+  },
+  webedit(b){ S.page = b.dataset.id; S.tab = 'edit'; mark(); window.scrollTo(0, 0); render(); },
+  async weblive(b){
+    const p = S.page, data = {...webData(p)}; if(!S.words) return;
+    PAGES[p][2].forEach(f => { const v = wordNow(p, f[0]).trim(); if(!v || v === original(p, f[0])) delete data[f[0]]; else data[f[0]] = v; });
+    if(p === 'show' && !data.notice) data.notice_on = false;
+    if(JSON.stringify(data) === JSON.stringify(webData(p))){ delete S.draft[p]; return toast('Nothing changed'); }
+    b.disabled = true;
+    try{ await saveWeb(p, data); delete S.draft[p]; toast(p === 'show' ? 'Notice saved' : 'Live on your website'); render(); }catch(e){ toast(e.message || 'Could not save'); b.disabled = false; }
+  },
+  webundo(b){ twoTap(b, 'Tap again to undo', async () => { try{ const r = need(await sb.rpc('site_undo', {p_page: S.page})); S.web[S.page] = Array.isArray(r) ? r[0] : r; delete S.draft[S.page]; toast('Put back'); render(); }catch(e){ toast(e.message); } }); },
+
+  tab(b){ S.tab = b.dataset.tab; S.person = null; if(S.tab === 'crm') S.crm = 'contacts'; mark(); window.scrollTo(0, 0); render(); },
+  tab2(b){ ACT.tab({dataset:{tab:b.dataset.id}}); },
+  crmto(b){ S.tab = 'crm'; S.person = null; S.crm = b.dataset.crm; mark(); window.scrollTo(0, 0); render(); },
+  crmto2(b){ ACT.crmto({dataset:{crm:b.dataset.id}}); },
+  back(){ if(history.state && history.state.person) history.back(); else { S.person = null; render(); } },
+  editperson(){ contactSheet(S.person); },
+  notefocus(){ $('#pnote').focus(); $('#pnote').scrollIntoView({block:'center'}); },
+  af(b){ S.af = b.dataset.k; tabToday(); },
+  setlevel(b){ tagTap(b, true); }, setcamp(b){ tagTap(b, false); },
+  setfu(b){ savePerson(S.contacts.find(c => c.id === S.person), {follow_up_on: b.dataset.d || null}, b.dataset.d ? 'Follow-up saved' : 'Follow-up cleared'); },
+  adddate(){ dateSheet(); },
+  deldate(b){ twoTap(b, 'Sure?', async () => { const r = await sb.from('port_events').delete().eq('id', b.dataset.id); if(r.error) return toast(r.error.message); S.dates = S.dates.filter(e => e.id !== b.dataset.id); toast('Date deleted'); render(); }); },
+  btsync2(b){ b.disabled = true; b.textContent = 'Syncing…'; btSync(true); },
+  crm(b){ S.crm = b.dataset.crm; tabCrm(); },
+  stage(b){ S.stage = b.dataset.stage; tabContacts(); },
+  days(b){ S.days = +b.dataset.days; tabInsights(); },
+  open(b, e){ if(e.target.closest('a')) return; S.tab = 'crm'; S.person = b.dataset.id; mark(); window.scrollTo(0, 0); render(); },
+  addcontact(){ contactSheet(null); },
+  async formlink(b){ try{ await navigator.clipboard.writeText(formUrl(b.dataset.k)); toast('Link copied'); }catch{ toast('Copy failed. Open the form and copy its address.'); } },
+  formdone(b){ formSave(b, x => formSet(x, {status:'done'}), 'Done'); },
+  formapply(b){ formSave(b, async x => {
+    const p = {full_name:x.name}; if(x.email) p.email = x.email; if(x.phone) p.phone = x.phone;
+    need(await sb.from('card_contacts').update(p).eq('id', x.contact_id));
+    if(Object.keys(x.data || {}).length) need(await sb.from('card_notes').insert({contact_id:x.contact_id, owner_id:S.user.id, body:formNote(x)}));
+    await formSet(x, {status:'done'});
+  }, 'Contact updated'); },
+  formadd(b){ formSave(b, async x => {
+    const c = need(await sb.from('card_contacts').insert({owner_id:S.user.id, card_id:x.card_id, full_name:x.name, email:x.email, phone:x.phone, source:'manual'}).select().single());
+    need(await sb.from('card_notes').insert({contact_id:c.id, owner_id:S.user.id, body:formNote(x)}));
+    await formSet(x, {contact_id:c.id, status:'done'});
+  }, 'Contact added'); },
+  btsync(){ btSync(true); },
+  async fdone(b){ const r = await sb.from('card_contacts').update({follow_up_on:null}).eq('id', b.dataset.id); if(r.error) return toast(r.error.message); const c = S.contacts.find(x => x.id === b.dataset.id); if(c) c.follow_up_on = null; toast('Done'); badge(); if(S.tab === 'today') tabToday(); else if(S.tab === 'cal') tabCal(); else tabFollow(); },
+  chpw(){ const box = passwordBox('Change password', () => { closeSheet(); toast('Password changed'); }, true); openSheet(box.html); box.wire(); },
+  out(){ signOutLocal(); },
+  outall(b){ twoTap(b, 'Tap again: signs out every device', () => sb.auth.signOut({scope:'global'}).then(() => { S.user = null; authScreen(); })); }
+};
+app.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if(b && ACT[b.dataset.act]) ACT[b.dataset.act](b, e); });
+app.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.matches('.crow')) ACT.open(e.target, e); });
+
+/* ---------------- go ---------------- */
+ownerBoot();
+</script>
+</body>
+</html>

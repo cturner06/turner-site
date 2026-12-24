@@ -90,9 +90,14 @@ form .btn{justify-self:start}
 #splash main,.hero .wrap,#founder .wrap,#contact .wrap,.two,.three{grid-template-columns:minmax(0,1fr)}
 #splash main{gap:36px}.pi{justify-self:center;max-width:420px}.hero .wrap{gap:32px}.hero img{width:150px;order:-1}#founder .wrap{gap:32px}#founder img{width:180px}#contact .wrap{gap:28px}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}nav{gap:0 18px}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#notice{background:var(--gold);color:#111;font-weight:600;text-align:center;padding:12px 18px}
+.three.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.three.n1{grid-template-columns:minmax(0,1fr)}
+@media(max-width:860px){.three.n2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
+<p id="notice" role="status" hidden></p>
 
 <div id="splash" class="dark">
 <svg class="bg" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><g opacity=".2"><circle cx="1130" cy="440" r="200"/><circle cx="1130" cy="440" r="290"/><circle cx="1130" cy="440" r="380" stroke-dasharray="3 9"/><circle cx="1130" cy="440" r="480"/><circle cx="1130" cy="440" r="600"/><circle cx="1130" cy="440" r="740"/></g><path opacity=".3" d="M560 846H640V812L672 786L704 812V846H760V800L806 764L852 800V846H910V820L936 800L962 820V846H1030V796L1084 754L1138 796V846H1200V816L1230 792L1260 816V846H1330V804L1378 768L1426 804V846H1440"/></svg>
@@ -100,9 +105,9 @@ form .btn{justify-self:start}
 <main class="wrap">
 <div class="say">
 <p class="kick">Education and growth · Real estate and technology</p>
-<h1>Learning never ends.</h1>
-<p>Like π, it keeps going, and it holds true every time. We teach real estate and technology in plain language, then help you grow with what you've learned.</p>
-<div class="row"><a class="btn" href="#real-estate">Real Estate</a><a class="btn" href="#technology">Technology</a><a class="btn line" href="#contact">Book a consultation</a></div>
+<h1 data-e="home.splash_h">Learning never ends.</h1>
+<p data-e="home.splash_p">Like π, it keeps going, and it holds true every time. We teach real estate and technology in plain language, then help you grow with what you've learned.</p>
+<div class="row"><a class="btn" href="#real-estate">Real Estate</a><a class="btn" href="#technology">Technology</a><a class="btn line" href="#contact" data-e="home.btn">Book a consultation</a></div>
 </div>
 <div class="pi">
 <svg viewBox="0 0 520 124" role="img" aria-label="People learning together"><rect width="520" height="124" fill="#2E2E2E"/><rect x="196" y="18" width="128" height="58" rx="3" fill="#C4A85F"/><path d="M214 36h60M214 48h88M214 60h44" stroke="#111" stroke-width="4"/><g fill="#8D8D8D"><circle cx="60" cy="66" r="15"/><path d="M30 124a30 34 0 0 1 60 0z"/><circle cx="140" cy="72" r="15"/><path d="M110 124a30 30 0 0 1 60 0z"/><circle cx="384" cy="72" r="15"/><path d="M354 124a30 30 0 0 1 60 0z"/><circle cx="462" cy="66" r="15"/><path d="M432 124a30 34 0 0 1 60 0z"/></g><g fill="#D9D9D9"><circle cx="220" cy="92" r="13"/><path d="M194 124a26 18 0 0 1 52 0z"/><circle cx="302" cy="92" r="13"/><path d="M276 124a26 18 0 0 1 52 0z"/></g></svg>
@@ -117,35 +122,35 @@ form .btn{justify-self:start}
 
 <div id="site">
 <header class="top"><div class="wrap"><a href="#splash"><img class="logo" src="image/logo-light-bg.png" width="700" height="162" alt="Turner Jones Management Group, home"></a>
-<nav aria-label="Main"><a href="#learn">Learn</a><a href="#real-estate">Real estate</a><a href="#technology">Technology</a><a href="#founder">Founder</a><a href="clients.html">Client sign-in</a><a class="btn" href="#contact">Book a consultation</a></nav></div></header>
+<nav aria-label="Main"><a href="#learn">Learn</a><a href="#real-estate">Real estate</a><a href="#technology">Technology</a><a href="#founder">Founder</a><a href="clients.html">Client sign-in</a><a class="btn" href="#contact" data-e="home.btn">Book a consultation</a></nav></div></header>
 <main>
 <section class="band hero">
 <svg class="bg" aria-hidden="true" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice"><g opacity=".45"><circle cx="1140" cy="250" r="210"/><circle cx="1140" cy="250" r="300"/><circle cx="1140" cy="250" r="390" stroke-dasharray="4 10"/><circle cx="1140" cy="250" r="490" opacity=".6"/></g></svg>
 <div class="wrap"><div class="say">
 <p class="kick">Education and growth · Real estate and technology</p>
-<h1>Learn it. Then grow with it.</h1>
-<p>Turner Jones Management Group is a business consulting company built for education and growth in two arenas: real estate and advanced technology. We teach first, then help you put it to work.</p>
-<div class="row"><a class="btn" href="#contact">Book a consultation</a><a class="btn line" href="#learn">Start learning</a></div>
+<h1 data-e="home.h">Learn it. Then grow with it.</h1>
+<p data-e="home.p">Turner Jones Management Group is a business consulting company built for education and growth in two arenas: real estate and advanced technology. We teach first, then help you put it to work.</p>
+<div class="row"><a class="btn" href="#contact" data-e="home.btn">Book a consultation</a><a class="btn line" href="#learn">Start learning</a></div>
 </div><img src="image/mark.png" alt="" width="358" height="332"></div>
 </section>
 
 <section class="band grey"><div class="wrap two">
-<article class="card" id="real-estate"><h2>Real Estate</h2>
-<p>Taught and guided by a licensed REALTOR® and Realtist, for people and organizations who want to own with confidence.</p>
-<p>Ways to find a home · Mortgages, explained · Technology for the home</p>
+<article class="card" id="real-estate"><h2 data-e="realestate.h">Real Estate</h2>
+<p data-e="realestate.p">Taught and guided by a licensed REALTOR® and Realtist, for people and organizations who want to own with confidence.</p>
+<p data-e="realestate.topics">Ways to find a home · Mortgages, explained · Technology for the home</p>
 <p class="strong">Brokerage services provided through eXp Realty, LLC.</p>
 <a href="#contact">Talk real estate</a></article>
-<article class="card" id="technology"><h2>Advanced Technology</h2>
-<p>Taught and guided by someone who runs systems for a living, sized for small teams and everyday people.</p>
+<article class="card" id="technology"><h2 data-e="technology.h">Advanced Technology</h2>
+<p data-e="technology.p">Taught and guided by someone who runs systems for a living, sized for small teams and everyday people.</p>
 <a href="#contact">Talk technology</a></article>
 </div></section>
 
 <section class="band"><div class="wrap">
-<div id="learn"><div class="head"><h2>Three ways to learn.</h2><p>Pick the one that fits how you learn. Each covers both real estate and technology.</p></div>
+<div id="learn"><div class="head"><h2 data-e="learn.h">Three ways to learn.</h2><p data-e="learn.p">Pick the one that fits how you learn. Each covers both real estate and technology.</p></div>
 <div class="three">
-<article class="card"><h3>Guides</h3><p>Short reads that explain one topic at a time, written for people who don't do this for a living.</p><p class="strong">Coming soon</p></article>
-<article class="card"><h3>Workshops</h3><p>Live sessions for churches, community groups, small businesses and schools. Bring one to your people.</p><p class="strong">Coming soon</p></article>
-<article class="card"><h3>One-on-one</h3><p>Sit down with Chris, bring your questions and leave with a plan you understand and can act on.</p><a href="#contact">Book a consultation</a></article>
+<article class="card" data-show="guides"><h3>Guides</h3><p data-e="learn.guides">Short reads that explain one topic at a time, written for people who don't do this for a living.</p><p class="strong" data-e="learn.guides_s">Coming soon</p></article>
+<article class="card" data-show="workshops"><h3>Workshops</h3><p data-e="learn.workshops">Live sessions for churches, community groups, small businesses and schools. Bring one to your people.</p><p class="strong" data-e="learn.workshops_s">Coming soon</p></article>
+<article class="card"><h3>One-on-one</h3><p data-e="learn.one">Sit down with Chris, bring your questions and leave with a plan you understand and can act on.</p><a href="#contact" data-e="home.btn">Book a consultation</a></article>
 </div></div>
 <div id="approach"><div class="head"><h2>How we work.</h2></div>
 <div class="three">
@@ -159,22 +164,23 @@ form .btn{justify-self:start}
 <svg class="bg" aria-hidden="true" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice"><g opacity=".3"><circle cx="1260" cy="210" r="150"/><circle cx="1260" cy="210" r="230"/><circle cx="1260" cy="210" r="310" stroke-dasharray="4 10"/><circle cx="1260" cy="210" r="400"/></g></svg>
 <div class="wrap"><img src="image/icon-192.png" alt="" width="192" height="192">
 <div class="say"><p class="kick" style="color:var(--gold-lt)">Founder</p><h2>Chris Turner</h2>
-<p class="creed">REALTOR®. Realtist. Community supporter. Veteran. Father. Son. Husband. Brother. Christian.</p>
-<p>Every one of those shapes how I teach and advise. I share what I've learned so the people and organizations around me can grow, and I give clients the same care I'd want for my own family.</p>
+<p class="creed" data-e="founder.creed">REALTOR®. Realtist. Community supporter. Veteran. Father. Son. Husband. Brother. Christian.</p>
+<p data-e="founder.bio">Every one of those shapes how I teach and advise. I share what I've learned so the people and organizations around me can grow, and I give clients the same care I'd want for my own family.</p>
 <a class="btn line" href="https://card.turnerjonesmgmt.com/?u=chris">Save my contact</a></div></div>
 </section>
 
 <section class="band" id="contact"><div class="wrap">
-<div class="say"><h2>Tell us what you want to learn or grow.</h2><p>The first conversation is about where you are and where you want to be.</p>
+<div class="say"><h2 data-e="contact.h">Tell us what you want to learn or grow.</h2><p data-e="contact.p">The first conversation is about where you are and where you want to be.</p>
 <div><a href="mailto:chris@turnerjonesmgmt.com">chris@turnerjonesmgmt.com</a><br><a href="tel:+16784624969">678-462-4969</a></div></div>
-<form id="form">
+<form id="form" data-show="form">
+<label class="hp" aria-hidden="true">Leave this empty<input id="f-hp" name="website" tabindex="-1" autocomplete="off"></label>
 <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
 <label>Organization (optional)<input id="f-org" name="org" autocomplete="organization"></label>
 <label>Email<input id="f-email" type="email" name="email" autocomplete="email" required></label>
 <label>Phone (optional)<input id="f-phone" type="tel" name="phone" autocomplete="tel"></label>
 <label class="full">I want to<select id="f-topic" name="topic"><option>Book a consultation</option><option>Learn about real estate</option><option>Learn about technology</option><option>Bring a workshop to my group</option></select></label>
 <label class="full">What's going on<textarea id="f-msg" name="message" rows="4" required></textarea></label>
-<button class="btn" type="submit">Send</button>
+<button class="btn" type="submit" id="send">Send</button>
 <p class="full" id="note" role="status" hidden>Your email app should open with this message filled in. Press send there to finish. If nothing opened, email chris@turnerjonesmgmt.com or call 678-462-4969.</p>
 </form></div></section>
 </main>
@@ -195,13 +201,38 @@ const show = () => {
 addEventListener('hashchange', show);
 show();
 $('year').textContent = new Date().getFullYear();
-$('form').addEventListener('submit', e => {
+const API = 'https://uqkycimmzuooavqpkzho.supabase.co/rest/v1/', KEY = 'sb_publishable_qhoLJb5qPeJuD41IHe5RPQ_vJ41Vblz';
+const NOTE = $('note').textContent;
+$('form').addEventListener('submit', async e => {
   e.preventDefault();
-  const v = id => $(id).value.trim();
-  const body = [v('f-msg'), '', 'Name: ' + v('f-name'), v('f-org') && 'Organization: ' + v('f-org'), 'Email: ' + v('f-email'), v('f-phone') && 'Phone: ' + v('f-phone')].filter((x, i) => x || i === 1).join('\r\n');
-  $('note').hidden = false;
-  location.href = 'mailto:chris@turnerjonesmgmt.com?subject=' + encodeURIComponent('Website: ' + v('f-topic')) + '&body=' + encodeURIComponent(body);
+  const v = id => $(id).value.trim(), say = t => { $('note').textContent = t; $('note').hidden = false; };
+  $('send').disabled = true;
+  try {
+    if (!v('f-hp')) {
+      const r = await fetch(API + 'rpc/site_inquire', {method:'POST', headers:{'Content-Type':'application/json', apikey:KEY},
+        body: JSON.stringify({p_topic:v('f-topic'), p_name:v('f-name'), p_org:v('f-org'), p_email:v('f-email'), p_phone:v('f-phone'), p_message:v('f-msg')})});
+      if (r.status === 400) { say((await r.json()).message || 'Please check the form and try again.'); return; }
+      if (!r.ok) throw 0;
+    }
+    e.target.reset(); say('Your message was sent. Thank you.');
+  } catch {
+    // The form could not be saved, so fall back to the visitor's own email app.
+    const body = [v('f-msg'), '', 'Name: ' + v('f-name'), v('f-org') && 'Organization: ' + v('f-org'), 'Email: ' + v('f-email'), v('f-phone') && 'Phone: ' + v('f-phone')].filter((x, i) => x || i === 1).join('\r\n');
+    say(NOTE);
+    location.href = 'mailto:chris@turnerjonesmgmt.com?subject=' + encodeURIComponent('Website: ' + v('f-topic')) + '&body=' + encodeURIComponent(body);
+  } finally { $('send').disabled = false; }
 });
+/* Wording and sections changed in the admin side. Anything not changed there keeps what is written in this file. */
+const base = new Map([...document.querySelectorAll('[data-e]')].map(el => [el, el.textContent]));
+const paint = rows => {
+  const d = Object.fromEntries(rows.map(x => [x.page, x.data || {}])), show = d.show || {};
+  base.forEach((was, el) => { const [p, k] = el.dataset.e.split('.'), t = (d[p] || {})[k], now = typeof t === 'string' && t.trim() ? t : was; if (el.textContent !== now) el.textContent = now; });
+  document.querySelectorAll('[data-show]').forEach(el => { el.hidden = show[el.dataset.show] === false; });
+  const three = document.querySelector('#learn .three'), n = [...three.children].filter(c => !c.hidden).length; three.className = 'three' + (n < 3 ? ' n' + n : '');
+  $('notice').textContent = show.notice || ''; $('notice').hidden = !(show.notice_on === true && show.notice);
+};
+try { const was = localStorage.getItem('site-words'); if (was) paint(JSON.parse(was)); } catch {}
+fetch(API + 'site_content?select=page,data', {headers:{apikey:KEY}}).then(r => r.ok ? r.json() : null).then(rows => { if (!Array.isArray(rows)) return; paint(rows); try { localStorage.setItem('site-words', JSON.stringify(rows)); } catch {} }).catch(() => {});
 }
 /* Counts a visit: one number per day, nothing about the visitor. */
 fetch('https://uqkycimmzuooavqpkzho.supabase.co/rest/v1/rpc/card_site_visit', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json', apikey:'sb_publishable_qhoLJb5qPeJuD41IHe5RPQ_vJ41Vblz'}, body:'{}'}).catch(() => {});
