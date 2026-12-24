@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turner Jones Management Group</title>
+<meta name="description" content="Education and growth in real estate and technology. Turner Jones Management Group teaches first, then helps you put it to work.">
+<link rel="icon" type="image/png" sizes="32x32" href="image/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="image/icon-192.png">
+<link rel="apple-touch-icon" href="image/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#111;--soft:#3B404A;--line:#DADCE0;--gold:#B09552;--gold-lt:#C4A85F;--gold-dk:#6B5719}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+p,ul{margin:0}
+a{color:var(--gold-dk)}a:hover{color:#4A3C10}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding-inline:clamp(18px,4vw,32px)}
+.kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--gold-dk)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:4px;border:1px solid var(--gold);background:var(--gold);color:#111;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--gold-lt);color:#111}
+.btn.line{background:none;border-color:#111}.btn.line:hover{background:#111;color:#fff}
+.dark .btn.line{color:#fff;border-color:#8A8A8A}.dark .btn.line:hover{background:#fff;color:#111}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--gold);stroke-width:2}
+.dark{background:#111;color:#fff}
+
+#splash{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+#splash>:not(.bg){position:relative}
+#splash header{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between;padding-block:22px}
+#splash header a{color:#fff;font-weight:600;text-decoration:none;padding:12px 0}#splash header a:hover{color:var(--gold-lt)}
+.logo{display:block;height:auto;width:min(250px,62vw)}
+#splash main{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-block:28px 44px}
+#splash .say{display:grid;gap:22px;justify-items:start}
+#splash .kick{color:var(--gold-lt)}
+#splash h1{font-size:clamp(46px,6vw,84px);line-height:.98}
+#splash .say p:not(.kick){font-size:19px;color:#D9D9D9;max-width:33em}
+.pi{display:grid;gap:14px;max-width:520px;width:100%;justify-self:end}
+.pi svg{display:block;width:100%;height:auto;border-radius:6px}
+.legs{display:grid;grid-template-columns:1fr 1fr;gap:14%;padding-inline:11%}
+.legs svg:first-child{border-bottom-left-radius:90px}
+#splash footer{border-top:1px solid #3A3A3A;background:#111}
+#splash footer .wrap{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;padding-block:16px;font-size:14px;color:#BDBDBD}
+.digits{letter-spacing:.25em}
+
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;padding-block:12px}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;font-weight:500;font-size:15px}
+nav a:not(.btn){color:#111;text-decoration:none;padding:12px 0}nav a:not(.btn):hover{color:var(--gold-dk);text-decoration:underline}
+.band{position:relative;overflow:hidden}.band>.wrap{position:relative;padding-block:clamp(44px,6vw,68px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:72px;align-items:center}
+.hero .say{display:grid;gap:20px;justify-items:start}
+.hero h1{font-size:clamp(40px,5.6vw,76px);line-height:1}
+.hero p:not(.kick){font-size:19px;color:var(--soft);max-width:34em}
+.hero img{width:100%;height:auto;display:block}
+h2{font-size:clamp(28px,3.4vw,42px)}
+.grey{background:#F4F4F6;border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+.card p{color:var(--soft)}.card>a:last-child{margin-top:auto;font-weight:600;padding:10px 0}
+.card h2{font-size:32px}.card h3{font-size:22px}
+.card .strong{color:#111;font-weight:600}
+.head{display:grid;gap:10px;margin-bottom:28px;font-size:17px;color:var(--soft)}.head h2{color:#111}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rule{border-top:3px solid #111;padding-top:18px;display:grid;gap:10px;align-content:start}
+.rule h3{font-size:24px}.rule p{color:var(--soft)}
+#approach{margin-top:clamp(44px,6vw,68px)}
+#founder .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:center}
+#founder img{width:100%;height:auto;display:block}
+#founder .say{display:grid;gap:20px;justify-items:start}
+#founder .creed{font:600 clamp(20px,2.3vw,28px)/1.4 'Space Grotesk',Inter,sans-serif}
+#founder .say p:last-of-type{color:#C9CCD3;max-width:38em}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:48px}
+#contact .say{display:grid;gap:14px;align-content:start}
+#contact .say p{font-size:17px;color:var(--soft)}
+#contact .say a{font-weight:600;display:inline-block;padding:8px 0;overflow-wrap:anywhere}
+form{background:#F4F4F6;border:1px solid var(--line);border-radius:6px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .full{grid-column:1/-1}
+label{font-size:14px;font-weight:600;display:grid;gap:6px;align-content:start}
+input,select,textarea{font:400 16px/1.4 Inter,system-ui,sans-serif;width:100%;min-height:46px;padding:11px 13px;border:1px solid #7C818B;border-radius:4px;background:#fff;color:#111}
+form .btn{justify-self:start}
+#note{font-weight:600}
+.foot{border-top:1px solid var(--line);font-size:14px;color:#4A4F59}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;padding-block:24px}
+@media(max-width:860px){
+#splash main,.hero .wrap,#founder .wrap,#contact .wrap,.two,.three{grid-template-columns:minmax(0,1fr)}
+#splash main{gap:36px}.pi{justify-self:center;max-width:420px}.hero .wrap{gap:32px}.hero img{width:150px;order:-1}#founder .wrap{gap:32px}#founder img{width:180px}#contact .wrap{gap:28px}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}nav{gap:0 18px}}
+</style>
+</head>
+<body>
+
+<div id="splash" class="dark">
+<svg class="bg" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><g opacity=".2"><circle cx="1130" cy="440" r="200"/><circle cx="1130" cy="440" r="290"/><circle cx="1130" cy="440" r="380" stroke-dasharray="3 9"/><circle cx="1130" cy="440" r="480"/><circle cx="1130" cy="440" r="600"/><circle cx="1130" cy="440" r="740"/></g><path opacity=".3" d="M560 846H640V812L672 786L704 812V846H760V800L806 764L852 800V846H910V820L936 800L962 820V846H1030V796L1084 754L1138 796V846H1200V816L1230 792L1260 816V846H1330V804L1378 768L1426 804V846H1440"/></svg>
+<header class="wrap"><img class="logo" src="image/logo-dark-bg.png" width="700" height="162" alt="Turner Jones Management Group"><a href="#site">Enter the site</a></header>
+<main class="wrap">
+<div class="say">
+<p class="kick">Education and growth · Real estate and technology</p>
+<h1>Learning never ends.</h1>
+<p>Like π, it keeps going, and it holds true every time. We teach real estate and technology in plain language, then help you grow with what you've learned.</p>
+<div class="row"><a class="btn" href="#real-estate">Real Estate</a><a class="btn" href="#technology">Technology</a><a class="btn line" href="#contact">Book a consultation</a></div>
+</div>
+<div class="pi">
+<svg viewBox="0 0 520 124" role="img" aria-label="People learning together"><rect width="520" height="124" fill="#2E2E2E"/><rect x="196" y="18" width="128" height="58" rx="3" fill="#C4A85F"/><path d="M214 36h60M214 48h88M214 60h44" stroke="#111" stroke-width="4"/><g fill="#8D8D8D"><circle cx="60" cy="66" r="15"/><path d="M30 124a30 34 0 0 1 60 0z"/><circle cx="140" cy="72" r="15"/><path d="M110 124a30 30 0 0 1 60 0z"/><circle cx="384" cy="72" r="15"/><path d="M354 124a30 30 0 0 1 60 0z"/><circle cx="462" cy="66" r="15"/><path d="M432 124a30 34 0 0 1 60 0z"/></g><g fill="#D9D9D9"><circle cx="220" cy="92" r="13"/><path d="M194 124a26 18 0 0 1 52 0z"/><circle cx="302" cy="92" r="13"/><path d="M276 124a26 18 0 0 1 52 0z"/></g></svg>
+<div class="legs">
+<svg viewBox="0 0 180 290" role="img" aria-label="Technology"><rect width="180" height="290" fill="#5C4E2B"/><g fill="none" stroke="#E3CB8B" stroke-width="3"><path d="M70 105V60H40M90 105V34M110 105V60H142M70 185V232H46M90 185V258M110 185V226H146M50 125H22M50 165H22M130 125H160M130 165H160"/><g fill="#5C4E2B"><circle cx="36" cy="60" r="5"/><circle cx="90" cy="30" r="5"/><circle cx="146" cy="60" r="5"/><circle cx="42" cy="232" r="5"/><circle cx="90" cy="262" r="5"/><circle cx="150" cy="226" r="5"/></g></g><rect x="50" y="105" width="80" height="80" rx="6" fill="#111"/><rect x="70" y="125" width="40" height="40" rx="3" fill="#C4A85F"/></svg>
+<svg viewBox="0 0 180 290" role="img" aria-label="A home"><rect width="180" height="290" fill="#2E2E2E"/><circle cx="136" cy="58" r="20" fill="#C4A85F"/><path d="M0 236h180v54H0z" fill="#1C1C1C"/><path d="M34 150h112v86H34z" fill="#D9D9D9"/><path d="M20 154L90 92l70 62z" fill="#8D8D8D"/><path d="M78 186h26v50H78z" fill="#5C4E2B"/><path d="M46 166h22v24H46zM114 166h22v24h-22z" fill="#C4A85F"/><path d="M80 236h22l14 54H66z" fill="#4A4A4A"/></svg>
+</div>
+</div>
+</main>
+<footer><div class="wrap"><p class="digits" aria-hidden="true">3.14159265358979…</p><p>Turner Jones Management Group LLC · Real estate brokerage services provided through eXp Realty, LLC</p></div></footer>
+</div>
+
+<div id="site">
+<header class="top"><div class="wrap"><a href="#splash"><img class="logo" src="image/logo-light-bg.png" width="700" height="162" alt="Turner Jones Management Group, home"></a>
+<nav aria-label="Main"><a href="#learn">Learn</a><a href="#real-estate">Real estate</a><a href="#technology">Technology</a><a href="#founder">Founder</a><a class="btn" href="#contact">Book a consultation</a></nav></div></header>
+<main>
+<section class="band hero">
+<svg class="bg" aria-hidden="true" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice"><g opacity=".45"><circle cx="1140" cy="250" r="210"/><circle cx="1140" cy="250" r="300"/><circle cx="1140" cy="250" r="390" stroke-dasharray="4 10"/><circle cx="1140" cy="250" r="490" opacity=".6"/></g></svg>
+<div class="wrap"><div class="say">
+<p class="kick">Education and growth · Real estate and technology</p>
+<h1>Learn it. Then grow with it.</h1>
+<p>Turner Jones Management Group is a business consulting company built for education and growth in two arenas: real estate and advanced technology. We teach first, then help you put it to work.</p>
+<div class="row"><a class="btn" href="#contact">Book a consultation</a><a class="btn line" href="#learn">Start learning</a></div>
+</div><img src="image/mark.png" alt="" width="358" height="332"></div>
+</section>
+
+<section class="band grey"><div class="wrap two">
+<article class="card" id="real-estate"><h2>Real Estate</h2>
+<p>Taught and guided by a licensed REALTOR® and Realtist, for people and organizations who want to own with confidence.</p>
+<p>Ways to find a home · Mortgages, explained · Technology for the home</p>
+<p class="strong">Brokerage services provided through eXp Realty, LLC.</p>
+<a href="#contact">Talk real estate</a></article>
+<article class="card" id="technology"><h2>Advanced Technology</h2>
+<p>Taught and guided by someone who runs systems for a living, sized for small teams and everyday people.</p>
+<a href="#contact">Talk technology</a></article>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div id="learn"><div class="head"><h2>Three ways to learn.</h2><p>Pick the one that fits how you learn. Each covers both real estate and technology.</p></div>
+<div class="three">
+<article class="card"><h3>Guides</h3><p>Short reads that explain one topic at a time, written for people who don't do this for a living.</p><p class="strong">Coming soon</p></article>
+<article class="card"><h3>Workshops</h3><p>Live sessions for churches, community groups, small businesses and schools. Bring one to your people.</p><p class="strong">Coming soon</p></article>
+<article class="card"><h3>One-on-one</h3><p>Sit down with Chris, bring your questions and leave with a plan you understand and can act on.</p><a href="#contact">Book a consultation</a></article>
+</div></div>
+<div id="approach"><div class="head"><h2>How we work.</h2></div>
+<div class="three">
+<div class="rule"><h3>Teach first.</h3><p>You should understand a decision before you make it. We explain the why before we recommend the what.</p></div>
+<div class="rule"><h3>Keep it simple.</h3><p>The simple answer that works beats the impressive one that doesn't. No jargon, no mystery.</p></div>
+<div class="rule"><h3>Trust, but verify.</h3><p>We check the facts ourselves, and show you how to check them too.</p></div>
+</div></div>
+</div></section>
+
+<section class="band dark" id="founder">
+<svg class="bg" aria-hidden="true" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice"><g opacity=".3"><circle cx="1260" cy="210" r="150"/><circle cx="1260" cy="210" r="230"/><circle cx="1260" cy="210" r="310" stroke-dasharray="4 10"/><circle cx="1260" cy="210" r="400"/></g></svg>
+<div class="wrap"><img src="image/icon-192.png" alt="" width="192" height="192">
+<div class="say"><p class="kick" style="color:var(--gold-lt)">Founder</p><h2>Chris Turner</h2>
+<p class="creed">REALTOR®. Realtist. Community supporter. Veteran. Father. Son. Husband. Brother. Christian.</p>
+<p>Every one of those shapes how I teach and advise. I share what I've learned so the people and organizations around me can grow, and I give clients the same care I'd want for my own family.</p>
+<a class="btn line" href="https://card.turnerjonesmgmt.com/?u=chris">Save my contact</a></div></div>
+</section>
+
+<section class="band" id="contact"><div class="wrap">
+<div class="say"><h2>Tell us what you want to learn or grow.</h2><p>The first conversation is about where you are and where you want to be.</p>
+<div><a href="mailto:chris@turnerjonesmgmt.com">chris@turnerjonesmgmt.com</a><br><a href="tel:+16784624969">678-462-4969</a></div></div>
+<form id="form">
+<label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+<label>Organization (optional)<input id="f-org" name="org" autocomplete="organization"></label>
+<label>Email<input id="f-email" type="email" name="email" autocomplete="email" required></label>
+<label>Phone (optional)<input id="f-phone" type="tel" name="phone" autocomplete="tel"></label>
+<label class="full">I want to<select id="f-topic" name="topic"><option>Book a consultation</option><option>Learn about real estate</option><option>Learn about technology</option><option>Bring a workshop to my group</option></select></label>
+<label class="full">What's going on<textarea id="f-msg" name="message" rows="4" required></textarea></label>
+<button class="btn" type="submit">Send</button>
+<p class="full" id="note" role="status" hidden>Your email app should open with this message filled in. Press send there to finish. If nothing opened, email chris@turnerjonesmgmt.com or call 678-462-4969.</p>
+</form></div></section>
+</main>
+<footer class="foot"><div class="wrap"><p>Turner Jones Management Group LLC · Real estate brokerage services provided through eXp Realty, LLC · Equal Housing Opportunity</p><p>© <span id="year">2026</span></p></div></footer>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+// The splash shows at the plain address; any section link opens the inside page.
+const show = () => {
+  const id = location.hash.slice(1), target = id && $(id);
+  const inside = !!target && !!target.closest('#site');
+  $('splash').hidden = inside;
+  $('site').hidden = !inside;
+  if (inside && id !== 'site') target.scrollIntoView(); else scrollTo(0, 0);
+};
+addEventListener('hashchange', show);
+show();
+$('year').textContent = new Date().getFullYear();
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  const body = [v('f-msg'), '', 'Name: ' + v('f-name'), v('f-org') && 'Organization: ' + v('f-org'), 'Email: ' + v('f-email'), v('f-phone') && 'Phone: ' + v('f-phone')].filter((x, i) => x || i === 1).join('\r\n');
+  $('note').hidden = false;
+  location.href = 'mailto:chris@turnerjonesmgmt.com?subject=' + encodeURIComponent('Website: ' + v('f-topic')) + '&body=' + encodeURIComponent(body);
+});
+}
+</script>
+</body>
+</html>
