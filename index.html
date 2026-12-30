@@ -279,5 +279,21 @@ fetch(API + 'site_content?select=page,data', {headers:{apikey:KEY}}).then(r => r
 /* Counts a visit: one number per day, nothing about the visitor. */
 fetch('https://uqkycimmzuooavqpkzho.supabase.co/rest/v1/rpc/card_site_visit', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json', apikey:'sb_publishable_qhoLJb5qPeJuD41IHe5RPQ_vJ41Vblz'}, body:'{}'}).catch(() => {});
 </script>
+<script>
+/* Feedback button, for Chris only. It shows only in a browser where he turned it on by opening this page with ?feedback=on (and off with ?feedback=off).
+   It opens the note box in his planner, which needs his own sign-in. Only the name of the screen goes along, never the full address. */
+(() => {
+  const ask = new URLSearchParams(location.search).get('feedback'); let on = false;
+  try { if (ask === 'on') localStorage.setItem('tj-feedback', '1'); if (ask === 'off') localStorage.removeItem('tj-feedback'); on = localStorage.getItem('tj-feedback') === '1'; } catch { on = ask === 'on'; }
+  if (ask) history.replaceState(null, '', location.pathname + location.hash);
+  if (!on) return;
+  const page = () => !document.getElementById('splash').hidden ? 'First screen' : ({ home: 'Home', 'real-estate': 'Real Estate' })[document.querySelector('[data-view]:not([hidden])')?.id] || 'Inside page';
+  const a = document.createElement('a'); a.id = 'tj-fb'; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = 'Feedback'; a.setAttribute('aria-label', 'Send feedback');
+  a.href = 'https://todo.turnerjonesmgmt.com/?feedback=turnerjones'; a.addEventListener('click', () => { a.href = 'https://todo.turnerjonesmgmt.com/?feedback=turnerjones&page=' + encodeURIComponent(page()); });
+  a.style.cssText = 'position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#111;color:#C4A85F;border:1px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.3)';
+  a.innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/></svg>';
+  document.body.append(a);
+})();
+</script>
 </body>
 </html>
