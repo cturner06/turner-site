@@ -35,6 +35,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn:disabled{opacity:.55;cursor:default}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .row{display:flex;gap:8px;align-items:center}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}
+.tagp{gap:6px}.tagp .row[hidden]{display:none}.own .tagp button.chip{min-height:36px;padding:0 12px}.own .tagp select{min-height:44px;font-size:16px}
 .col{display:flex;flex-direction:column;gap:8px}
 label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}
 input[type=text],input[type=email],input[type=password],input[type=tel],input[type=search],input[type=date],select,textarea{width:100%;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel);padding:6px 10px;color:var(--text)}
@@ -139,6 +140,34 @@ button.chip{cursor:pointer;min-height:32px}button.chip.on{background:var(--acc);
 .pth.logo{background-color:#fff;background-size:contain}.pth.banner{aspect-ratio:2/1;grid-column:span 2}.pth.add{border:1px dashed var(--line)}.pth.on{border-color:var(--acc)}
 .pth input{position:absolute;inset:0;opacity:0;cursor:pointer}.pth .x{position:absolute;top:2px;right:2px;background:rgba(15,22,32,.85)}
 .swatch{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}.swatch.on{border-color:var(--text)}
+/* build 18: CRM tab */
+.crmseg button{min-height:40px;font-size:12px}
+.own .crmv .btn:not(.sm){min-height:44px}.own .crmv .btn.sm{min-height:36px}.own .crmv button.chip{min-height:38px}.own .crmv input[type=search],.own .crmv label.f input,.own .crmv label.f select{min-height:44px;font-size:16px}
+.own .crmv label.f{font-size:13px}.own .crmv textarea{min-height:130px;font-size:16px}
+.steps{display:flex;gap:4px;padding:0 12px 4px}.steps span{flex:1;text-align:center;font-size:12px;font-weight:600;color:var(--mute);border-top:3px solid var(--line);padding-top:4px}.steps .on{color:var(--acc);border-color:var(--acc)}.steps .ok{border-color:#8a6c38}
+.foot2{position:fixed;left:0;right:0;bottom:calc(53px + env(safe-area-inset-bottom));max-width:460px;margin:auto;background:var(--panel);border-top:1px solid var(--line);padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:5}.foot2 b{display:block;font-size:15px}.foot2 i{font-style:normal;font-size:12px;color:var(--mute)}
+.own .main.tall{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;text-align:left}.opt span{font-size:12px;color:var(--mute);text-align:right}.opt.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.bign{display:flex;align-items:center;gap:12px;font-size:15px}.bign b{font:700 44px/1 "Space Grotesk",sans-serif;color:var(--acc)}
+.tk{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}.tk.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}.track{height:5px;border-radius:9px;background:var(--chip);margin-top:-2px}.track i{display:block;height:5px;border-radius:9px;background:var(--acc)}
+.ask{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;background:var(--panel);border:1px solid var(--acc)}
+.inbox{display:flex;gap:10px;align-items:center;background:#fff;color:#1c1c1c;border-radius:10px 10px 0 0;padding:10px 12px;margin-bottom:-6px;font-size:13px}.inbox i{width:36px;height:36px;flex:none;border-radius:50%;background:#14514A;color:#fff;font:700 13px/36px Inter,sans-serif;text-align:center}.inbox div{min-width:0}.inbox b,.inbox span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.inbox span{color:#555}
+.mailpv{border-radius:0 0 10px 10px;overflow:hidden;pointer-events:none;overflow-wrap:anywhere}
+.bd{display:grid;grid-template-columns:96px 1fr;gap:8px}.opt:focus-visible,.crmv button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* build 30: Help page and Show me guided setups */
+.htop{display:flex;gap:4px;flex-shrink:0}.htop button{min-width:28px;height:28px;padding:0 8px;border-radius:99px;border:1px solid var(--acc);background:none;color:var(--acc);font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}.htop.slim .w{display:none}
+.hv select,.hv input[type=search]{min-height:44px!important;font-size:16px!important}
+.hv .btn{min-height:44px}.hv .chip{min-height:38px!important;padding:0 12px!important}
+.hv h3{margin:14px 0 4px;font-size:15px;scroll-margin-top:12px}.hv h3.hl{color:var(--acc)}.hv ol,.hv ul{margin:0;padding-left:22px}.hv li,.hv p{font-size:14px;line-height:1.5;margin:0 0 4px}
+#sheet details{border-bottom:1px solid var(--chip)}#sheet summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--acc);cursor:pointer}#sheet .smrow{display:block;width:100%;min-height:48px;padding:6px 4px;border:0;background:none;text-align:left;cursor:pointer}.smrow b,.smrow span{display:block}
+.tshade{position:fixed;z-index:90;background:rgba(0,0,0,.62)}.tshade.tfull{inset:0;display:flex;align-items:center;justify-content:center;padding:16px}
+.tblock{position:fixed;z-index:91}.tring{position:fixed;z-index:91;pointer-events:none;border-radius:12px;box-shadow:0 0 0 3px #F2B61D,0 0 0 7px rgba(242,182,29,.35)}
+.tbubble{position:fixed;z-index:92;width:min(340px,calc(100vw - 16px));padding:12px 14px;border-radius:12px;background:#fff;color:#1D1D1D;box-shadow:0 8px 28px rgba(0,0,0,.5),inset 0 0 0 2px #F2B61D}
+.tbubble.big{position:static;max-height:90vh;overflow:auto;padding:18px}.tbubble h3{margin:0 0 8px;font-size:20px}.tbubble .tstep{font-size:12px;font-weight:700;color:#5E5E5E;margin:0 0 4px}
+.tbubble p{margin:0 0 10px;font-size:16px;font-weight:600;line-height:1.35}.tbubble.big p{font-weight:400}.tbtns{display:flex;justify-content:flex-end;gap:8px}
+.tbtn{min-height:44px;padding:8px 14px;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;background:#EAE4DA;color:#1D1D1D}.tbtn.go{background:#0F1620;color:#fff}.tbtn[hidden]{display:none}.touring #toast{z-index:95}
+@media (prefers-reduced-motion:no-preference){.tring{animation:tpulse 1.4s ease-in-out infinite}@keyframes tpulse{50%{box-shadow:0 0 0 3px #F2B61D,0 0 0 12px rgba(242,182,29,.12)}}}
 /* website admin: the website's own colors, and bigger targets */
 :root{--bg:#FFFFFF;--panel:#F4F4F6;--chip:#E3E5E9;--line:#C9CCD2;--text:#111111;--mute:#3B404A;--acc:#B09552;--accink:#111111;--deep:#6B5719;--bad:#A3271B}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -163,6 +192,14 @@ input[type=text],input[type=email],input[type=password],input[type=tel],input[ty
 .pv{border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;overflow-wrap:anywhere}.pv.dark{background:#111;color:#fff;border-color:#111}.pv p{margin:0;font-size:14px;line-height:1.5}
 .pv .h{font:700 24px/1.15 "Space Grotesk",sans-serif}.pv .b{background:var(--acc);color:#111;border-radius:4px;padding:10px 16px;font-weight:600;font-size:13px}
 [hidden]{display:none!important}#df .two{grid-template-columns:1fr}
+/* the CRM, Help and Show me screens from Digital Card, on a white page */
+.seg button{color:var(--mute)}.seg button.on{color:var(--accink)}.crmseg{margin:0 16px 4px}.crmseg button{min-height:44px;font-size:12px}
+.steps .on,.hv h3.hl,#sheet summary{color:var(--deep)}.steps{padding:0 16px 4px}.steps .on{border-color:var(--deep)}.bign b{color:var(--deep)}
+.opt,.tk,.ask,.inbox{border-radius:6px}.opt{background:#fff;min-height:48px}.tk{background:#fff}.tk.on{background:var(--deep);border-color:var(--deep);color:#fff}.inbox{border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0}.mailpv{border:1px solid var(--line);border-top:0}
+.own .crmv .btn.sm{min-height:44px}.own .crmv button.chip{min-height:44px}.foot2{bottom:calc(58px + env(safe-area-inset-bottom));background:#fff;padding:8px 16px}.own .main.tall{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.own .tagp button.chip,.own .tagp select{min-height:44px}
+.htop button{min-width:40px;height:44px;border-radius:4px;border-color:var(--line);background:#fff;color:var(--deep);font-size:15px}.hv .chip{min-height:44px!important}.hv .sec{gap:10px}
+@media (max-width:389px){.own .top{padding:14px 12px 8px;gap:6px}.own .top h1{font-size:20px}.htop button{min-width:36px}.own .top .btn.sm{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -171,18 +208,18 @@ input[type=text],input[type=email],input[type=password],input[type=tel],input[ty
 <div id="toast" hidden role="status"></div>
 <script>
 'use strict';
-/* Website admin. Built from Digital Card build 16 by make_admin.py: change the CRM there, and the website screens in admin-extra.js. */
-const BUILD = 1;
+/* Website admin. Built from Digital Card build 30 by make_admin.py: change the CRM there, and the website screens in admin-extra.js. Bump BUILD on every change. */
+const BUILD = 3;
 const APP_NAME = 'Turner Jones admin';
 const CARD = 'https://card.turnerjonesmgmt.com/';
 const SUPABASE_URL = 'https://uqkycimmzuooavqpkzho.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_qhoLJb5qPeJuD41IHe5RPQ_vJ41Vblz';
 const SB_SRC = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js';
 const STAGES = [['lead','Lead'],['active','Active'],['contract','Contract'],['closed','Closed'],['past','Past client'],['network','Network']];
-/* build 14: lead level and campaigns are tags. In BoldTrail, each tag starts the Smart Campaign of the same name. */
+/* build 14: the lead level is a tag. build 18: campaigns moved to the CRM tab; the old campaign tags are only kept out of sight. */
 const LEVELS = [['tj-cold','Cold'],['tj-warm','Warm'],['tj-hot','Hot']];
-const CAMPAIGNS = [['tj-news','Marketing'],['tj-pastclient','Past client'],['tj-survey','Survey'],['tj-update','Contact update'],['tj-wishlist','Wish list']];
-const TJ = new Set(LEVELS.concat(CAMPAIGNS).map(x => x[0]));
+const OLDCAMP = new Set(['tj-news', 'tj-pastclient', 'tj-survey', 'tj-update', 'tj-wishlist']);
+const TJ = new Set([...LEVELS.map(x => x[0]), ...OLDCAMP]);
 const levelOf = c => LEVELS.find(l => (c.tags || []).includes(l[0]));
 const FORMS = {wish:'Home wish list', update:'Contact update', survey:'Survey'};
 /* ---------------- helpers ---------------- */
@@ -232,7 +269,7 @@ const btCall = (op, token, keepalive, quick) => fetch(`${SUPABASE_URL}/functions
    OWNER APP  (sign-in follows "09 Standard – Sign-in & Access")
    ===================================================================== */
 let sb = null;
-const S = {user:null, people:null, items:[], photos:[], cards:[], contacts:[], forms:[], cur:null, tab:'today', person:null, inq:null, inqs:[], web:{}, page:null, draft:{}, words:null, af:'all', act:[], ports:[], dates:[], pset:null, alerts:null, site:[], cviews:0, boss:false, crm:'contacts', stage:'all', q:'', days:7, bt:null, btl:{}, btBusy:false};
+const S = {user:null, people:null, items:[], photos:[], cards:[], contacts:[], forms:[], cur:null, tab:'today', person:null, inq:null, inqs:[], web:{}, page:null, draft:{}, words:null, af:'all', act:[], ports:[], dates:[], pset:null, alerts:null, site:[], cviews:0, boss:false, crm:'contacts', stage:'all', q:'', days:7, bt:null, btl:{}, btBusy:false, view:null, ask:null, q2:''};
 const RECOVERY = /type=recovery/.test(location.hash);
 /* Shared sign-in across the family apps: the session lives in a cookie on .turnerjonesmgmt.com.
    Copied from To-Do (build 43). Do not change the adapter or the 'tp-auth' key. */
@@ -280,6 +317,7 @@ function recoveryScreen(){
 async function signOutLocal(){ await sb.auth.signOut({scope:'local'}); S.user = null; authScreen(); }
 const need = r => { if(r.error) throw r.error; return r.data; };
 /* Card types are starting points only. Anything can be changed on the card afterwards. */
+const clone = x => JSON.parse(JSON.stringify(x));
 const cardName = id => { const c = S.cards.find(x => x.id === id); return c ? c.name : ''; };
 const main = () => $('#crmmain') || $('#main');
 /* build 13: the database hands back 1,000 rows at a time, so read on until there are no more. */
@@ -289,7 +327,7 @@ async function loadContacts(){ S.contacts = await readContacts(); }
 /* build 13: BoldTrail status. Quietly does nothing until the database side is installed. */
 async function loadBt(){
   const [s, l] = await Promise.all([sb.from('card_bt_settings').select('*').eq('owner_id', S.user.id).maybeSingle(),
-    allRows(() => sb.from('card_bt_links').select('contact_id,bt_id,state,err').eq('owner_id', S.user.id).order('id')).catch(() => [])]);
+    allRows(() => sb.from('card_bt_links').select('contact_id,bt_id,state,err,st:bt->>status').eq('owner_id', S.user.id).order('id')).catch(() => [])]);
   S.bt = s.error || !s.data || !s.data.enabled ? null : s.data; S.btl = {};
   if(S.bt) l.forEach(x => { if(x.contact_id) S.btl[x.contact_id] = x; });
 }
@@ -317,8 +355,8 @@ async function btSync(manual, quick){ // quick: send what was just saved, skip r
   if(manual) toast(msg);
   if(!S.user) return;
   // Redraw only the list, never an open form or the search box being typed in.
-  if(S.tab === 'crm' && !S.person && S.crm === 'contacts') drawContactList();
-  if(S.tab === 'crm' && !S.person && S.crm === 'follow' && sheetEl.hidden) tabFollow();
+  if(S.tab === 'crm' && !S.person && !S.view && S.crm === 'contacts') drawContactList();
+  if(S.tab === 'crm' && !S.person && !S.view && S.crm === 'calls' && sheetEl.hidden) tabCalls();
   await loadAdmin(); adminRedraw();
   if(btAgain){ btAgain = false; btSync(false, true); }
 }
@@ -346,7 +384,7 @@ function central(v){
   let t = guess - (shown(guess) - guess); t += guess - shown(t); return new Date(t).toISOString();
 }
 let adminAt = 0;
-async function loadAdmin(){
+async function loadAdmin(crm = true){
   if(!S.user) return; const uid = S.user.id, soft = async q => { try{ const x = await q; return x.error ? null : x.data; }catch{ return null; } };
   const dayStart = central(dayOf(Date.now()) + 'T00:00');
   const [inqs, web, boss, act, forms, ports, dates, pset, alerts, site] = await Promise.all([
@@ -360,13 +398,14 @@ async function loadAdmin(){
     soft(sb.from('card_site_days').select('*').order('day', {ascending:false}).limit(90))]);
   if(!S.user) return;
   Object.assign(S, {boss: boss === true, act: act || S.act, forms: forms || S.forms, ports: ports || S.ports, dates: dates || S.dates, pset: pset || S.pset, alerts: alerts || S.alerts, site: site || S.site, inqs: inqs || S.inqs, web: web ? Object.fromEntries(web.map(x => [x.page, x])) : S.web});
+  if(S.boss && crm) await loadCrm();
   adminAt = Date.now();
 }
 /* Repaint after fresh data, but never under an open form or while something is being typed. */
 function adminRedraw(){
   if(!S.user || !$('#main')) return;
   badge(); if(!sheetEl.hidden || (document.activeElement && document.activeElement.matches('#app input,#app textarea,#app select'))) return;
-  if(['today','clients','cal','control','web'].includes(S.tab) || S.person){ const y = scrollY; render(); scrollTo(0, y); }
+  if(['today','clients','cal','control','web'].includes(S.tab) || S.person || (S.tab === 'crm' && !S.view && ['camp','calls','deals'].includes(S.crm))){ const y = scrollY; render(); scrollTo(0, y); }
 }
 async function refresh(){ try{ await Promise.all([loadContacts(), loadAdmin()]); }catch{} adminRedraw(); }
 document.addEventListener('visibilitychange', () => { if(!document.hidden && S.user && adminAt && Date.now() - adminAt > 60000){ adminAt = Date.now(); refresh(); } });
@@ -379,21 +418,48 @@ const EV = {showing:'Showing', inspection:'Inspection', closing:'Closing', event
 const portOf = id => S.ports.find(p => p.id === id);
 const evLine = e => [clock(e.starts_at), EV[e.kind], e.client_id ? (portOf(e.client_id) || {}).name : 'Every invited client', e.place].filter(Boolean).join(' · ');
 
+/* ---------------- tags: picked from a dropdown, never typed from memory ---------------- */
+const TAGNAME = {'Veteran-household':'Veteran in the home'}, tagName = t => TAGNAME[t] || t;
+const myTags = c => (c.tags || []).filter(t => !TJ.has(t));
+function tagGroups(){ // your groups, the profession list, then anything else already on somebody
+  const known = ['Veteran', 'Veteran-household', ...C.jobs], more = [...new Set(S.contacts.flatMap(myTags))].filter(t => !known.includes(t)).sort((a, b) => a.localeCompare(b));
+  return [['Military', known.slice(0, 2)], ['Kind of work', C.jobs], ['Others you use', more]].filter(g => g[1].length);
+}
+const tagOpts = (first, on, end = '', n) => `<option value="">${first}</option>${tagGroups().map(g => [g[0], g[1].filter(t => !on.includes(t))]).filter(g => g[1].length).map(g => `<optgroup label="${g[0]}">${g[1].map(t => `<option value="${esc(t)}">${esc(tagName(t))}${n ? ` (${n(t)})` : ''}</option>`).join('')}</optgroup>`).join('')}${end}`;
+const cleanTag = v => { const t = String(v).replace(/[,#<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40), all = tagGroups().flatMap(g => g[1]); return all.find(x => [x, tagName(x)].some(y => y.toLowerCase() === t.toLowerCase())) || (TJ.has(t.toLowerCase()) ? '' : t); };
+function tagBox(el, tags, onchange){ // tags: the list being edited, changed in place
+  const draw = () => {
+    el.innerHTML = `${tags.length ? `<div class="chips">${tags.map(t => `<button type="button" class="chip on" data-off="${esc(t)}" aria-label="Take off ${esc(tagName(t))}">${esc(tagName(t))} ×</button>`).join('')}</div>` : ''}
+      <select aria-label="Add a tag">${tagOpts('Add a tag', tags, '<option value="+">Not listed, let me add it</option>')}</select>
+      <div class="row" hidden><input type="text" class="grow" maxlength="40" placeholder="New tag" aria-label="New tag"><button type="button" class="btn sm" data-new>Add</button></div>`;
+    const sel = el.querySelector('select'), row = el.querySelector('.row'), own = row.querySelector('input');
+    sel.onchange = () => { if(sel.value === '+'){ row.hidden = false; own.focus(); } else if(sel.value) add(sel.value); };
+    own.onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); add(cleanTag(own.value)); } };
+  };
+  const add = t => { if(!t || tags.includes(t)) return; if(tags.length >= 12) return toast('12 tags is the most one person can have'); tags.push(t); draw(); if(onchange) onchange(tagName(t) + ' added'); };
+  el.onclick = e => { const b = e.target.closest('button'); if(!b) return; if('new' in b.dataset) return add(cleanTag(el.querySelector('input').value)); tags.splice(tags.indexOf(b.dataset.off), 1); draw(); if(onchange) onchange(tagName(b.dataset.off) + ' taken off'); };
+  draw();
+  return () => { const own = el.querySelector('input'); if(own.value.trim()) add(cleanTag(own.value)); return tags; }; // picks up a new tag typed but not added
+}
+
 /* ---------------- one person ---------------- */
 function personPage(c){
-  const has = t => (c.tags || []).includes(t), p = S.ports.find(x => x.contact_id === c.id), t = dayOf(Date.now());
+  const no = whyNot(c), has = t => (c.tags || []).includes(t), p = S.ports.find(x => x.contact_id === c.id), t = dayOf(Date.now()), home = c.household ? S.contacts.filter(k => k.household === c.household && k.id !== c.id) : [];
   const plus = n => { const d = new Date(t + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   const go = (k, v, l) => v ? `<a class="btn" href="${esc(href(k, v))}">${svg(k)}${l}</a>` : `<button class="btn" disabled>${svg(k)}${l}</button>`;
   main().innerHTML = `<div class="sec"><div class="mute small">${esc([stageName(c.stage), srcLine(c), c.phone, c.email].filter(Boolean).join(' · '))}${btTag(c.id)}</div>
-      <div class="four">${go('call', c.phone, 'Call')}${go('text', c.phone, 'Text')}${go('email', c.email, 'Email')}<button class="btn" data-act="notefocus">${svg('note')}Note</button></div></div>
+      <div class="four">${go('call', c.phone, 'Call')}${go('text', c.phone, 'Text')}${go('email', c.email, 'Email')}<button class="btn" data-act="notefocus">${svg('note')}Note</button></div>
+      ${C.ok ? `<button class="btn pri" style="min-height:44px" data-act="csend1" data-id="${c.id}" ${no ? 'disabled' : ''}>Send a campaign</button>${no ? `<span class="mute small">${esc(NO[no])}, so a campaign can’t go to them.</span>` : ''}` : ''}</div>
     <div class="sec"><h2>Lead level</h2><div class="chips">${LEVELS.map(l => `<button class="chip big ${has(l[0]) ? 'on' : ''}" aria-pressed="${has(l[0])}" data-act="setlevel" data-k="${l[0]}">${l[1]}</button>`).join('')}</div>
-      <h2>Campaigns</h2><div class="chips">${CAMPAIGNS.map(l => `<button class="chip big ${has(l[0]) ? 'on' : ''}" aria-pressed="${has(l[0])}" data-act="setcamp" data-k="${l[0]}">${l[1]}</button>`).join('')}</div>
-      <span class="mute small">${c.email ? 'Turning one on emails this person once that campaign is set up in BoldTrail, so it asks for a second tap.' : 'No email on file, so campaign emails cannot reach this person.'}</span></div>
+      ${S.ask && !no && C.ok ? `<div class="ask crmv"><b>Send the ${esc(LEVELS.find(l => l[0] === S.ask)[1])} email to ${esc(firstOf(c))}?</b><span class="mute small">“${esc((C.camps.find(k => k.key === LEVELKEY[S.ask]) || {steps:[{s:''}]}).steps[0].s)}”</span>${C.set.address ? '' : '<span class="small err">Add your mailing address on Campaigns first.</span>'}<div class="two"><button class="btn sm" data-act="lvno">Not now</button><button class="btn sm pri" data-act="lvyes" ${C.set.address ? '' : 'disabled'}>Send it</button></div></div>` : ''}</div>
+    <div class="sec"><h2>Tags</h2><div id="ptags" class="col tagp"></div></div>
     <div class="sec"><h2>Follow up</h2><div class="row wrap"><input type="date" id="pfu" value="${esc(c.follow_up_on || '')}" aria-label="Follow up on" style="width:auto">${[['Tomorrow',1],['3 days',3],['1 week',7]].map(x => `<button class="btn sm" data-act="setfu" data-d="${plus(x[1])}">${x[0]}</button>`).join('')}${c.follow_up_on ? '<button class="btn sm" data-act="setfu" data-d="">Clear</button>' : ''}</div>
-      ${S.boss ? li('Client portal', p ? (p.active ? (p.level === 'invited' ? 'Invited' : 'Monthly report only') : 'Shut off') + (p.last_seen_at ? ', last opened ' + ago(p.last_seen_at) : ', has not opened it') : 'No access yet', `<a class="btn sm ${p ? '' : 'pri'}" href="${CARD}portal.html?contact=${esc(c.id)}">${p ? 'Open' : 'Invite'}</a>`) : ''}</div>
+      ${S.boss ? li('Client portal', p ? (p.active ? (p.level === 'invited' ? 'Invited' : 'Monthly report only') : 'Shut off') + (p.last_seen_at ? ', last opened ' + ago(p.last_seen_at) : ', has not opened it') : 'No access yet', `<a class="btn sm ${p ? '' : 'pri'}" href="https://card.turnerjonesmgmt.com/portal.html?contact=${esc(c.id)}">${p ? 'Open' : 'Invite'}</a>`) : ''}</div>
+    <div class="sec"><h2>Household</h2>${home.length ? `<div>${home.map(k => li(k.full_name, [k.phone, k.email].filter(Boolean).join(' · ') || 'No contact info yet', `<button class="btn sm" data-act="hdel" data-id="${k.id}" aria-label="Remove ${esc(k.full_name)} from this household">Remove</button>`, {act:'open', id:k.id, tag:lvTag(k)})).join('')}</div>` : ''}<button class="btn sm" data-act="hadd" style="align-self:flex-start">Add ${home.length ? 'someone else' : 'a spouse or partner'}</button></div>
     <div class="sec" style="border:0"><h2>History</h2><form class="row" id="pnf"><input type="text" id="pnote" class="grow" maxlength="1000" placeholder="Add a note (call, showing, next step)" aria-label="Note"><button class="btn sm">Add</button></form>
       ${c.note ? `<div class="small"><span class="mute">About</span> ${esc(c.note)}</div>` : ''}${Object.entries(c.answers || {}).map(a => `<div class="small"><span class="mute">${esc(a[0])}</span> ${esc(a[1])}</div>`).join('')}
       <div id="phist"><span class="mute small">Loading…</span></div></div>`;
+  const pt = myTags(c); tagBox($('#ptags'), pt, msg => savePerson(c, {tags:(c.tags || []).filter(x => TJ.has(x)).concat(pt)}, msg));
   $('#pfu').onchange = e => { if(!e.target.value || e.target.value > '2000') savePerson(c, {follow_up_on: e.target.value || null}, 'Follow-up saved'); };
   $('#pnf').onsubmit = async e => {
     e.preventDefault(); const b = $('#pnote'), v = b.value.trim(), go = e.target.querySelector('button'); if(!v || go.disabled) return; go.disabled = true;
@@ -404,11 +470,22 @@ function personPage(c){
   if(c.is_new){ c.is_new = false; badge(); sb.from('card_contacts').update({is_new:false}).eq('id', c.id).then(() => {}); }
 }
 async function personHistory(c){
-  const [n, a] = await Promise.all([sb.from('card_notes').select('*').eq('contact_id', c.id).order('created_at', {ascending:false}), sb.from('card_activity').select('*').eq('contact_id', c.id).order('at', {ascending:false}).limit(100)]);
+  const [n, a, m] = await Promise.all([sb.from('card_notes').select('*').eq('contact_id', c.id).order('created_at', {ascending:false}), sb.from('card_activity').select('*').eq('contact_id', c.id).order('at', {ascending:false}).limit(100),
+    sb.from('card_send_log').select('*').eq('contact_id', c.id).order('at', {ascending:false}).limit(100)]);
   const el = $('#phist'); if(!el || S.person !== c.id) return;
   if(n.error){ el.innerHTML = `<span class="err">${esc(n.error.message)}</span>`; return; }
-  const all = n.data.map(x => ({at:x.created_at, t:'Note', m:x.body})).concat((a.data || []).map(x => ({at:x.at, t:x.body, m:''}))).sort((x, y) => Date.parse(y.at) - Date.parse(x.at));
+  const all = n.data.map(x => ({at:x.created_at, t:'Note', m:x.body})).concat((a.data || []).map(x => ({at:x.at, t:x.body, m:''})), (m.data || []).filter(x => x.state === 'sent' || x.state === 'failed').map(x => ({at:x.at, t:x.name + (x.state === 'sent' ? ' email sent: ' : ' email did not go: ') + mailFill(x.subject, firstOf(c)) + (x.err ? '. ' + x.err : ''), m:''}))).sort((x, y) => Date.parse(y.at) - Date.parse(x.at));
   el.innerHTML = all.map(x => `<div class="li"><div class="grow">${x.m ? `<div class="m full" style="color:var(--text);white-space:pre-line">${esc(x.m)}</div>` : `<div class="m full">${esc(x.t)}</div>`}</div><span class="at">${esc(ago(x.at))}</span></div>`).join('') || `<p class="mute small" style="margin:6px 0">Nothing yet. ${c.source === 'import' ? 'Came from BoldTrail ' : 'Added '}${esc(fmtDate(c.met_at))}.</p>`;
+}
+function houseSheet(c){
+  openSheet(`<div class="row"><h2 class="grow">Add to ${esc(firstOf(c))}’s household</h2><button class="btn sm" id="hclose">Close</button></div><form id="hf" class="col">
+    <label class="f">Name<input type="text" name="name" maxlength="120" required></label><label class="f">Cell (optional)<input type="tel" name="phone" maxlength="40"></label><label class="f">Email (optional)<input type="email" name="email" maxlength="200"></label>
+    <span class="mute small">If they’re already in your contacts, use the same email or cell and the two get linked.</span><div class="err" id="herr" role="alert"></div><button class="btn pri">Add</button></form>`);
+  $('#hclose').onclick = closeSheet;
+  $('#hf').onsubmit = async e => { e.preventDefault(); const f = new FormData(e.target), b = e.target.querySelector('.pri'), g = k => String(f.get(k) || '').trim(); b.disabled = true;
+    const x = await sb.rpc('card_household_add', {p_contact:c.id, p_name:g('name'), p_email:g('email'), p_phone:g('phone'), p_tag:''});
+    if(x.error){ b.disabled = false; $('#herr').textContent = x.error.message; return; }
+    closeSheet(); toast('Added to the household'); try{ await loadContacts(); }catch{} render(); btSync(false, true); };
 }
 async function savePerson(c, patch, msg){
   const x = await sb.from('card_contacts').update(patch).eq('id', c.id).select().single(); if(x.error){ toast(x.error.message); return render(); }
@@ -420,9 +497,9 @@ function tabClients(){
   if(!S.boss){ main().innerHTML = '<p class="sec mute">The client portal belongs to the site owner.</p>'; return; }
   const next = S.dates.slice(0, 5);
   main().innerHTML = `<div class="sec"><h2>Coming up</h2><div>${next.map(e => dateRow(e)).join('') || '<p class="mute" style="margin:6px 0">No dates coming up.</p>'}</div>${S.dates.length > 5 ? '<button class="btn sm" data-act="tab" data-tab="cal">See the calendar</button>' : ''}</div>
-    <div class="sec"><h2>Portal access</h2><div>${S.ports.map(p => li(p.name, p.last_seen_at ? 'Last opened ' + ago(p.last_seen_at) : 'Has not opened it yet', `<a class="btn sm" href="${CARD}portal.html${p.contact_id ? '?contact=' + esc(p.contact_id) : ''}">Open</a>`,
+    <div class="sec"><h2>Portal access</h2><div>${S.ports.map(p => li(p.name, p.last_seen_at ? 'Last opened ' + ago(p.last_seen_at) : 'Has not opened it yet', `<a class="btn sm" href="https://card.turnerjonesmgmt.com/portal.html${p.contact_id ? '?contact=' + esc(p.contact_id) : ''}">Open</a>`,
         {act: p.contact_id && S.contacts.some(c => c.id === p.contact_id) ? 'open' : '', id:p.contact_id, tag:`<span class="st ${!p.active ? 'past' : p.level === 'invited' ? 'closed' : 'network'}">${!p.active ? 'Off' : p.level === 'invited' ? 'Invited' : 'Report only'}</span>`})).join('') || '<p class="mute" style="margin:6px 0">No clients have a login yet. Tap Add client to give one access.</p>'}</div></div>
-    <div class="sec" style="border:0"><h2>For every client</h2>${li('Resources and monthly reports', 'Files, links and area reports', '<a class="btn sm" href="${CARD}portal.html">Manage</a>')}</div>`;
+    <div class="sec" style="border:0"><h2>For every client</h2>${li('Resources and monthly reports', 'Files, links and area reports', '<a class="btn sm" href="https://card.turnerjonesmgmt.com/portal.html">Manage</a>')}</div>`;
 }
 function dateRow(e, del){ const d = new Date(e.starts_at), f = o => d.toLocaleDateString('en-US', {timeZone: TZ, ...o}); return li(e.title, evLine(e), del ? `<button class="x" data-act="deldate" data-id="${esc(e.id)}" aria-label="Delete ${esc(e.title)}">×</button>` : '', {pre:`<div class="day">${f({weekday:'short'})}<b>${f({day:'numeric'})}</b></div>`, full:true}); }
 
@@ -489,11 +566,353 @@ if(swc()) swc().addEventListener('message', e => { if(e.data && e.data.go && S.u
 
 /* Home: the account's primary card, exactly as visitors see it (saved version, buttons inert). */
 function primary(){ return S.cards.find(c => c.id === (S.people && S.people.primary_card_id)) || S.cards[0]; }
-/* ---------------- tab: contacts (CRM: unchanged for now apart from the card tag) ---------------- */
-function tabCrm(){
-  $('#main').innerHTML = `<div class="sec" style="border:0;padding-bottom:0"><div class="chips">${[['contacts','Contacts'],['follow','Follow-ups'],['forms','Forms'],['insights','Insights']].map(t => `<button class="chip ${S.crm === t[0] ? 'on' : ''}" data-act="crm" data-crm="${t[0]}">${t[1]}</button>`).join('')}</div></div><div id="crmmain"></div>`;
-  ({contacts:tabContacts, follow:tabFollow, forms:tabForms, insights:tabInsights})[S.crm]();
+/* =====================================================================
+   CRM TAB (build 18): campaigns, call list, deals
+   Emails go out from the edge function card-campaigns, one person at a time, through BoldTrail. This page only sets them up.
+   ===================================================================== */
+/* The email itself. The same lines are in card-campaigns and in index.html, so the preview is what goes out. */
+const MAILART = {newyear:'Fireworks over a city', mlk:'Sunrise over mountains', memorial:'Red poppies', juneteenth:'The Juneteenth star', july4:'Fireworks and red, white and blue flags', labor:'A hammock between two trees', veterans:'A star over red and white stripes', thanks:'Pumpkins and fall leaves', season:'Snowy houses under string lights', bday:'Birthday cake and balloons', home:'A house with hearts over it', wish:'Houses under a magnifying glass', update:'A phone and an envelope', survey:'Five gold stars'}; // the banners in image/mail
+const MAILBTN = {wish:'Build my wish list', survey:'Take the survey', update:'Update my info', site:'Search homes'};
+const mailEsc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mailFill = (v, first) => String(v ?? '').replace(/\{first_name\}/gi, first || 'there');
+function mailHtml(e, o){
+  const F = 'font-family:Figtree,Arial,Helvetica,sans-serif;', p = 'margin:0 0 14px;' + F + 'font-size:16px;line-height:1.5;color:#10231F';
+  const link = {wish:o.form + 'wish', survey:o.form + 'survey', update:o.form + 'update' + (o.k ? '&k=' + o.k : ''), site:'https://withturner.com/#search'}[e.btn];
+  const body = mailEsc(mailFill(e.t, o.first)).split(/\n\s*\n/).map(x => `<p style="${p}">${x.replace(/\n/g, '<br>')}</p>`).join('');
+  const head = `<h1 style="margin:0 0 ${e.pic ? 0 : 14}px;${F}font-size:25px;line-height:1.15;font-weight:800;color:#10231F">${mailEsc(mailFill(e.s, o.first))}</h1>`; // with the photo, the headline sits beside it
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EAF0EC"><tr><td align="center" style="padding:0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff">
+<tr><td style="background:#0E2B2A;padding:16px 20px"><a href="https://withturner.com/" style="${F}font-size:21px;font-weight:800;color:#ffffff;text-decoration:none"><img src="https://card.turnerjonesmgmt.com/image/mail-house.png" width="26" height="26" alt="" style="vertical-align:-4px;border:0;margin-right:10px">With Turner</a></td></tr>
+${MAILART[e.img] ? `<tr><td style="padding:0;line-height:0"><img src="https://card.turnerjonesmgmt.com/image/mail/${e.img}.png" width="560" alt="${MAILART[e.img]}" style="display:block;width:100%;height:auto;border:0;${F}font-size:13px;line-height:1.4"></td></tr>
+` : ''}<tr><td style="padding:24px 20px 10px">${e.pic ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 16px"><tr><td width="112" style="vertical-align:middle"><img src="https://card.turnerjonesmgmt.com/image/chris.jpg" width="96" height="96" alt="Chris Turner" style="display:block;border:0;border-radius:48px"></td><td style="vertical-align:middle">${head}</td></tr></table>` : head}<p style="${p}">Hi ${mailEsc(o.first || 'there')},</p>${body}
+${link ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="background:#F2B04E;border-radius:8px"><a href="${mailEsc(link)}" style="display:block;padding:14px;${F}font-size:16px;font-weight:700;color:#10231F;text-decoration:none">${MAILBTN[e.btn]}</a></td></tr></table>` : ''}</td></tr>
+<tr><td style="padding:14px 20px 18px;${F}font-size:15px;line-height:1.5;color:#10231F"><b>Chris Turner, REALTOR&reg;</b><br><a href="tel:+16784624969" style="color:#14514A">678-462-4969</a> &middot; <a href="https://withturner.com/" style="color:#14514A">withturner.com</a></td></tr>
+<tr><td style="background:#EAF0EC;padding:16px 20px;${F}font-size:12px;line-height:1.55;color:#45554F">Real estate brokerage services provided through eXp Realty, LLC. Equal Housing Opportunity.<br>${mailEsc(o.address)}<br><a href="${mailEsc(o.stop)}" style="color:#45554F">Unsubscribe</a></td></tr></table></td></tr></table>`;
 }
+const CARD_HOME = 'https://card.turnerjonesmgmt.com/';
+const LEVELKEY = {'tj-cold':'cold', 'tj-warm':'warm', 'tj-hot':'hot'};
+const emptyC = () => ({ok:false, jobs:[], camps:[], sends:[], stats:{}, set:{address:'', last_error:''}, outs:new Set(), busy:new Set(), deals:[], calls:{}, mail:{}, mailAt:0, txt:null, texts:[]});
+let C = emptyC(), W = null, B = null, PV = {id:null, i:0}; // C: what the database holds. W: the send being set up. B: the campaign being written.
+async function loadCrm(){
+  const uid = S.user.id, soft = async q => { try{ const x = await q; return x.error ? null : x.data; }catch{ return null; } }, all = q => allRows(q).catch(() => null);
+  const stale = Date.now() - C.mailAt > 3e5;
+  const [camps, sends, stats, set, outs, busy, deals, calls, mail, jobs, txt, texts] = await Promise.all([
+    soft(sb.from('card_campaigns').select('*').eq('owner_id', uid).order('sort').order('created_at')), soft(sb.from('card_sends').select('*').eq('owner_id', uid).order('created_at', {ascending:false}).limit(60)),
+    soft(sb.rpc('card_send_stats')), soft(sb.from('card_camp_settings').select('*').eq('owner_id', uid).maybeSingle()), all(() => sb.from('card_optouts').select('email').eq('owner_id', uid).order('email')),
+    all(() => sb.from('card_send_people').select('send_id,email').eq('owner_id', uid).eq('state', 'waiting').order('id')), soft(sb.from('card_deals').select('*').eq('owner_id', uid).order('created_at')),
+    soft(sb.from('card_notes').select('contact_id,created_at').eq('owner_id', uid).like('body', 'Call: %').order('created_at', {ascending:false}).limit(1000)),
+    stale ? all(() => sb.from('card_mail').select('contact_id,optin,city,src').eq('owner_id', uid).order('contact_id')) : null, soft(sb.rpc('card_job_list', {p_slug: formSlug()})),
+    soft(sb.rpc('card_text_people')), soft(sb.from('card_texts').select('id,contact_id,batch,body,test,state,err,created_at').eq('owner_id', uid).order('id', {ascending:false}).limit(500))]);
+  if(!S.user) return;
+  C.txt = txt || C.txt; if(texts) C.texts = texts;
+  C.tried = true; C.ok = !!(camps && set); if(jobs) C.jobs = jobs;
+  if(camps) C.camps = camps; if(sends) C.sends = sends; if(set) C.set = set; if(deals) C.deals = deals;
+  if(stats) C.stats = Object.fromEntries((Array.isArray(stats) ? stats : []).map(x => [x.send_id, x]));
+  if(outs) C.outs = new Set(outs.map(x => x.email));
+  if(busy){ const of = Object.fromEntries(C.sends.map(s => [s.id, s.campaign_id])); C.busy = new Set(busy.map(x => of[x.send_id] + '|' + x.email)); }
+  if(calls){ C.calls = {}; calls.forEach(x => { if(!C.calls[x.contact_id]) C.calls[x.contact_id] = x.created_at; }); }
+  if(mail){ C.mail = Object.fromEntries(mail.map(x => [x.contact_id, x])); C.mailAt = Date.now(); }
+}
+const realMail = c => { const m = String(c.email || '').trim().toLowerCase(); return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m) && !m.endsWith('@kvleads.com') ? m : ''; };
+const isAgent = c => (S.btl[c.id] || {}).st === '7'; // the Lee County agent list sits in BoldTrail as Prospect
+const tidy = s => String(s).trim().toLowerCase().replace(/(^|[\s-])[a-z]/g, m => m.toUpperCase());
+const areasOf = c => [...new Set([(C.mail[c.id] || {}).city || ''].concat(...S.forms.filter(x => x.contact_id === c.id && x.data && x.data.Areas).map(x => String(x.data.Areas).split(','))).filter(s => s.trim()).map(tidy))];
+const srcOf = c => [String((C.mail[c.id] || {}).src || '').trim()].filter(Boolean);
+const plural = (n, one, many) => n.toLocaleString() + ' ' + (n === 1 ? one : many || one + 's');
+const pplN = n => plural(n, 'person', 'people');
+const campById = id => C.camps.find(c => c.id === id);
+/* Holidays: the same dates as card_holiday in the database. */
+const HOL = {newyear:['New Year’s Day', y => [1, 1]], mlk:['Martin Luther King Jr. Day', y => [1, 15, 1]], memorial:['Memorial Day', y => [5, 25, 1]], juneteenth:['Juneteenth', y => [6, 19]], july4:['Fourth of July', y => [7, 4]], labor:['Labor Day', y => [9, 1, 1]], veterans:['Veterans Day', y => [11, 11]], thanks:['Thanksgiving', y => [11, 22, 4]], season:['Happy Holidays', y => [12, 20]]};
+const holName = h => (HOL[h] || ['Holiday'])[0];
+function holDate(h, y){ const [m, d, dow] = HOL[h][1](y), x = new Date(Date.UTC(y, m - 1, d, 12)); if(dow) x.setUTCDate(d + (dow + 7 - x.getUTCDay()) % 7); return x.toISOString().slice(0, 10); }
+function holNext(h, now = Date.now()){ const t = dayOf(now), y = +t.slice(0, 4), late = +new Date(now).toLocaleString('en-US', {timeZone: TZ, hour:'numeric', hourCycle:'h23'}) >= 19; return [holDate(h, y), holDate(h, y + 1)].find(d => d > t || (d === t && !late)); }
+const holPicks = c => [...W.hol].map(i => ({i, h:c.steps[i].h, on:holNext(c.steps[i].h)})).sort((a, b) => a.on < b.on ? -1 : 1);
+const campAbout = c => c.kind === 'holiday' ? plural(c.steps.length, 'holiday') + '. You pick which ones, and who' : c.kind === 'level' ? 'One email, when you move someone to ' + c.name : c.key === 'bday' ? 'One email a year, on their birthday' : c.kind === 'date' ? 'One email a year after a closing' : plural(c.steps.length, 'email') + ', ' + (c.steps.length === 1 ? 'day ' : 'days ') + c.steps.map(e => e.d).join(', ');
+/* Why one person cannot get a campaign, or '' when they can. The server checks all of this again, and asks BoldTrail right before each email. */
+const NO = {mail:'No email on file', off:'Opted out of email', bt:'Not in BoldTrail yet', busy:'Already getting this campaign', twin:'Same email as someone else', agent:'Other agents'};
+function whyNot(c, camp){
+  const m = realMail(c), l = S.btl[c.id];
+  return !m ? 'mail' : C.outs.has(m) || (C.mail[c.id] || {}).optin === false ? 'off' : !l || !l.bt_id ? 'bt' : camp && C.busy.has(camp + '|' + m) ? 'busy' : '';
+}
+function picked(){
+  if(W.mode === 'list') return S.contacts.filter(c => W.ids.has(c.id)); if(W.mode === 'one') return S.contacts.filter(c => c.id === W.one); if(W.mode === 'hand') return S.contacts.filter(c => W.pick.has(c.id));
+  if(!W.every && ![W.lv, W.st, W.tag, W.src, W.area].some(s => s.size)) return [];
+  const has = (s, list) => !s.size || list.some(v => s.has(v));
+  return S.contacts.filter(c => has(W.lv, c.tags || []) && has(W.st, [c.stage]) && has(W.tag, c.tags || []) && (!W.src.size || has(W.src, srcOf(c))) && (!W.area.size || has(W.area, areasOf(c))));
+}
+function sift(){
+  const r = {go:[], out:{}}, seen = new Set(), put = (k, c) => (r.out[k] = r.out[k] || []).push(c);
+  picked().sort((a, b) => a.created_at < b.created_at ? -1 : 1).forEach(c => {
+    const why = whyNot(c, W.camp) || (W.mode === 'group' && !W.agents && isAgent(c) ? 'agent' : '') || (seen.has(realMail(c)) ? 'twin' : ''); if(why) return put(why, c);
+    seen.add(realMail(c)); r.go.push(c);
+  });
+  r.go.sort((a, b) => a.full_name.localeCompare(b.full_name)); r.skipped = Object.values(r.out).reduce((n, x) => n + x.length, 0); return r;
+}
+const whoText = () => W.mode !== 'group' ? '' : W.every && ![W.lv, W.st, W.tag, W.src, W.area].some(s => s.size) ? 'Everyone' : [...[...W.lv].map(k => LEVELS.find(l => l[0] === k)[1]), ...[...W.st].map(stageName), ...[...W.tag].map(tagName), ...W.src, ...W.area].join(', ');
+const steps3 = n => `<div class="steps">${['Who', 'What', 'Check'].map((t, i) => `<span class="${i === n ? 'on' : i < n ? 'ok' : ''}" ${i === n ? 'aria-current="step"' : ''}>${t}</span>`).join('')}</div>`;
+const mailOpts = first => ({first, form: CARD_HOME + 'form.html?u=' + formSlug() + '&f=', address: C.set.address || '[Your mailing address goes here]', stop: CARD_HOME + 'stop.html'});
+const mailPv = (e, first = 'Jordan') => `<div class="inbox"><i>CT</i><div><b>Chris Turner</b><span>${esc(mailFill(e.s, first) || 'No subject yet')}</span></div></div><div class="mailpv" aria-label="Email preview">${mailHtml({...e, s:e.s || 'No subject yet', t:e.t || 'Your message shows here.'}, mailOpts(first))}</div>`;
+const dayChips = (steps, i) => steps.length < 2 ? '' : `<div class="chips">${steps.map((e, n) => `<button class="chip ${i === n ? 'on' : ''}" data-act="cday" data-i="${n}">${e.h ? holName(e.h) : 'Day ' + esc(e.d)}</button>`).join('')}</div>`;
+function footBar(r, act, label, ready = true){ return `<div class="foot2"><span><b>${pplN(r.go.length)}</b>${r.skipped ? `<i>${r.skipped.toLocaleString()} left out</i>` : ''}</span><button class="btn pri" data-act="cgo" data-v="${act}" ${r.go.length && ready ? '' : 'disabled'}>${label}</button></div>`; }
+const addrBox = () => `<form class="ask" id="addrf"><b>Mailing address</b><span class="mute small">Marketing email has to show one at the bottom. A P.O. box or your office works.</span><label class="f">Address<input type="text" name="address" maxlength="200" value="${esc(C.set.address)}" autocomplete="street-address"></label><button class="btn pri">Save address</button></form>`;
+function wireAddr(){
+  const f = $('#addrf'); if(!f) return;
+  f.onsubmit = async e => {
+    e.preventDefault(); const v = f.address.value.trim(); if(v.length < 8) return toast('Type the full address');
+    const r = await sb.from('card_camp_settings').update({address:v}).eq('owner_id', S.user.id); if(r.error) return toast(r.error.message);
+    C.set.address = v; C.editAddr = false; document.activeElement.blur(); toast('Address saved'); redraw();
+  };
+}
+const redraw = () => { const y = scrollY; render(); scrollTo(0, y); };
+function openView(v){ S.tab = 'crm'; S.person = null; S.view = v; if(v === 'who' || v === 'what' || v === 'review') S.q2 = ''; mark(); render(); scrollTo(0, 0); }
+
+/* ---------------- the tab itself ---------------- */
+const CRMTABS = [['contacts','People'], ['camp','Campaigns'], ['calls','Calls'], ['deals','Deals'], ['forms','Forms'], ['insights','Numbers']];
+const VIEWS = {who:['Send a campaign', viewWho], what:['Send a campaign', viewWhat], review:['Send a campaign', viewReview], sent:['Sent', viewSent], look:['Preview', viewLook], make:['Campaign', viewMake]};
+const viewTitle = () => S.view === 'look' ? (campById(PV.id) || {name:'Preview'}).name : S.view === 'make' ? (B.id ? 'Edit campaign' : 'Create a campaign') : VIEWS[S.view][0];
+function tabCrm(){
+  if(S.crm === 'follow') S.crm = 'calls';
+  if(S.view){ $('#main').className = 'main crmv' + (S.view === 'who' || S.view === 'what' ? ' tall' : ''); return VIEWS[S.view][1](); }
+  $('#main').innerHTML = `<div class="seg crmseg">${CRMTABS.map(t => `<button data-act="crm" data-crm="${t[0]}" class="${S.crm === t[0] ? 'on' : ''}" ${S.crm === t[0] ? 'aria-current="page"' : ''}>${t[1]}</button>`).join('')}</div><div id="crmmain" class="${['camp', 'calls', 'deals'].includes(S.crm) ? 'crmv' : ''}"></div>`;
+  ({contacts:tabContacts, camp:tabCamp, calls:tabCalls, deals:tabDeals, forms:tabForms, insights:tabInsights})[S.crm]();
+}
+const notReady = () => `<p class="sec mute" style="border:0">${C.tried ? 'Could not load this. Check your connection and open the tab again.' : 'Loading…'}</p>`;
+
+/* ---------------- campaigns ---------------- */
+const sendWhen = v => dayOf(v) === dayOf(Date.now()) ? 'today, ' + clock(v) : fmtDate(dayOf(v)) + ', ' + clock(v);
+function tabCamp(){
+  if(!C.ok){ main().innerHTML = notReady(); return; }
+  const live = C.sends.filter(s => s.state === 'on' || s.state === 'paused'), done = C.sends.filter(s => (C.stats[s.id] || {}).reached > 0).slice(0, 10), st = s => C.stats[s.id] || {};
+  main().innerHTML = `<div class="sec">${C.set.last_error ? `<div class="ask" role="alert" style="border-color:var(--bad)"><b>Emails are on hold</b><span class="small">${esc(C.set.last_error)}</span></div>` : ''}
+      ${C.set.address && !C.editAddr ? '' : addrBox()}<button class="btn pri" data-act="csend">Send a campaign</button></div>${textBox()}
+    <div class="sec"><h2>Your campaigns</h2><div>${C.camps.map(c => li(c.name, campAbout(c), `<button class="btn sm" data-act="clook" data-id="${c.id}" aria-label="Preview ${esc(c.name)}">Preview</button><button class="btn sm" data-act="cedit" data-id="${c.id}" aria-label="Edit ${esc(c.name)}">Edit</button>`, {full:true})).join('')}</div><button class="btn" data-act="cmake">Create a campaign</button></div>
+    ${'auto_bday' in C.set ? `<div class="sec"><h2>Goes on its own</h2>${[['auto_bday', 'Birthday', `Every year at 9 AM. ${pplN(S.contacts.filter(c => c.birthday).length)} with a birthday on file`], ['auto_home', 'Home updates', 'Marketing emails, starting 9 AM the day after someone’s contact info is updated']].map(x => `<label class="lbl" style="min-height:44px"><span class="grow">${x[1]}<br><span class="mute small">${x[2]}</span></span><input type="checkbox" class="sw" role="switch" data-auto="${x[0]}" ${C.set[x[0]] ? 'checked' : ''}></label>`).join('')}</div>` : ''}
+    ${live.length ? `<div class="sec"><h2>Running</h2><div>${live.map(s => { const x = st(s), soon = Date.parse(s.starts_at) > Date.now();
+      return li(s.name, [s.who, pplN(+x.people || 0), s.state === 'paused' ? 'Paused' : x.next_at ? (soon ? 'Starts ' : Date.parse(x.next_at) <= Date.now() ? 'Sending now' : 'Next email ') + (Date.parse(x.next_at) <= Date.now() ? '' : sendWhen(x.next_at)) : ''].filter(Boolean).join(' · '),
+        `<button class="btn sm" data-act="cpause" data-id="${s.id}" data-v="${s.state === 'on' ? 'paused' : 'on'}">${s.state === 'on' ? 'Pause' : 'Resume'}</button><button class="btn sm" data-act="cstop" data-id="${s.id}" aria-label="Stop ${esc(s.name)}">Stop</button>`, {full:true}); }).join('')}</div></div>` : ''}
+    <div class="sec" ${C.set.address && !C.editAddr ? '' : 'style="border:0"'}><h2>Results</h2><div>${done.map(s => { const x = st(s), form = s.steps.some(e => ['wish', 'survey', 'update'].includes(e.btn)), n = +x.quiet || 0, pc = Math.round(100 * x.answered / x.reached);
+      return li(s.name, [fmtDate(dayOf(s.starts_at)), pplN(+x.reached), form ? x.answered + ' answered' : '', +x.optout ? x.optout + ' opted out' : '', +x.failed ? x.failed + ' did not go' : ''].filter(Boolean).join(' · '), form && n && campById(s.campaign_id) ? `<button class="btn sm" data-act="cnudge" data-id="${s.id}">Nudge ${n}</button>` : '', {full:true}) + (form ? `<div class="track" role="img" aria-label="${pc}% answered"><i style="width:${pc}%"></i></div>` : ''); }).join('') || '<p class="mute" style="margin:6px 0">Nothing sent yet. Once a campaign goes out, you see who answered here.</p>'}</div></div>
+    ${C.set.address && !C.editAddr ? `<div class="sec" style="border:0">${li('Address on every email', C.set.address, '<button class="btn sm" data-act="caddr">Change</button>', {full:true})}</div>` : ''}`;
+  document.querySelectorAll('[data-auto]').forEach(b => b.onchange = async () => { const k = b.dataset.auto, on = b.checked, x = await sb.from('card_camp_settings').update({[k]:on}).eq('owner_id', S.user.id); if(x.error){ b.checked = !on; return toast(x.error.message); } C.set[k] = on; toast(on ? 'On' : 'Off'); });
+  wireAddr();
+}
+/* Texts go through BoldTrail, only to people whose update form said OK to text. The database checks that again. */
+const TEXT0 = 'Hi {first}, it’s Chris Turner with eXp Realty. Thanks for updating your info. If you ever have a question about buying, selling or what your home is worth, just text me back.';
+const TXST = {waiting:'waiting', sending:'waiting', sent:'sent', failed:'did not go', stopped:'said stop'};
+const textPeople = () => (C.txt || []).map(x => personOf(x.contact_id)).filter(Boolean).sort((a, b) => a.full_name.localeCompare(b.full_name));
+function textBox(){
+  if(!C.txt) return ''; const n = C.txt.length, by = new Map(); C.texts.filter(x => !x.test).forEach(x => by.set(x.batch, (by.get(x.batch) || []).concat(x)));
+  const sum = l => Object.entries(l.reduce((o, x) => (o[TXST[x.state]] = (o[TXST[x.state]] || 0) + 1, o), {})).map(x => x[1] + ' ' + x[0]).join(' · ');
+  return `<div class="sec"><h2>Texts</h2><p class="mute" style="margin:0">${n ? pplN(n) + ' said OK to text.' : 'No one has said OK to text yet. The box is on your update form.'}</p><button class="btn" data-act="tsend">Send a text</button>${by.size ? `<div>${[...by.values()].slice(0, 5).map(l => li(l[0].body, fmtDate(dayOf(l[0].created_at)) + ' · ' + sum(l), l.some(x => x.state === 'waiting') ? `<button class="btn sm" data-act="tstop" data-id="${l[0].batch}">Stop</button>` : '', {full:true})).join('')}</div>` : ''}</div>`;
+}
+function textSheet(){
+  const ppl = textPeople();
+  openSheet(`${sheetTop('Send a text')}<form id="tf" class="col"><label class="f">Message<textarea name="body" rows="6" maxlength="220" style="min-height:130px;font-size:16px">${esc(TEXT0)}</textarea></label>
+    <span class="mute small"><span id="tn"></span> of 220. {first} becomes their first name. BoldTrail adds your name, eXp Realty and “Reply STOP to unsubscribe”.</span>
+    ${ppl.length ? `<div class="row"><b class="grow">Who gets it</b><button class="btn sm" type="button" id="tall">Pick all</button></div><div>${ppl.map(p => `<label class="lbl" style="min-height:44px"><input type="checkbox" name="to" value="${p.id}" style="width:22px;height:22px"><span class="grow ell">${esc(p.full_name)}</span><span class="mute small">${esc(p.phone)}</span></label>`).join('')}</div>` : '<p class="mute" style="margin:0">No one has said OK to text yet. You can still text yourself a test.</p>'}
+    <div class="err" id="terr" role="alert"></div><button class="btn" type="button" id="ttest">Text me a test</button><button class="btn pri" type="button" id="tgo"></button></form>`);
+  const f = $('#tf'), ids = () => [...f.querySelectorAll('[name=to]:checked')].map(x => x.value), body = () => f.body.value.trim(), idle = () => { const n = ids().length, b = $('#tgo'); delete b.dataset.armed; b.disabled = !n; b.textContent = n ? 'Text ' + pplN(n) : 'Pick who gets it'; $('#tn').textContent = f.body.value.length; $('#terr').textContent = ''; };
+  const go = async (b, args, msg) => { b.disabled = true; try{ const n = need(await sb.rpc('card_text_start', {p_contacts:null, p_test:false, p_body:body(), ...args})); if(!args.p_test) closeSheet(); toast(msg(n)); await loadCrm(); if(!args.p_test) redraw(); }catch(e){ if($('#terr')) $('#terr').textContent = e.message; } b.disabled = false; };
+  $('#shclose').onclick = closeSheet; f.oninput = f.onchange = idle; f.onsubmit = e => e.preventDefault(); idle();
+  if($('#tall')) $('#tall').onclick = () => { f.querySelectorAll('[name=to]').forEach(x => x.checked = true); idle(); };
+  $('#ttest').onclick = e => go(e.target, {p_test:true}, () => 'On its way to your phone. Give it a minute');
+  $('#tgo').onclick = e => twoTap(e.target, 'Tap again to text ' + pplN(ids().length), () => go(e.target, {p_contacts:ids()}, n => 'Texting ' + pplN(n) + ', between 9 AM and 8 PM'));
+}
+function newSend(o = {}){ W = {mode:'group', every:false, lv:new Set(), st:new Set(), tag:new Set(), src:new Set(), area:new Set(), agents:false, pick:new Set(), one:null, ids:new Set(), camp:(C.camps.find(c => c.kind === 'series') || {}).id, i:0, when:'now', only:null, hol:new Set(), more:false, ...o}; }
+function useCamp(c){ newSend({camp:c.id}); (c.who || []).forEach(k => (LEVELKEY[k] ? W.lv : W.st).add(k)); }
+const chipSet = (k, list) => `<div class="chips">${list.map(v => `<button class="chip ${W[k].has(v[0]) ? 'on' : ''}" aria-pressed="${W[k].has(v[0])}" data-act="cchip" data-k="${k}" data-v="${esc(v[0])}">${esc(v[1])}</button>`).join('')}</div>`;
+function countBy(fn){ const n = {}; S.contacts.forEach(c => fn(c).forEach(v => n[v] = (n[v] || 0) + 1)); return Object.entries(n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(x => x[0]); }
+function viewWho(){
+  const r = sift(), on = [...W.tag], srcs = W.mode === 'group' ? countBy(srcOf).slice(0, 16) : [], areas = W.mode === 'group' ? countBy(areasOf) : [], show = W.more ? areas : areas.filter((a, i) => i < 10 || W.area.has(a));
+  $('#main').innerHTML = steps3(0) + `<div class="sec" style="border:0"><div class="seg" style="margin:0">${[['group', 'Group'], ['hand', 'Pick people'], ['one', 'One person']].map(m => `<button class="${W.mode === m[0] ? 'on' : ''}" aria-pressed="${W.mode === m[0]}" style="min-height:40px" data-act="cmode" data-v="${m[0]}">${m[1]}</button>`).join('')}</div></div>`
+    + (W.mode === 'group' ? `<div class="sec" style="border:0"><button class="chip ${W.every ? 'on' : ''}" aria-pressed="${W.every}" data-act="cevery" style="align-self:flex-start">Everyone</button><h2>Lead level</h2>${chipSet('lv', LEVELS)}<h2>Stage</h2>${chipSet('st', STAGES)}
+        <h2>Tag</h2>${on.length ? chipSet('tag', on.map(t => [t, tagName(t) + ' ×'])) : ''}<label class="f"><select id="ctag" aria-label="Pick a tag">${tagOpts(on.length ? 'Add another tag' : 'Pick a tag', on, '', t => S.contacts.filter(c => (c.tags || []).includes(t)).length)}</select></label>${srcs.length ? `<h2>Came from</h2>${chipSet('src', srcs.map(t => [t, t]))}` : ''}<h2>Area</h2>${areas.length ? chipSet('area', show.map(a => [a, a])) + (areas.length > show.length ? `<button class="btn sm" data-act="cmore" style="align-self:flex-start">${areas.length - show.length} more areas</button>` : '') : '<span class="mute small">Areas show up here as BoldTrail hands them over.</span>'}
+        <label class="lbl" style="min-height:44px"><span class="grow">Include other agents</span><input type="checkbox" class="sw" role="switch" id="cagents" ${W.agents ? 'checked' : ''}></label></div>`
+      : `<div class="sec" style="border:0"><input type="search" id="cq" placeholder="Search names" aria-label="Search names" value="${esc(S.q2 || '')}"><div id="cpl"></div></div>`)
+    + `<div id="cfoot">${footBar(r, 'what', 'Next: pick the campaign')}</div>`;
+  if($('#ctag')) $('#ctag').onchange = e => { if(e.target.value){ W.tag.add(e.target.value); redraw(); } };
+  if($('#cagents')) $('#cagents').onchange = e => { W.agents = e.target.checked; redraw(); };
+  pickList();
+}
+function pickList(){
+  const el = $('#cpl'); if(!el) return; const q = (S.q2 || '').trim().toLowerCase(), one = W.mode === 'one', on = c => one ? W.one === c.id : W.pick.has(c.id);
+  const all = S.contacts.filter(c => !q || [c.full_name, c.email, c.phone, (c.tags || []).join(' '), areasOf(c).join(' ')].join(' ').toLowerCase().includes(q)).sort((a, b) => on(b) - on(a) || a.full_name.localeCompare(b.full_name));
+  el.innerHTML = all.slice(0, 40).map(c => { const no = whyNot(c); return li(c.full_name, [stageName(c.stage), areasOf(c)[0], no && NO[no]].filter(Boolean).join(' · '), `<span class="tk ${on(c) ? 'on' : ''}" aria-hidden="true">${on(c) ? '✓' : ''}</span>`, {act:'cpick', id:c.id, tag:lvTag(c)}); }).join('') + (all.length > 40 ? `<p class="mute small">Showing 40 of ${all.length.toLocaleString()}. Search to find the rest.</p>` : '') || '<p class="mute">No one matches.</p>';
+}
+function viewWhat(){
+  const list = C.camps.filter(c => c.kind === 'series' || c.kind === 'holiday'), c = campById(W.camp) || list[0], r = sift(), one = r.go.length === 1 ? r.go[0] : null;
+  if(!r.go.length && r.out.busy && r.skipped === r.out.busy.length) r.note = 'They are already getting this one. Pick another.';
+  $('#main').innerHTML = steps3(1) + `<div class="sec">${list.map(x => `<button class="opt" data-act="ccamp" data-id="${x.id}" aria-pressed="${x === c}">`.replace('"opt"', x === c ? '"opt on"' : '"opt"') + `<b>${esc(x.name)}</b><span>${esc(campAbout(x))}</span></button>`).join('')}${r.note ? `<span class="small mute" role="status">${r.note}</span>` : ''}</div>
+    ${c.kind === 'holiday' ? `<div class="sec"><h2>Which holidays</h2><div>${c.steps.map((e, i) => ({i, h:e.h, on:holNext(e.h)})).sort((a, b) => a.on < b.on ? -1 : 1).map(x => li(holName(x.h), fmtDate(x.on), `<span class="tk ${W.hol.has(x.i) ? 'on' : ''}" aria-hidden="true">${W.hol.has(x.i) ? '✓' : ''}</span>`, {act:'chol', id:String(x.i)})).join('')}</div><span class="mute small">Each one goes out at 9 AM that day.</span></div>` : ''}
+    <div class="sec" style="border:0"><h2>What they get</h2>${dayChips(c.steps, W.i)}${mailPv(c.steps[W.i] || c.steps[0], one ? firstOf(one) : undefined)}</div>` + footBar(r, 'review', c.kind === 'holiday' && !W.hol.size ? 'Pick a holiday' : 'Next: check it', c.kind !== 'holiday' || W.hol.size > 0);
+}
+const firstOf = c => String(c.full_name).trim().split(/\s+/)[0];
+/* Now, tomorrow at 9, or the next Monday at 9, on the clock in Auburn. */
+function whenAt(k){
+  if(k === 'now') return null; const d = new Date(dayOf(Date.now()) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + (k === 'am' ? 1 : ((8 - d.getUTCDay()) % 7 || 7))); return central(d.toISOString().slice(0, 10) + 'T09:00');
+}
+const quietNow = () => { const h = +new Date().toLocaleString('en-US', {timeZone: TZ, hour:'numeric', hourCycle:'h23'}); return h < 8 || h >= 20; };
+function viewReview(){
+  const r = sift(), n = r.go.length, c = campById(W.camp), e = W.only && c.steps[W.only[0]];
+  $('#main').innerHTML = steps3(2) + `<div class="sec"><div class="bign"><b>${n.toLocaleString()}</b><span>${n === 1 ? 'person gets' : 'people get'} ${e ? 'one reminder, “' + esc(e.s) + '”' : 'the ' + esc(c.name) + ' campaign'}</span></div>${r.go.slice(0, 3).map(p => li(p.full_name, areasOf(p)[0] || p.email, lvTag(p))).join('')}${n > 3 ? `<button class="btn sm" data-act="call3">See all ${n.toLocaleString()}</button>` : ''}</div>
+    ${r.skipped ? `<div class="sec"><h2>Left out</h2><div>${Object.entries(NO).filter(k => r.out[k[0]]).map(([k, t]) => { const x = r.out[k]; return li(t, x.slice(0, 3).map(p => p.full_name).join(', ') + (x.length > 3 ? ' and ' + (x.length - 3).toLocaleString() + ' more' : ''), `<b>${x.length.toLocaleString()}</b>`, {full:true}); }).join('')}</div></div>` : ''}
+    ${c.kind === 'holiday' ? `<div class="sec"><h2>When</h2><div>${holPicks(c).map(x => li(holName(x.h), fmtDate(x.on) + ', 9 AM')).join('')}</div></div>` : `<div class="sec"><h2>When</h2><div class="chips">${[['now', 'Now'], ['am', 'Tomorrow 9 AM'], ['mon', 'Monday 9 AM']].map(w => `<button class="chip ${W.when === w[0] ? 'on' : ''}" aria-pressed="${W.when === w[0]}" data-act="cwhen" data-v="${w[0]}">${w[1]}</button>`).join('')}</div>${W.when === 'now' && quietNow() ? '<span class="mute small">Emails go out between 8 AM and 8 PM, so these start at 8 AM.</span>' : ''}</div>`}
+    <div class="sec" style="border:0">${C.set.address ? '' : addrBox()}<button class="btn" data-act="ctest" data-from="review">Send me a test first</button><button class="btn pri" data-act="cfire" ${n && C.set.address ? '' : 'disabled'}>Send to ${pplN(n)}</button></div>`;
+  wireAddr();
+}
+function viewSent(){
+  const d = W.done, hol = campById(W.camp).kind === 'holiday' ? holPicks(campById(W.camp)) : null, now = !hol && W.when === 'now', mins = Math.ceil(d.people / 15);
+  $('#main').innerHTML = `<div class="sec" style="border:0"><div class="bign"><b>${d.people.toLocaleString()}</b><span>${now ? (d.people === 1 ? 'email' : 'emails') + (quietNow() ? ' set to start at 8 AM' : ' on the way') : hol ? (d.people === 1 ? 'person' : 'people') + ' set for ' + plural(hol.length, 'holiday') + ', starting ' + holName(hol[0].h) + ', ' + fmtDate(hol[0].on) : 'set for ' + (W.when === 'am' ? 'tomorrow' : 'Monday') + ', 9 AM'}</span></div>
+    <p class="mute" style="margin:0">${esc(campById(W.camp).name)}. Each one shows in that person’s history here.${now && mins > 2 && !quietNow() ? ' This takes about ' + mins + ' minutes.' : ''}</p><button class="btn" data-act="cundo">${now ? 'Stop this send' : 'Cancel this send'}</button><button class="btn pri" data-act="cdone">Done</button></div>`;
+}
+function viewLook(){
+  const c = campById(PV.id); if(!c){ S.view = null; return render(); }
+  $('#main').innerHTML = `<div class="sec" style="border:0">${dayChips(c.steps, PV.i)}${mailPv(c.steps[PV.i] || c.steps[0])}<button class="btn" data-act="ctest" data-from="look">Send me this one as a test</button><div class="two"><button class="btn" data-act="cedit" data-id="${c.id}">Edit</button>${c.kind === 'series' || c.kind === 'holiday' ? `<button class="btn pri" data-act="cuse" data-id="${c.id}">Send this one</button>` : '<button class="btn" data-act="back">Done</button>'}</div></div>`;
+}
+/* ---- writing a campaign ---- */
+const blankMail = d => ({d, s:'', t:'', btn:''});
+function viewMake(){
+  $('#main').innerHTML = `<div class="sec"><label class="f">Campaign name<input type="text" id="bn" maxlength="60" placeholder="First-time buyers" value="${esc(B.name)}"></label>
+      ${B.id ? '' : `<label class="f">Start from<select id="bf"><option value="">Blank</option>${C.camps.filter(c => c.kind !== 'holiday').map(c => `<option value="${c.id}" ${B.from === c.id ? 'selected' : ''}>A copy of ${esc(c.name)}</option>`).join('')}</select></label>`}
+      ${B.kind === 'series' ? `<h2>Who it’s for</h2><div class="chips">${LEVELS.concat(STAGES).map(k => `<button class="chip ${B.who.includes(k[0]) ? 'on' : ''}" aria-pressed="${B.who.includes(k[0])}" data-act="bwho" data-v="${k[0]}">${k[1]}</button>`).join('')}</div><span class="mute small">These come already picked when you send. You can change them each time.</span>` : ''}</div>
+    ${B.steps.map((e, i) => `<div class="sec be" data-i="${i}"><div class="row"><h2 class="grow">${e.h ? holName(e.h) : 'Email ' + (i + 1)}</h2>${B.steps.length > 1 && !e.h ? `<button class="btn sm" data-act="bdel" data-i="${i}" aria-label="Remove email ${i + 1}">Remove</button>` : ''}</div>
+      <div class="${e.h ? 'col' : 'bd'}">${e.h ? '' : `<label class="f">Send on day<input type="text" inputmode="numeric" maxlength="3" data-b="d" value="${esc(e.d)}"></label>`}<label class="f">Button<select data-b="btn"><option value="">No button</option>${Object.entries(MAILBTN).map(([k, n]) => `<option value="${k}" ${e.btn === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
+      <label class="f">Graphic<select data-b="img"><option value="">None</option>${Object.entries(MAILART).map(x => `<option value="${x[0]}" ${e.img === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></label>
+      <label class="lbl" style="min-height:44px"><span class="grow">Show my photo</span><input type="checkbox" class="sw" role="switch" data-b="pic" ${e.pic ? 'checked' : ''}></label>
+      <label class="f">Subject<input type="text" data-b="s" maxlength="150" value="${esc(e.s)}"></label><label class="f">Message<textarea data-b="t" rows="6" maxlength="5000">${esc(e.t)}</textarea></label>
+      <button class="btn sm" data-act="bpv" data-i="${i}" aria-expanded="${B.pv === i}">${B.pv === i ? 'Hide preview' : 'Preview this email'}</button><div class="bp">${B.pv === i ? mailPv(e) : ''}</div></div>`).join('')}
+    <div class="sec" style="border:0">${B.kind === 'series' && B.steps.length < 12 ? '<button class="btn" data-act="badd">Add another email</button>' : ''}<button class="btn pri" data-act="bsave">Save campaign</button>${B.id && !B.key ? '<button class="btn danger" data-act="bkill">Delete campaign</button>' : ''}
+      <span class="mute small">“Hi” and their first name, your contact line, eXp Realty and the unsubscribe link go on every email by themselves. Saving doesn’t send anything.</span></div>`;
+}
+/* ---- talking to the server ---- */
+async function campTest(e, b){
+  b.disabled = true; const was = b.textContent; b.textContent = 'Sending…';
+  try{
+    const {data} = await sb.auth.getSession(), r = await fetch(`${SUPABASE_URL}/functions/v1/card-campaigns`, {method:'POST', headers:{'Content-Type':'application/json', apikey: SUPABASE_KEY, Authorization:'Bearer ' + (data.session && data.session.access_token)}, body: JSON.stringify({op:'test', e})}), j = await r.json().catch(() => ({}));
+    if(!r.ok) throw new Error(j.error || 'The test did not go.'); toast('Test sent to ' + j.to);
+  }catch(x){ toast(x.message); }
+  if(b.isConnected){ b.disabled = false; b.textContent = was; }
+}
+async function startSend(p){ const r = await sb.rpc('card_send_start', p); if(r.error) throw new Error(r.error.message); return r.data; }
+const afterSend = () => loadCrm().then(() => { if(S.tab === 'crm' && !S.view) adminRedraw(); }).catch(() => {});
+
+/* ---------------- calls ---------------- */
+const NEXTCALL = {talked:[7, 'Call: talked', 'Logged. Next call in 7 days.'], vm:[2, 'Call: left a voicemail', 'Logged. Next call in 2 days.'], later:[30, '', 'Moved out 30 days.']};
+const inDays = n => { const d = new Date(dayOf(Date.now()) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+function callList(){
+  const t = dayOf(Date.now()), rank = c => { const l = levelOf(c); return l ? {'tj-hot':0, 'tj-warm':1, 'tj-cold':3}[l[0]] : 2; };
+  return S.contacts.filter(c => c.phone && (c.follow_up_on ? c.follow_up_on <= t : rank(c) < 2)).sort((a, b) => rank(a) - rank(b) || String(a.follow_up_on || '9').localeCompare(b.follow_up_on || '9') || String(C.calls[a.id] || '').localeCompare(C.calls[b.id] || ''));
+}
+function callWhy(c){
+  const t = dayOf(Date.now()), last = C.calls[c.id], ago = last ? Math.round((Date.parse(t) - Date.parse(dayOf(last))) / 864e5) : 0;
+  return [c.follow_up_on ? 'Follow up ' + (c.follow_up_on < t ? 'was due ' + fmtDate(c.follow_up_on) : 'today') : '', last ? 'Last call ' + (ago < 1 ? 'today' : ago === 1 ? 'yesterday' : ago + ' days ago') : 'Never called'].filter(Boolean).join(' · ');
+}
+function tabCalls(){
+  const t = dayOf(Date.now()), q = callList(), show = q.slice(0, 15), fresh = S.contacts.filter(c => c.is_new), on = new Set(q.map(c => c.id)), later = S.contacts.filter(c => c.follow_up_on && !on.has(c.id)).sort((a, b) => a.follow_up_on.localeCompare(b.follow_up_on));
+  main().innerHTML = `<div class="sec"><h2>Call today${q.length ? ' (' + q.length + ')' : ''}</h2>${show.map(c => `<div class="fcard"><div class="row"><button class="grow ell lnk" style="color:var(--text);text-align:left;font-size:14px" data-act="open" data-id="${c.id}">${esc(c.full_name)}</button>${lvTag(c)}<a class="ico" style="background:var(--bg)" href="${esc(href('call', c.phone))}" aria-label="Call ${esc(c.full_name)}">${svg('call', 18)}</a></div><div class="mute small">${esc(callWhy(c))}</div>
+      <div class="three">${[['talked', 'Talked'], ['vm', 'Voicemail'], ['later', 'Not now']].map(k => `<button class="btn sm" data-act="clog" data-id="${c.id}" data-v="${k[0]}">${k[1]}</button>`).join('')}</div></div>`).join('') || '<p class="mute" style="margin:6px 0">No calls waiting. Anyone you mark Hot or Warm shows up here, and so does anyone with a follow-up due.</p>'}
+      ${q.length > show.length ? `<span class="mute small">${q.length - show.length} more after these.</span>` : ''}${q.length ? '<span class="mute small">Talked sets the next call 7 days out, Voicemail 2 days, Not now 30 days.</span>' : ''}</div>
+    ${fresh.length ? `<div class="sec"><h2>New (${fresh.length})</h2><div>${fresh.slice(0, 50).map(c => contactRow(c)).join('')}</div></div>` : ''}
+    <div class="sec" style="border:0"><h2>Coming up (${later.length})</h2><div>${later.slice(0, 100).map(c => li(c.full_name, (c.follow_up_on < t ? 'Was due ' : '') + fmtDate(c.follow_up_on) + (c.note ? ' · ' + c.note : ''), `<button class="btn sm" data-act="fdone" data-id="${c.id}">Done</button>`, {act:'open', id:c.id, tag:lvTag(c)})).join('') || '<p class="mute" style="margin:6px 0">No follow-ups set.</p>'}</div></div>`;
+}
+
+/* ---------------- deals ---------------- */
+const personOf = id => S.contacts.find(c => c.id === id);
+function tabDeals(){
+  if(!C.ok){ main().innerHTML = notReady(); return; }
+  const open = C.deals.filter(d => d.state === 'open' && personOf(d.contact_id)).sort((a, b) => String(a.close_on || '9').localeCompare(b.close_on || '9')), has = new Set(open.map(d => d.contact_id)), bare = S.contacts.filter(c => c.stage === 'contract' && !has.has(c.id)).slice(0, 50), done = C.deals.filter(d => d.state === 'closed' && personOf(d.contact_id)).sort((a, b) => b.closed_on.localeCompare(a.closed_on));
+  main().innerHTML = `<div class="sec"><button class="btn pri" data-act="dnew">Add a deal</button><h2>Under contract</h2><div>${open.map(d => li(personOf(d.contact_id).full_name, [d.place, d.inspect_on && 'Inspection ' + fmtDate(d.inspect_on), d.close_on ? 'Closing ' + fmtDate(d.close_on) : 'No closing date'].filter(Boolean).join(' · '), `<button class="btn sm pri" data-act="dclose" data-id="${d.id}">Closed</button>`, {act:'dedit', id:d.id, full:true})).join('')}${bare.map(c => li(c.full_name, 'No dates yet', `<button class="btn sm" data-act="dnew" data-id="${c.id}">Add dates</button>`, {act:'open', id:c.id})).join('')}${open.length + bare.length ? '' : '<p class="mute" style="margin:6px 0">Nobody is under contract.</p>'}</div></div>
+    <div class="sec" style="border:0"><h2>Closed</h2><div>${done.map(d => { const f = S.forms.find(x => x.contact_id === d.contact_id && x.kind === 'survey'); return li(personOf(d.contact_id).full_name, ['Closed ' + fmtDate(d.closed_on), f ? 'Survey answered' + (f.data && f.data.Score ? ', ' + f.data.Score + ' of 10' : '') : '', d.yearly ? 'Yearly email on' : ''].filter(Boolean).join(' · '), `<button class="btn sm" data-act="dyear" data-id="${d.id}">${d.yearly ? 'Stop yearly' : 'Start yearly'}</button>`, {act:'open', id:d.contact_id, full:true}); }).join('') || '<p class="mute" style="margin:6px 0">Closed deals land here.</p>'}</div></div>`;
+}
+const sheetTop = t => `<div class="row"><h2 class="grow">${esc(t)}</h2><button class="btn sm" id="shclose" type="button">Close</button></div>`;
+function dealSheet(d, cid){
+  const c = personOf(d ? d.contact_id : cid); let who = c && c.id;
+  openSheet(`${sheetTop(c ? c.full_name : 'Add a deal')}<form id="df" class="col">${c ? '' : '<label class="f">Who<input type="search" id="dq" placeholder="Type a name" autocomplete="off"></label><div id="dpl"></div>'}
+    <label class="f">Property address<input type="text" name="place" maxlength="200" value="${esc(d ? d.place : '')}"></label><div class="two"><label class="f">Inspection<input type="date" name="inspect_on" value="${esc(d && d.inspect_on || '')}"></label><label class="f">Closing<input type="date" name="close_on" value="${esc(d && d.close_on || '')}"></label></div>
+    <div class="err" id="derr" role="alert"></div><button class="btn pri">Save</button>${d ? '<button class="btn danger" type="button" id="doff">It fell through</button>' : ''}</form>`);
+  $('#shclose').onclick = closeSheet;
+  if($('#dq')) $('#dq').oninput = e => { const q = e.target.value.trim().toLowerCase(); who = null; $('#dpl').innerHTML = q.length < 2 ? '' : S.contacts.filter(x => x.full_name.toLowerCase().includes(q)).slice(0, 6).map(x => `<button type="button" class="opt" style="width:100%;margin-bottom:4px" data-id="${x.id}"><b>${esc(x.full_name)}</b><span>${esc(stageName(x.stage))}</span></button>`).join('') || '<span class="mute small">No one matches.</span>';
+    $('#dpl').querySelectorAll('button').forEach(b => b.onclick = () => { who = b.dataset.id; $('#dq').value = personOf(who).full_name; $('#dpl').innerHTML = ''; }); };
+  const save = async (row, msg) => { const r = d ? await sb.from('card_deals').update(row).eq('id', d.id).select().single() : await sb.from('card_deals').insert({...row, contact_id:who, owner_id:S.user.id}).select().single(); if(r.error){ $('#derr').textContent = r.error.message; return false; } if(d) Object.assign(d, r.data); else C.deals.push(r.data); closeSheet(); toast(msg); return true; };
+  $('#df').onsubmit = async e => {
+    e.preventDefault(); if(!who){ $('#derr').textContent = 'Pick the person from the list.'; return; } const f = new FormData(e.target), p = personOf(who);
+    if(await save({place:String(f.get('place')).trim(), inspect_on:f.get('inspect_on') || null, close_on:f.get('close_on') || null}, 'Saved')){ if(!d && p.stage !== 'contract') await savePerson(p, {stage:'contract'}, 'Saved, moved to Contract'); else redraw(); }
+  };
+  if($('#doff')) $('#doff').onclick = e => twoTap(e.target, 'Tap again to remove it', async () => { const p = personOf(d.contact_id); if(await save({state:'off'}, 'Removed')){ if(p.stage === 'contract') await savePerson(p, {stage:'active'}, 'Removed, moved back to Active'); else redraw(); } });
+}
+function closeDealSheet(d){
+  const c = personOf(d.contact_id), sv = C.camps.find(x => x.key === 'survey'), no = whyNot(c, sv && sv.id), can = !no && C.set.address;
+  openSheet(`${sheetTop(c.full_name + ' closed')}<form id="dcf" class="col"><label class="f">Closing date<input type="date" name="on" value="${esc(d.close_on && d.close_on <= dayOf(Date.now()) ? d.close_on : dayOf(Date.now()))}" max="${dayOf(Date.now())}" required></label>
+    <label class="lbl" style="min-height:44px"><input type="checkbox" name="survey" style="width:22px;height:22px" ${can ? 'checked' : 'disabled'}><span>Send the survey tomorrow at 9 AM</span></label><label class="lbl" style="min-height:44px"><input type="checkbox" name="yearly" style="width:22px;height:22px" ${no && no !== 'busy' ? 'disabled' : 'checked'}><span>Send the home anniversary email every year</span></label>
+    <span class="mute small">${no ? esc(NO[no]) + '.' : !C.set.address ? 'Add your mailing address on Campaigns before anything can send.' : 'They move to Past client.'}</span><div class="err" id="derr" role="alert"></div><button class="btn pri">Save</button></form>`);
+  $('#shclose').onclick = closeSheet;
+  $('#dcf').onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target), b = e.target.querySelector('.pri'); b.disabled = true;
+    const r = await sb.from('card_deals').update({state:'closed', closed_on:f.get('on'), yearly:!!f.get('yearly')}).eq('id', d.id).select().single(); if(r.error){ $('#derr').textContent = r.error.message; b.disabled = false; return; }
+    Object.assign(d, r.data); let msg = 'Closed. Nice work.';
+    if(f.get('survey')) try{ await startSend({p_campaign:sv.id, p_contacts:[c.id], p_at:whenAt('am'), p_who:c.full_name}); msg = 'Closed. The survey goes tomorrow at 9 AM.'; }catch(x){ msg = 'Closed, but the survey is not set: ' + x.message; }
+    closeSheet(); await savePerson(c, {stage:'past'}, msg); afterSend();
+  };
+}
+/* ---- taps on the CRM tab ---- */
+const CRMACT = {
+  tsend(){ textSheet(); }, tstop(b){ twoTap(b, 'Sure?', async () => { try{ need(await sb.rpc('card_text_cancel', {p_batch:b.dataset.id})); toast('Stopped. Any already sent still land.'); await loadCrm(); redraw(); }catch(e){ toast(e.message); } }); },
+  csend(){ newSend(); openView('who'); }, cuse(b){ useCamp(campById(b.dataset.id)); openView('who'); },
+  csend1(b){ newSend({mode:'one', one:b.dataset.id}); openView('what'); },
+  clook(b){ PV = {id:b.dataset.id, i:0}; openView('look'); }, caddr(){ C.editAddr = true; tabCamp(); $('#addrf input').focus(); },
+  cday(b){ if(S.view === 'look') PV.i = +b.dataset.i; else W.i = +b.dataset.i; redraw(); },
+  cgo(b){ openView(b.dataset.v); }, cmode(b){ W.mode = b.dataset.v; S.q2 = ''; render(); }, cevery(){ W.every = !W.every; W.agents = W.every; redraw(); }, cmore(){ W.more = true; redraw(); },
+  cchip(b){ const s = W[b.dataset.k], v = b.dataset.v; s.has(v) ? s.delete(v) : s.add(v); redraw(); },
+  cpick(b){ const id = b.dataset.id; if(W.mode === 'one') W.one = W.one === id ? null : id; else W.pick.has(id) ? W.pick.delete(id) : W.pick.add(id); const y = scrollY; pickList(); $('#cfoot').innerHTML = footBar(sift(), 'what', 'Next: pick the campaign'); scrollTo(0, y); },
+  chol(b){ const i = +b.dataset.id; if(W.hol.has(i)) W.hol.delete(i); else W.hol.add(i); W.i = i; redraw(); },
+  ccamp(b){ W.camp = b.dataset.id; W.i = 0; redraw(); }, cwhen(b){ W.when = b.dataset.v; redraw(); },
+  call3(){
+    const draw = () => { const r = sift(); openSheet(`${sheetTop(pplN(r.go.length))}<div>${r.go.slice(0, 500).map(p => li(p.full_name, [stageName(p.stage), areasOf(p)[0], p.email].filter(Boolean).join(' · '), `<button class="x" data-off="${p.id}" aria-label="Take ${esc(p.full_name)} off">×</button>`, {tag:lvTag(p)})).join('')}</div>`);
+      $('#shclose').onclick = () => { closeSheet(); redraw(); };
+      sheetEl.querySelectorAll('[data-off]').forEach(b => b.onclick = () => { const y = sheetEl.firstChild.scrollTop; W = {...W, mode:'list', who:whoText() || W.who, ids:new Set(r.go.filter(p => p.id !== b.dataset.off).map(p => p.id)), left:W.left || r.out}; draw(); sheetEl.firstChild.scrollTop = y; }); };
+    draw();
+  },
+  ctest(b){ if(S.view === 'look'){ const c = campById(PV.id); campTest(c.steps[PV.i], b); } else { const c = campById(W.camp); campTest(c.steps[W.only ? W.only[0] : c.kind === 'holiday' && W.hol.size ? holPicks(c)[0].i : 0], b); } },
+  cfire(b){ const n = sift().go.length; twoTap(b, 'Tap again to send to ' + pplN(n), async () => {
+    const r = sift(); b.disabled = true; b.textContent = 'Setting it up…';
+    try{ const d = await startSend({p_campaign:W.camp, p_contacts:r.go.map(c => c.id), p_at:whenAt(W.when), p_who:whoText() || W.who || (r.go.length === 1 ? r.go[0].full_name : ''), p_left:Object.fromEntries(Object.entries(r.out).map(x => [x[0], x[1].length])), p_steps:campById(W.camp).kind === 'holiday' ? holPicks(campById(W.camp)).map(x => x.i) : W.only}); W.done = d; S.view = 'sent'; history.replaceState({tab:'crm', crm:'camp', view:'sent'}, ''); render(); scrollTo(0, 0); afterSend(); }
+    catch(e){ toast(e.message); b.disabled = false; b.textContent = 'Send to ' + pplN(n); }
+  }); },
+  async cundo(b){ b.disabled = true; try{ need(await sb.rpc('card_send_set', {p_id:W.done.id, p_state:'cancelled'})); toast(W.when === 'now' && !W.hol.size ? 'Stopped. Any already on the way still land.' : 'Cancelled. Nothing went out.'); CRMACT.cdone(); }catch(e){ toast(e.message); b.disabled = false; } },
+  cdone(){ W = null; S.view = null; S.crm = 'camp'; mark(); render(); scrollTo(0, 0); afterSend(); },
+  async cpause(b){ b.disabled = true; try{ need(await sb.rpc('card_send_set', {p_id:b.dataset.id, p_state:b.dataset.v})); toast(b.dataset.v === 'on' ? 'Running again' : 'Paused'); await loadCrm(); redraw(); }catch(e){ toast(e.message); b.disabled = false; } },
+  cstop(b){ twoTap(b, 'Sure?', async () => { try{ need(await sb.rpc('card_send_set', {p_id:b.dataset.id, p_state:'cancelled'})); toast('Stopped. No more emails go out from it.'); await loadCrm(); redraw(); }catch(e){ toast(e.message); } }); },
+  async cnudge(b){ // the people who got it, are finished, and never answered. Goes through the same Check step.
+    const s = C.sends.find(x => x.id === b.dataset.id), c = campById(s.campaign_id); b.disabled = true;
+    try{ const rows = need(await sb.from('card_send_people').select('contact_id,sent,answered_at').eq('send_id', s.id).eq('state', 'done')).filter(x => x.sent > 0 && !x.answered_at), f = c.steps.map((e, i) => ['wish', 'survey', 'update'].includes(e.btn) ? i : -1).filter(i => i >= 0);
+      if(!f.length) throw new Error('That campaign no longer has a form button.');
+      newSend({mode:'list', ids:new Set(rows.map(x => x.contact_id)), camp:c.id, only:[f[f.length - 1]], who:'Nudge'}); openView('review'); }catch(e){ toast(e.message); b.disabled = false; } },
+  cmake(){ B = {id:null, key:null, kind:'series', name:'', who:[], from:'', pv:null, steps:[blankMail(1)]}; openView('make'); },
+  cedit(b){ const c = campById(b.dataset.id); B = {id:c.id, key:c.key, kind:c.kind, name:c.name, who:[...(c.who || [])], pv:null, steps:clone(c.steps)}; openView('make'); },
+  bwho(b){ const k = b.dataset.v; B.who = B.who.includes(k) ? B.who.filter(x => x !== k) : B.who.concat(k); redraw(); },
+  bdel(b){ twoTap(b, 'Sure?', () => { B.steps.splice(+b.dataset.i, 1); B.pv = null; redraw(); }); }, badd(){ B.steps.push(blankMail((+B.steps[B.steps.length - 1].d || 1) + 7)); redraw(); },
+  bpv(b){ const i = +b.dataset.i; B.pv = B.pv === i ? null : i; redraw(); },
+  async bsave(b){
+    b.disabled = true; const r = await sb.rpc('card_campaign_save', {p_id:B.id, p_name:B.name, p_who:B.who, p_steps:B.steps.map(e => ({...e, d:String(e.d).trim()}))}); if(r.error){ toast(r.error.message); b.disabled = false; return; }
+    const i = C.camps.findIndex(c => c.id === r.data.id); if(i < 0) C.camps.push(r.data); else C.camps[i] = r.data; B = null; S.view = null; S.crm = 'camp'; mark(); render(); scrollTo(0, 0); toast('Saved. Nothing was sent.');
+  },
+  bkill(b){ twoTap(b, 'Tap again to delete', async () => { const r = await sb.from('card_campaigns').delete().eq('id', B.id); if(r.error) return toast(r.error.message); C.camps = C.camps.filter(c => c.id !== B.id); B = null; S.view = null; S.crm = 'camp'; mark(); render(); toast('Deleted. Sends already running keep going.'); }); },
+  lvno(){ S.ask = null; redraw(); },
+  async lvyes(b){ const c = personOf(S.person), k = C.camps.find(x => x.key === LEVELKEY[S.ask]); b.disabled = true;
+    try{ await startSend({p_campaign:k.id, p_contacts:[c.id], p_who:c.full_name}); S.ask = null; toast(quietNow() ? 'Set. It goes at 8 AM.' : 'On its way'); redraw(); afterSend(); }catch(e){ toast(e.message); b.disabled = false; } },
+  async clog(b){
+    const c = personOf(b.dataset.id), [days, note, msg] = NEXTCALL[b.dataset.v]; b.closest('.three').querySelectorAll('button').forEach(x => x.disabled = true);
+    if(note){ const r = await sb.from('card_notes').insert({contact_id:c.id, owner_id:S.user.id, body:note}); if(r.error){ toast(r.error.message); return tabCalls(); } C.calls[c.id] = new Date().toISOString(); }
+    const r = await sb.from('card_contacts').update({follow_up_on:inDays(days)}).eq('id', c.id); if(r.error){ toast(r.error.message); return tabCalls(); }
+    c.follow_up_on = inDays(days); toast(msg); badge(); if(S.tab === 'crm' && !S.person && S.crm === 'calls') tabCalls(); if(note) btSync(false, true);
+  },
+  dnew(b){ dealSheet(null, b.dataset.id); }, dedit(b){ dealSheet(C.deals.find(d => d.id === b.dataset.id)); }, dclose(b){ closeDealSheet(C.deals.find(d => d.id === b.dataset.id)); },
+  async dyear(b){ const d = C.deals.find(x => x.id === b.dataset.id), r = await sb.from('card_deals').update({yearly:!d.yearly}).eq('id', d.id); if(r.error) return toast(r.error.message); d.yearly = !d.yearly; toast(d.yearly ? 'Yearly email on' : 'Yearly email off'); redraw(); }
+};
+app.addEventListener('input', e => {
+  const t = e.target; if(t.id === 'cq'){ S.q2 = t.value; pickList(); } else if(t.id === 'bn' && B) B.name = t.value;
+  else if(t.dataset.b && B){ const x = t.closest('.be'), i = +x.dataset.i; B.steps[i][t.dataset.b] = t.type === 'checkbox' ? t.checked : t.value; if(B.pv === i) x.querySelector('.bp').innerHTML = mailPv(B.steps[i]); }
+});
+app.addEventListener('change', e => { if(e.target.id === 'bf' && B){ const c = campById(e.target.value); B.from = e.target.value; B.steps = c ? clone(c.steps) : [blankMail(1)]; if(c) B.who = [...(c.who || [])]; B.pv = null; redraw(); } });
 
 /* ---------------- tab: contacts ---------------- */
 function contactMeta(c){ return ['Met ' + fmtDate(c.met_at), cardName(c.card_id), c.met_place, c.company, c.note].filter(Boolean).join(' · '); }
@@ -531,28 +950,26 @@ async function contactSheet(id){
     <div class="row"><h2 class="grow">${isNew ? 'Add contact' : esc(c.full_name)}</h2><button class="btn sm" id="cclose">Close</button></div>
     ${isNew ? '' : `<span class="mute small">Met ${esc(fmtDate(c.met_at))} · ${c.source === 'exchange' ? 'came from your ' + esc(cardName(c.card_id) || 'card') + ' card' : c.source === 'import' ? 'came from BoldTrail' : 'added by you'}${btTag(id)}</span>
       ${Object.keys(c.answers || {}).length ? `<div class="col" style="gap:2px;padding:8px;border-radius:10px;background:var(--panel)">${Object.entries(c.answers).map(a => `<div class="small"><span class="mute">${esc(a[0])}</span> ${esc(a[1])}</div>`).join('')}</div>` : ''}
-      <div class="row wrap">${c.phone ? `<a class="btn sm" href="${esc(href('call', c.phone))}">Call</a><a class="btn sm" href="${esc(href('text', c.phone))}">Text</a>` : ''}${c.email ? `<a class="btn sm" href="${esc(href('email', c.email))}">Email</a>` : ''}${S.bt ? `<a class="btn sm" href="${CARD}portal.html?contact=${esc(id)}">Client portal</a>` : ''}</div>`}
+      <div class="row wrap">${c.phone ? `<a class="btn sm" href="${esc(href('call', c.phone))}">Call</a><a class="btn sm" href="${esc(href('text', c.phone))}">Text</a>` : ''}${c.email ? `<a class="btn sm" href="${esc(href('email', c.email))}">Email</a>` : ''}${S.bt ? `<a class="btn sm" href="https://card.turnerjonesmgmt.com/portal.html?contact=${esc(id)}">Client portal</a>` : ''}</div>`}
     <form id="cf" class="col">
       ${t('full_name', 'Name', 'text', 120)}
       <div class="two">${t('phone', 'Phone', 'tel', 40)}${t('email', 'Email', 'email')}</div>
       <div class="two">${t('company', 'Company', 'text', 120)}${t('title', 'Title', 'text', 120)}</div>
       <div class="two"><label class="f">Stage<select name="stage">${STAGES.map(s => `<option value="${s[0]}" ${c.stage === s[0] ? 'selected' : ''}>${s[1]}</option>`).join('')}</select></label>
         <label class="f">Follow up on<input type="date" name="follow_up_on" value="${esc(c.follow_up_on || '')}"></label></div>
-      ${t('met_place', 'Where you met', 'text', 120)}
+      <div class="two">${t('met_place', 'Where you met', 'text', 120)}${t('birthday', 'Birthday', 'date', 10)}</div>
       <label class="f">Lead level<select name="level"><option value="">Not set</option>${LEVELS.map(l => `<option value="${l[0]}" ${(c.tags || []).includes(l[0]) ? 'selected' : ''}>${l[1]}</option>`).join('')}</select></label>
-      <div class="col" style="gap:3px"><span class="mute" style="font-size:11px">Campaigns</span><div class="chips">${CAMPAIGNS.map(k => `<label class="chip ckc"><input type="checkbox" name="camp" value="${k[0]}" ${(c.tags || []).includes(k[0]) ? 'checked' : ''}>${k[1]}</label>`).join('')}</div>
-        <span class="mute small">${c.email || isNew ? 'A new level or campaign emails this person once it is set up in BoldTrail.' : 'No email on file, so level and campaign emails cannot reach this person.'}</span></div>
-      <label class="f">Other tags (comma separated)<input type="text" name="tags" value="${esc((c.tags || []).filter(x => !TJ.has(x)).join(', '))}" maxlength="200"></label>
+      <div class="col" style="gap:3px"><span class="mute" style="font-size:12px">Tags</span><div id="ctags" class="col tagp"></div></div>
       <label class="f">About<textarea name="note" maxlength="1000">${esc(c.note || '')}</textarea></label>
       <div class="err" id="cerr" role="alert"></div>
       <div class="two">${isNew ? '<span></span>' : '<button type="button" class="btn danger" id="cdel">Delete</button>'}<button class="btn pri" id="csave">Save</button></div>
     </form>
     ${isNew ? '' : `<h2>Notes</h2><div class="row"><input type="text" id="nbody" placeholder="Add a note (call, showing, next step)" maxlength="1000" class="grow"><button class="btn sm" id="nadd">Add</button></div><div class="col" id="nlist"><span class="mute small">Loading…</span></div>`}`);
-  $('#cclose').onclick = closeSheet;
+  $('#cclose').onclick = closeSheet; const tagsNow = tagBox($('#ctags'), myTags(c));
   $('#cf').onsubmit = async e => {
     e.preventDefault(); const f = new FormData(e.target), er = $('#cerr');
     const row = {full_name:String(f.get('full_name')).trim(), phone:String(f.get('phone')).trim(), email:String(f.get('email')).trim().toLowerCase(), company:String(f.get('company')).trim(), title:String(f.get('title')).trim(),
-      stage:f.get('stage'), follow_up_on:f.get('follow_up_on') || null, met_place:String(f.get('met_place')).trim(), tags:[f.get('level'), ...f.getAll('camp'), ...String(f.get('tags')).split(',').map(s => s.trim()).filter(s => s && !TJ.has(s)).slice(0, 12)].filter(Boolean), note:String(f.get('note')).trim(), is_new:false};
+      stage:f.get('stage'), follow_up_on:f.get('follow_up_on') || null, met_place:String(f.get('met_place')).trim(), birthday:f.get('birthday') || null, tags:[f.get('level'), ...(c.tags || []).filter(x => OLDCAMP.has(x)), ...tagsNow()].filter(Boolean), note:String(f.get('note')).trim(), is_new:false};
     if(!row.full_name){ er.textContent = 'A name is required.'; return; }
     const r = isNew ? await sb.from('card_contacts').insert({...row, owner_id:S.user.id, card_id:null, source:'manual'}) : await sb.from('card_contacts').update(row).eq('id', id);
     if(r.error){ er.textContent = r.error.message; return; }
@@ -574,20 +991,9 @@ async function contactSheet(id){
   if(c.is_new){ c.is_new = false; badge(); sb.from('card_contacts').update({is_new:false}).eq('id', id).then(() => {}); }
 }
 
-/* ---------------- tab: follow-ups ---------------- */
-function tabFollow(){
-  const t = todayISO(), rows = S.contacts.filter(c => c.follow_up_on).sort((a, b) => a.follow_up_on.localeCompare(b.follow_up_on));
-  const when = c => c.follow_up_on < t ? 'Overdue · ' + fmtDate(c.follow_up_on) : c.follow_up_on === t ? 'Today' : fmtDate(c.follow_up_on);
-  const fresh = S.contacts.filter(c => c.is_new);
-  main().innerHTML = `<div style="padding:0 16px">
-    ${fresh.length ? `<h2 style="padding:8px 0 2px">New (${fresh.length})</h2>${fresh.map(c => contactRow(c)).join('')}` : ''}
-    <h2 style="padding:12px 0 2px">Scheduled (${rows.length})</h2>
-    ${rows.length ? rows.map(c => `<div class="row">${`<div class="grow">${contactRow(c, when(c) + (c.note ? ' · ' + c.note : ''))}</div>`}<button class="btn sm" data-act="fdone" data-id="${c.id}">Done</button></div>`).join('')
-      : '<p class="mute">Nothing scheduled. Open a contact and set "Follow up on".</p>'}</div>`;
-}
-
 /* ---------------- tab: forms (build 14) ---------------- */
-const formUrl = k => CARD + 'form.html?u=' + (S.cards.find(c => c.type === 'Real estate' && c.published) || primary()).slug + '&f=' + k;
+const formSlug = () => (S.cards.find(c => c.type === 'Real estate' && c.published) || primary()).slug;
+const formUrl = k => CARD + 'form.html?u=' + formSlug() + '&f=' + k;
 async function tabForms(){
   main().innerHTML = `<div class="sec"><h2>Links to send</h2>${Object.entries(FORMS).map(k => `<div class="row"><span class="grow">${k[1]}</span><a class="btn sm" href="${esc(formUrl(k[0]))}" target="_blank" rel="noopener">Open</a><button class="btn sm" data-act="formlink" data-k="${k[0]}">Copy link</button></div>`).join('')}</div>
     <div class="sec" style="border:0" id="flist"><span class="mute">Loading…</span></div>`;
@@ -612,6 +1018,12 @@ function drawForms(){
   el.innerHTML = `<h2>To review (${open.length})</h2>${open.length ? open.map(formCard).join('') : '<span class="mute">Nothing waiting. Answers land here when a client sends a form.</span>'}${done.length ? `<h2>Done (${done.length})</h2>${done.slice(0, 50).map(formCard).join('')}` : ''}`;
 }
 async function formSet(x, p){ need(await sb.from('card_forms').update(p).eq('id', x.id)); Object.assign(x, p); }
+const bdayOf = x => { const v = (x.data || {}).Birthday || ''; return /^(19|20)\d\d-\d\d-\d\d$/.test(v) && v <= dayOf(Date.now()) ? {birthday:v} : {}; };
+const homeStart = async id => { try{ const r = await sb.rpc('card_home_start', {p_contact:id}); if(r.error) console.warn(r.error.message); }catch{} }; // home updates start the next morning
+const FORMTAG = {'I have':'Veteran', 'My spouse or partner':'Veteran-household', 'Someone else':'Veteran-household'}; // tags, so they can be picked as a group. The kind of work is its own tag once it is in the list.
+const answersTo = (d, k) => String((d || {})[k] || '').split(', ');
+const vetTags = (x, old) => [...new Set([...old, ...answersTo(x.data, 'Served in the military').map(a => FORMTAG[a]).concat((x.data || {})['Kind of work']).filter(t => t && (Object.values(FORMTAG).includes(t) || C.jobs.includes(t)))])];
+const addHouse = async (id, d) => { if(d['Spouse or partner']) need(await sb.rpc('card_household_add', {p_contact:id, p_name:d['Spouse or partner'], p_email:d['Spouse email'] || '', p_phone:d['Spouse cell'] || '', p_tag:answersTo(d, 'Served in the military').includes('My spouse or partner') ? 'Veteran' : ''})); };
 const formNote = x => (FORMS[x.kind] + Object.entries(x.data || {}).map(a => `\n${a[0]}: ${a[1]}`).join('')).slice(0, 1000);
 async function formSave(b, fn, msg){
   const x = S.forms.find(k => k.id === b.dataset.id); if(!x) return; b.disabled = true;
@@ -641,22 +1053,224 @@ async function tabInsights(){
     <h2>Contacts by source</h2>${src.map(s => kv(s[0], s[1], Math.max(1, S.contacts.length))).join('')}`;
 }
 
+/* =====================================================================
+   HELP AND SHOW ME (build 30)
+   Same idea as Game Town Square: a Help page (search, hot topics, written guides) and guided setups on the real screens.
+   One item is lit at a time and the rest of the screen is blocked. When a screen changes, change its guide and its setup too.
+   A guided setup never sends to a client: every button that would is look-only.
+   ===================================================================== */
+const GUIDES = [
+  {id:'people', title:'People', intro:'Everyone you know, and what to do next with each one.', s:[
+    ['Add a person', 1, ['In CRM, tap Add.', 'Type their name, then a cell or email. Campaigns need an email.', 'Pick a stage and a lead level if you know them.', 'Tap Save. People added here don’t go to BoldTrail, and campaigns only reach people in BoldTrail. Add those in Digital Card.']],
+    ['Find someone', 0, ['In CRM, search by name, phone, company, tag or note.', 'Or tap a stage, like Active or Past client, to see just those.']],
+    ['Cold, Warm and Hot', 0, ['Open the person and tap a level. It saves right away.', 'It then offers to send the matching email. Nothing goes until you tap Send it.', 'Hot and Warm people show up on your call list.']],
+    ['Follow-ups', 1, ['Open the person.', 'Under Follow up, tap Tomorrow, 3 days, 1 week, or pick a date.', 'It shows on the Calendar now, and on Today when it’s due.', 'Tap Done when you’ve handled it.']],
+    ['Tags', 0, ['Pick tags from the dropdown on the person’s page. Tap one to take it off.', 'Not in the list? Pick “Not listed, let me add it”.', 'You can send a campaign to everyone with a tag, like Veteran or Technology.']],
+    ['Households', 1, ['Open the person and scroll to Household.', 'Tap Add a spouse or partner.', 'If they’re already in your contacts, use the same email or cell and the two get linked.']]]},
+  {id:'camp', title:'Campaigns and texts', intro:'Emails and texts to a group or to one person. A campaign or a text only goes out after you tap its Send button twice.', s:[
+    ['Send a campaign', 1, ['CRM, then Campaigns, then Send a campaign.', 'Who: pick a level, stage or tag, check off people by name, or pick one person.', 'What: pick the campaign and read what they get.', 'Check: see how many get it and who’s left out. Pick when it goes.', 'Tap Send, then tap again to confirm.']],
+    ['Test it on yourself first', 1, ['Tap Preview on any campaign.', 'Tap Send me this one as a test. It goes to your own inbox only.']],
+    ['Write your own campaign', 1, ['CRM, then Campaigns, then Create a campaign.', 'Name it, or start from a copy of one you have.', 'Write the subject and message. Add a button or graphic if you want.', 'Tap Save campaign. Saving doesn’t send anything.']],
+    ['Who gets left out', 0, ['Anyone with no email, anyone who opted out, and anyone not in BoldTrail yet.', 'Other agents, unless you turn on Include other agents.', 'People already getting that same campaign.']],
+    ['When emails go out', 0, ['Between 8 AM and 8 PM Central. Send at night and they start at 8 AM.', 'About 15 a minute, so a big list takes a while.']],
+    ['Pause, stop or nudge', 0, ['Under Running, tap Pause to hold a campaign, or Stop to end it.', 'Under Results, Nudge sends one reminder to the people who never answered your form.']],
+    ['Birthdays and home updates', 0, ['These go by themselves. The switches are under Goes on its own.', 'Birthday emails go at 9 AM if there’s a birthday on file.', 'Home updates start the morning after someone’s contact info is updated.']],
+    ['Send a text', 1, ['CRM, then Campaigns, then Send a text.', 'Change the message if you want. 220 characters is the most.', 'Tap Text me a test to see it on your phone.', 'Check who gets it, then tap the Text button twice.']],
+    ['Who can get a text', 0, ['Only people whose update form says OK to text. Never other agents.', 'One text a day each, 9 AM to 8 PM Central.', 'Replies don’t show in this app. Look for them in BoldTrail.']]]},
+  {id:'leads', title:'Calls, deals and forms', intro:'The daily work: who to call, who’s under contract, and what clients sent back.', s:[
+    ['Work your call list', 1, ['CRM, then Calls.', 'Tap the phone to call.', 'Then tap how it went. Talked brings them back in 7 days, Voicemail in 2, Not now in 30.']],
+    ['Who’s on the call list', 0, ['Hot and Warm people with no follow-up set, and anyone whose follow-up is due.', 'They need a phone number on file.']],
+    ['Add a deal', 1, ['CRM, then Deals, then Add a deal.', 'Type the client’s name and pick them.', 'Add the address, inspection and closing dates, then Save. They move to Contract.']],
+    ['When a deal closes', 1, ['Tap Closed on the deal.', 'Leave the boxes checked to send the survey the next morning and a home anniversary email every year.', 'Tap Save. They move to Past client.']],
+    ['Send a form', 1, ['CRM, then Forms.', 'Tap Copy link on Home wish list, Contact update or Survey.', 'Paste it in a text or email.']],
+    ['Review what came back', 1, ['New answers show on Today under Needs you.', 'Tap Review to see what changed.', 'Tap Update contact to save it to that person, or Ignore to leave them as they are.']],
+    ['Numbers', 0, ['CRM, then Numbers, shows card views, saves, taps and website visits.', 'Switch between 7, 30 and 90 days.']]]},
+  {id:'client', title:'Clients, calendar and alerts', intro:'The client portal, dates clients see, and what buzzes your phone.', s:[
+    ['Give a client a login', 1, ['Clients, then Add client. It opens your client portal page.', 'Tap Add a client and find them in your contacts, or type their name and email.', 'Pick what they get. Invited adds chat, homes, calendar and resources.', 'Tap Add client, then Email it to send their sign-in link, or Get link to text.']],
+    ['Put a date on a client’s calendar', 1, ['Calendar, then Add date.', 'Pick the client, the type, and when.', 'Tap Save. The client sees it on their calendar.', 'For a reminder only you see, set a follow-up on the person instead.']],
+    ['Monthly reports and resources', 1, ['Clients, then Manage. It opens your client portal page.', 'Add a report for an area, or share a file or link.']],
+    ['Phone alerts', 1, ['On Today, tap the settings button at the top.', 'Turn on Alerts on this phone, and allow notifications when it asks.', 'Pick what buzzes: new leads and forms, clients opening the portal, or the 7 AM morning list.']],
+    ['BoldTrail sync', 0, ['It runs by itself. Settings shows the last run, and Sync now runs it again.', 'Deleting someone here doesn’t delete them in BoldTrail.']]]}
+];
+const HOTTOPICS = ['people:0', 'camp:0', 'camp:7', 'leads:5', 'client:0'];
+
+/* ---- guided setups ----
+   say: what to do. find: the item to light. area: a bigger box that stays usable, like a whole form. done: true once the step is finished; without it, the step ends when the next item shows up.
+   look: look-only, the item can't be pressed and Next moves on. next: they can use the item, and Next moves on when they're ready. free: an open area where they choose what to tap.
+   skip: leave the step out. tapped / tick: run on the tap / on every check. */
+const tShown = el => !!el && el.getClientRects().length > 0;
+const tq = s => [...document.querySelectorAll(s)].find(tShown) || null;
+const tSec = t => [...document.querySelectorAll('#main .sec')].find(x => tShown(x) && [...x.querySelectorAll('h2')].some(k => k.textContent.startsWith(t))) || null;
+const tBox = () => sheetEl.hidden ? null : sheetEl.querySelector('.box');
+const tWas = new WeakMap();
+function tTyped(el){ // a typed field is finished once it has text and the typing has stopped
+  if(!el) return false; if(!tWas.has(el)){ tWas.set(el, 0); el.addEventListener('input', () => tWas.set(el, Date.now())); }
+  return !!el.value.trim() && Date.now() - tWas.get(el) > 1200;
+}
+const tNav = (k, n) => ({say:`Tap ${n} at the bottom.`, find:() => tq(`.nav [data-tab=${k}]`), done:() => S.tab === k});
+const tCrm = (k, n) => ({say:`Tap ${n}.`, find:() => tq(`.crmseg [data-crm=${k}]`), done:() => S.tab === 'crm' && S.crm === k && !S.view && !S.person});
+const tLook = (find, say, o = {}) => ({find: typeof find === 'string' ? () => tq(find) : find, say, look:true, ...o});
+const tType = (sel, say) => ({say, find:() => tq(sel), area:tBox, done:() => tTyped(tq(sel))});
+const tUse = (sel, say) => ({say, find:() => tq(sel), area:tBox, next:true});
+const tPick = [tNav('crm', 'CRM'), {say:'Tap a person to open their page.', find:() => tq('#clist'), free:true, done:() => !!S.person}];
+const tHas = (ok, msg) => { if(!ok) toast(msg); return !!ok; };
+const tCamp = () => tHas(C.ok, 'Still loading. Try again in a few seconds.'), tPpl = () => tHas(S.contacts.length, 'Add a person first.');
+const housed = () => { const p = S.contacts.find(c => c.id === S.person); return p && p.household ? S.contacts.filter(c => c.household === p.household).length : 0; };
+const TOURS = [
+  {id:'add', g:'people', title:'Add a person', blurb:'Name, contact info and lead level.', prep:c => { c.n = S.contacts.length; return true; },
+    intro:['Use a real person. They get saved for real, but they don’t go to BoldTrail from here.'], outro:['They’re saved. Find them any time in CRM.'],
+    steps:[tNav('crm', 'CRM'), {say:'Tap Add.', find:() => tq('#main [data-act=addcontact]'), done:() => !!tq('#cf')}, tType('#cf [name=full_name]', 'Type their name.'), {...tUse('#cf [name=phone]', 'Add a cell and an email if you have them. Campaigns need an email.'), find:() => { const x = tq('#cf [name=phone]'); return x && x.closest('.two'); }},
+      tUse('#cf [name=stage]', 'Pick where they are, like Lead or Active.'), tUse('#cf [name=level]', 'Set Cold, Warm or Hot if you know.'), {say:'Tap Save.', find:() => tq('#csave'), area:tBox, done:c => S.contacts.length > c.n}]},
+  {id:'person', g:'people', title:'Get around a person’s page', blurb:'Level, tags, follow-up and history.', prep:tPpl, intro:['A quick look at everything on one page. Nothing gets changed.'], outro:['That’s the whole page. You’re still on it.'],
+    steps:[...tPick, tLook('.four', 'Call, text or email them from here. Note jumps down to a note.'), tLook(() => tSec('Lead level'), 'Tap a level and it saves. Then it asks if you want to send the matching email.'), tLook(() => tSec('Tags'), 'Pick tags from the dropdown. You can send a campaign to everyone with a tag.'),
+      tLook(() => tSec('Follow up'), 'Set when to get back to them.'), tLook(() => tSec('Household'), 'Link a spouse or partner here.'), tLook('#pnf', 'Type a note and tap Add. It goes in their history.')]},
+  {id:'follow', g:'people', title:'Set a follow-up', blurb:'So nobody slips through.', prep:tPpl, intro:['Pick someone you really need to get back to. This one saves.'], outro:['On that day they show up on Today under Needs you. Tap Done when you’ve handled it.'],
+    steps:[...tPick, {say:'Tap when you want to follow up. Tap Next to skip.', find:() => { const x = tSec('Follow up'); return x && x.querySelector('.row'); }, free:true, next:true, tick:c => { const p = personOf(S.person); if(p && !('was' in c)) c.was = p.follow_up_on; }, done:c => { const p = personOf(S.person); return !!p && 'was' in c && p.follow_up_on !== c.was; }}, tNav('cal', 'Calendar'), tLook('#main', 'Follow-ups and client dates sit together here, by day.')]},
+  {id:'house', g:'people', title:'Add a spouse or partner', blurb:'Link two people as a household.', prep:tPpl, intro:['Pick someone whose spouse or partner you know. This one saves.'], outro:['They’re linked. Each one shows on the other’s page.'],
+    steps:[...tPick, {say:'Tap Add.', find:() => tq('[data-act=hadd]'), tick:c => { if(S.person && !('n' in c)) c.n = housed(); }, done:() => !!tq('#hf')}, tType('#hf [name=name]', 'Type their name.'), tUse('#hf [name=phone]', 'Add a cell if you have it.'), tUse('#hf [name=email]', 'Add an email if you have it. If they’re already in your contacts, this links the two.'), {say:'Tap Add.', find:() => tq('#hf .pri'), area:tBox, done:c => sheetEl.hidden && housed() > c.n}]},
+  {id:'send', g:'camp', title:'Send a campaign', blurb:'Who, what, check.', prep:tCamp, intro:['You’ll go through all three steps and stop right before the send. Nothing goes out from this setup.'], outro:['You’re still on the Check step. Send it when you’re ready, or tap the back arrow.'],
+    steps:[tNav('crm', 'CRM'), tCrm('camp', 'Campaigns'), {say:'Tap Send a campaign.', find:() => tq('[data-act=csend]'), done:() => S.view === 'who'}, tLook('#main .seg', 'Group picks by level, stage or tag. Pick people lets you check off names. One person is just that.'),
+      {say:'Pick who gets it. The count is at the bottom. Then tap the Next button there.', find:() => tq('.foot2'), area:() => tq('#main'), free:true, done:() => S.view === 'what'}, {say:'Pick a campaign and read what they get. Then tap the Next button at the bottom.', find:() => tq('.foot2'), area:() => tq('#main'), free:true, done:() => S.view === 'review'},
+      tLook('.bign', 'This is how many people get it.'), tLook(() => tSec('Left out'), 'These won’t get it, and why.', {skip:() => !tSec('Left out')}), tLook(() => tSec('When'), 'Now, tomorrow or Monday. Emails only go between 8 AM and 8 PM.'), tLook('[data-act=ctest]', 'This sends one to your own inbox first.'), tLook('[data-act=cfire]', 'This is the real send. It takes two taps, so one slip won’t do it.')]},
+  {id:'test', g:'camp', title:'Preview and test a campaign', blurb:'See it in your own inbox.', prep:tCamp, intro:['The test goes to you and nobody else.'], outro:['If you sent the test, it’s in your inbox in a minute or so.'],
+    steps:[tNav('crm', 'CRM'), tCrm('camp', 'Campaigns'), {say:'Tap Preview.', find:() => tq('[data-act=clook]'), done:() => S.view === 'look'}, tLook('.inbox', 'This is how it looks in their inbox.'), tLook('.mailpv', 'And this is the email. Their own first name goes where it says Jordan.'),
+      {say:'Tap this to email yourself a copy. Tap Next to skip.', find:() => tq('[data-act=ctest]'), next:true, tapped:c => c.t = 1, done:c => { const b = tq('[data-act=ctest]'); return !!c.t && !!b && !b.disabled; }}, tLook('#main .two', 'Edit changes the wording. Send this one starts a real send, and you still pick who.', {skip:() => !tq('#main .two')})]},
+  {id:'make', g:'camp', title:'Write your own campaign', blurb:'Saving it doesn’t send it.', prep:c => { c.n = C.camps.length; return tCamp(); }, intro:['You’ll write a real campaign and save it. Nothing gets sent.'], outro:['It’s in your list. Tap Preview to test it, or Edit to change it.'],
+    steps:[tNav('crm', 'CRM'), tCrm('camp', 'Campaigns'), {say:'Tap Create a campaign.', find:() => tq('[data-act=cmake]'), done:() => S.view === 'make'}, tType('#bn', 'Give it a name only you will see.'), {say:'Pick who it’s usually for. You can change it each time you send.', find:() => { const x = tq('[data-act=bwho]'); return x && x.closest('.chips'); }, next:true},
+      {say:'Add a button if you want one, like Search homes.', find:() => tq('[data-b=btn]'), next:true}, {say:'Add a graphic if you want one.', find:() => tq('[data-b=img]'), next:true}, tType('[data-b=s]', 'Type the subject line.'), {say:'Type your message. “Hi” and their name go on by themselves. Tap Next when it reads right.', find:() => tq('[data-b=t]'), next:true},
+      {say:'Tap to see how it looks, then Next.', find:() => tq('[data-act=bpv]'), area:() => { const x = tq('[data-act=bpv]'); return x && x.closest('.sec'); }, next:true}, {say:'Tap Save campaign.', find:() => tq('[data-act=bsave]'), done:c => !S.view && C.camps.length > c.n}]},
+  {id:'results', g:'camp', title:'Check on a campaign', blurb:'What’s running and who answered.', prep:tCamp, intro:['See what’s going out and what came back. Nothing gets changed.'], outro:['New answers also show on Today under Needs you.'],
+    steps:[tNav('crm', 'CRM'), tCrm('camp', 'Campaigns'), tLook(() => tSec('Goes on its own'), 'These go by themselves. The switches turn them off.', {skip:() => !tSec('Goes on its own')}), tLook(() => tSec('Running'), 'Campaigns still going out. Pause holds one, Stop ends it.', {skip:() => !tSec('Running')}), tLook(() => tSec('Results'), 'How many got it, how many answered and how many opted out. Nudge reminds the ones who didn’t answer.')]},
+  {id:'text', g:'camp', title:'Send a text', blurb:'To people who said OK to text.', prep:() => tCamp() && tHas(C.txt, 'Texts did not load. Try again in a minute.'), intro:['You’ll write a text and can send one to your own phone. This setup stops before it goes to anyone else.'], outro:['The text is still open. Finish it, or tap Close.'],
+    steps:[tNav('crm', 'CRM'), tCrm('camp', 'Campaigns'), {say:'Tap Send a text.', find:() => tq('[data-act=tsend]'), done:() => !!tq('#tf')}, {say:'Change the message if you want. {first} turns into their first name.', find:() => tq('#tf textarea'), next:true}, tLook(() => { const x = tq('#tf [name=to]'); return x && x.closest('div'); }, 'Only people who said OK to text are listed. You check off who gets it.', {skip:() => !tq('#tf [name=to]')}),
+      {say:'Tap this to text yourself a copy. Tap Next to skip.', find:() => tq('#ttest'), next:true}, tLook('#tgo', 'This is the real one. It takes two taps.')]},
+  {id:'calls', g:'leads', title:'Work your call list', blurb:'Call, then tap how it went.', intro:['See how the list works. Nothing gets logged.'], outro:['Mark people Hot or Warm to keep this list full.'],
+    steps:[tNav('crm', 'CRM'), tCrm('calls', 'Calls'), tLook(() => tSec('Call today'), 'Hot and Warm people show here, and anyone whose follow-up is due.'), tLook('.fcard .ico', 'Tap the phone to call.', {skip:() => !tq('.fcard .ico')}), tLook('.fcard .three', 'Then tap how it went. Talked brings them back in 7 days, Voicemail in 2, Not now in 30.', {skip:() => !tq('.fcard .three')}), tLook(() => tSec('Coming up'), 'Follow-ups you’ve already set.')]},
+  {id:'deal', g:'leads', title:'Add a deal', blurb:'Track inspection and closing dates.', prep:c => { c.n = C.deals.length; return tCamp() && tPpl(); }, intro:['Use a real deal. It saves, and the client moves to Contract.'], outro:['When it closes, tap Closed on the deal. It offers the survey and the yearly anniversary email.'],
+    steps:[tNav('crm', 'CRM'), tCrm('deals', 'Deals'), {say:'Tap Add a deal.', find:() => tq('#main [data-act=dnew]'), done:() => !!tq('#df')}, {say:'Type the client’s name, tap them in the list, then tap Next.', find:() => tq('#dq'), area:tBox, next:true}, tUse('#df [name=place]', 'Type the property address.'), {...tUse('#df [name=close_on]', 'Put in the inspection and closing dates if you have them.'), find:() => { const x = tq('#df [name=close_on]'); return x && x.closest('.two'); }}, {say:'Tap Save.', find:() => tq('#df .pri'), area:tBox, done:c => C.deals.length > c.n}]},
+  {id:'form', g:'leads', title:'Send a form', blurb:'Wish list, contact update or survey.', intro:['You’ll copy a link you can paste in a text or email.'], outro:['Paste the link anywhere. Answers land on this page and on Today.'],
+    steps:[tNav('crm', 'CRM'), tCrm('forms', 'Forms'), tLook(() => tSec('Links to send'), 'Three forms. Open shows you what the client sees.'), {say:'Tap Copy link.', find:() => tq('[data-act=formlink]'), tapped:c => c.t = 1, next:true, done:c => !!c.t}, tLook('#flist', 'Answers show up here for you to review.')]},
+  {id:'review', g:'leads', title:'Review what a client sent', blurb:'Save it or ignore it.', prep:() => tHas(S.forms.some(x => x.status === 'new'), 'Nothing is waiting for review right now.'), intro:['You have an answer waiting. This shows you around and leaves it for you to decide.'], outro:['It’s still waiting. Tap Update contact, Ignore or Done when you’re ready.'],
+    steps:[tNav('crm', 'CRM'), tCrm('forms', 'Forms'), tLook('#flist .fcard', 'This is what they sent. Old info is crossed out next to the new.'), tLook('#flist .fcard .wrap', 'Update contact saves it to that person. Ignore leaves them as they are.')]},
+  {id:'numbers', g:'leads', title:'Read your numbers', blurb:'Views, saves and visits.', intro:['A quick look at how your card is doing.'], outro:['Check it once a week or so.'],
+    steps:[tNav('crm', 'CRM'), tCrm('insights', 'Numbers'), {say:'Pick how far back to look, then tap Next.', find:() => { const x = tq('[data-act=days]'); return x && x.closest('.chips'); }, next:true}, tLook('.stats', 'Views is who opened your card. Saves is who kept your number. Info sent is who sent you theirs.')]},
+  {id:'date', g:'client', title:'Put a date on a client’s calendar', blurb:'Showings, inspections and closings.', prep:() => tHas(S.ports.some(p => p.active && p.level === 'invited'), 'No invited clients yet. Tap Clients, then Add client.'), intro:['You’ll fill in a date and stop before Save, because the client can see it once it’s saved.'], outro:['The date is still open. Tap Save to put it on their calendar, or Close to forget it.'],
+    steps:[tNav('cal', 'Calendar'), {say:'Tap Add date.', find:() => tq('[data-act=adddate]'), done:() => !!tq('#df')}, tUse('#df [name=client]', 'Pick who sees it.'), {...tUse('#df [name=at]', 'Pick the type, and when it is.'), find:() => { const x = tq('#df [name=at]'); return x && x.closest('.two'); }}, tUse('#df [name=title]', 'Type a title, like Closing at 10.'), tLook('#df .pri', 'Save puts it on the client’s calendar.')]},
+  {id:'alerts', g:'client', title:'Turn on phone alerts', blurb:'New leads, forms and the morning list.', prep:() => tHas(S.alerts, 'Still loading. Try again in a few seconds.'), intro:['Do this on the phone you want to buzz.'], outro:['You can change these any time in Settings.'],
+    steps:[{say:'Tap the settings button.', find:() => tq('.top [data-tab=control]'), done:() => S.tab === 'control'}, {say:'Turn this on, and allow notifications if your phone asks. Then tap Next.', find:() => { const x = tq('#pushline'); return x && x.closest('.li'); }, next:true}, {say:'Pick what buzzes your phone. Then tap Next.', find:() => tSec('Alerts'), next:true}]}
+];
+const tourList = () => GUIDES.map(g => [g, TOURS.filter(t => t.g === g.id)]);
+const helpTop = slim => `<span class="htop${slim ? ' slim' : ''}"><button data-act="showme" aria-label="Show me">▶<span class="w"> Show me</span></button><button data-act="help" aria-label="Help">?</button></span>`;
+function tabHelp(){
+  const m = $('#main'); m.className = 'main hv';
+  m.innerHTML = `<div class="sec"><h2>Show me</h2><select id="htour" aria-label="Pick a guided setup"><option value="">Pick a guided setup</option>${tourList().map(([g, l]) => `<optgroup label="${esc(g.title)}">${l.map(t => `<option value="${t.id}">${esc(t.title)}</option>`).join('')}</optgroup>`).join('')}</select><div id="htourbox"></div></div>
+    <div class="sec"><input type="search" id="hq" placeholder="Search help" aria-label="Search help" autocomplete="off"><div id="hhits"></div><h2>Hot topics</h2><div class="chips">${HOTTOPICS.map(k => `<button class="chip" data-act="htopic" data-k="${k}">${esc(topicOf(k)[0])}</button>`).join('')}</div></div>
+    <div class="sec" style="border:0"><h2>Guides</h2><select id="hguide" aria-label="Pick a guide"><option value="">Pick a guide</option>${GUIDES.map(g => `<option value="${g.id}">${esc(g.title)}</option>`).join('')}</select><div id="hbox"></div></div>`;
+  $('#htour').onchange = e => { const t = TOURS.find(x => x.id === e.target.value); $('#htourbox').innerHTML = t ? li(t.title, t.blurb, `<button class="btn pri" data-act="tourgo" data-id="${t.id}">Show me</button>`, {full:true}) : ''; };
+  $('#hguide').onchange = e => showGuide(e.target.value);
+  $('#hq').oninput = e => {
+    const w = e.target.value.toLowerCase().split(/\s+/).filter(Boolean), hit = w.length ? GUIDES.flatMap(g => g.s.map((x, i) => [g.id + ':' + i, x[0], g.title, [x[0], ...x[2], g.title].join(' ').toLowerCase()])).filter(x => w.every(k => x[3].includes(k))).slice(0, 8) : [];
+    $('#hhits').innerHTML = !w.length ? '' : hit.map(x => li(x[1], x[2], '', {act:'htopic', id:x[0]})).join('') || '<p class="mute">Nothing matches that. Try fewer words.</p>';
+  };
+}
+const topicOf = k => { const [g, i] = k.split(':'); return GUIDES.find(x => x.id === g).s[+i]; };
+function showGuide(id){
+  const g = GUIDES.find(x => x.id === id); $('#hbox').innerHTML = !g ? '' : `<p class="mute">${esc(g.intro)}</p>` + g.s.map((x, i) => `<h3 id="h-${g.id}-${i}" tabindex="-1">${esc(x[0])}</h3><${x[1] ? 'ol' : 'ul'}>${x[2].map(t => `<li>${esc(t)}</li>`).join('')}</${x[1] ? 'ol' : 'ul'}>`).join('');
+}
+function showMeSheet(){
+  openSheet(`${sheetTop('Show me')}<span class="mute">Pick one and it walks you through on the real screens.</span>${tourList().map(([g, l], i) => `<details ${i ? '' : 'open'}><summary>${esc(g.title)} (${l.length})</summary>${l.map(t => `<button class="smrow" data-id="${t.id}"><b>${esc(t.title)}</b><span class="mute small">${esc(t.blurb)}</span></button>`).join('')}</details>`).join('')}`);
+  $('#shclose').onclick = closeSheet; sheetEl.querySelectorAll('.smrow').forEach(b => b.onclick = () => { closeSheet(); startTour(TOURS.find(t => t.id === b.dataset.id)); });
+}
+const HELPACT = {
+  help(){ S.tab = 'help'; S.person = null; S.view = null; mark(); render(); scrollTo(0, 0); }, showme(){ showMeSheet(); }, tourgo(b){ startTour(TOURS.find(t => t.id === b.dataset.id)); },
+  htopic(b){ const [g, i] = (b.dataset.k || b.dataset.id).split(':'); $('#hguide').value = g; showGuide(g); const h = $(`#h-${g}-${i}`); h.classList.add('hl'); h.scrollIntoView({block:'start'}); h.focus({preventScroll:true}); }
+};
+
+/* ---- the engine ---- */
+let TOUR = null;
+const mk = (cls, html = '') => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; return d; };
+function tourCard(title, lines, ok, cancel){
+  return new Promise(res => {
+    const sc = mk('tshade tfull', `<div class="tbubble big" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="tstep">Show me</div><h3>${esc(title)}</h3>${lines.map(t => `<p>${esc(t)}</p>`).join('')}<div class="tbtns"><button class="tbtn" data-v="">${cancel}</button><button class="tbtn go" data-v="1">${ok}</button></div></div>`);
+    sc.onclick = e => { const b = e.target.closest('.tbtn'); if(b){ sc.remove(); res(!!b.dataset.v); } }; document.body.append(sc); sc.querySelector('.go').focus();
+  });
+}
+function endTour(msg){
+  const T = TOUR; if(!T) return; TOUR = null; clearInterval(T.timer); cancelAnimationFrame(T.raf);
+  document.removeEventListener('click', T.onClick, true); document.removeEventListener('submit', T.onSubmit, true); T.els.forEach(x => x.remove()); document.body.classList.remove('touring'); if(msg) toast(msg);
+}
+addEventListener('popstate', () => endTour('Setup closed'));
+async function startTour(tour){
+  endTour(); const ctx = {}; if(tour.prep && !tour.prep(ctx)) return;
+  if(!await tourCard(tour.title, ['One item lights up at a time. Do what it says to move on.', ...tour.intro], 'Start', 'Not now')) return;
+  if(!sheetEl.hidden) closeSheet(); S.tab = 'today'; S.person = null; S.view = null; mark(); render(); scrollTo(0, 0);
+  const steps = tour.steps, shades = [0, 1, 2, 3].map(() => mk('tshade')), cover = mk('tblock'), ring = mk('tring');
+  const bub = mk('tbubble', '<div class="tstep"></div><p role="status" aria-live="polite"></p><div class="tbtns"><button class="tbtn">Leave setup</button><button class="tbtn go" hidden>Next</button></div>'), [leave, next] = bub.querySelectorAll('button'), lbl = bub.firstChild, sayEl = bub.querySelector('p');
+  const T = TOUR = {i:0, busy:0, lost:0, el:null, area:null, nexted:-1, els:[...shades, cover, ring, bub]};
+  document.body.append(...T.els); document.body.classList.add('touring');
+  leave.onclick = () => endTour('Setup closed. Anything you saved is still there.'); next.onclick = () => { T.nexted = T.i; check(); };
+  const finish = async () => { endTour(); if(await tourCard('Done', tour.outro, 'Back to Help', 'Stay here')){ if(!sheetEl.hidden) closeSheet(); HELPACT.help(); } };
+  const acted = () => { T.busy = Date.now() + 5000; T.actedEl = T.el; };
+  T.onClick = e => {
+    if(TOUR !== T || bub.contains(e.target)) return; const s = steps[T.i], stop = () => { e.preventDefault(); e.stopPropagation(); };
+    if(!T.el || Date.now() < T.busy) return stop();
+    if(s.look){ stop(); if(cover.contains(e.target) || T.el.contains(e.target)){ T.nexted = T.i; check(); } return; }
+    if(!T.area.contains(e.target)) return stop();
+    if(T.el.contains(e.target)){ if(s.tapped) s.tapped(ctx); if(!s.free && !s.next && !T.el.matches('input,select,textarea') && !(T.el.closest('form') && T.el.matches('button:not([type=button])'))) acted(); }
+  };
+  T.onSubmit = e => { // Enter in a field sends the form early: move to the form's last step first
+    if(TOUR !== T) return; if(!T.area || !T.area.contains(e.target) || steps[T.i].look){ e.preventDefault(); e.stopPropagation(); return; }
+    let j = T.i; while(steps[j + 1] && steps[j + 1].area === tBox) j++;
+    if(steps[j + 1] && steps[j + 1].look){ e.preventDefault(); e.stopPropagation(); return; }
+    if(steps[T.i].area === tBox) T.i = j;
+  };
+  document.addEventListener('click', T.onClick, true); document.addEventListener('submit', T.onSubmit, true);
+  function check(){
+    if(TOUR !== T) return;
+    for(;;){
+      const s = steps[T.i], n = steps[T.i + 1]; if(s.tick) s.tick(ctx);
+      if(!((s.skip && s.skip(ctx)) || T.nexted === T.i || (!s.look && (s.done ? s.done(ctx) : !s.next && n && n.find(ctx))))) break;
+      T.i++; T.busy = 0; T.lost = 0; T.nexted = -1; if(T.i >= steps.length) return finish();
+    }
+    const s = steps[T.i], now = Date.now(), el = s.find(ctx); T.el = el; T.area = el ? (s.area && s.area(ctx)) || el : null; if(el && T.actedEl && el !== T.actedEl) T.busy = 0;
+    if(el) T.lost = 0;
+    else { T.lost = T.lost || now; // the item went away (a form was closed): go back to the last step still on screen that isn't finished
+      if(now > T.busy && now - T.lost > 900) for(let j = T.i - 1; j >= 0; j--){ const p = steps[j]; if(!p.look && !(p.done && p.done(ctx)) && p.find(ctx)){ T.i = j; T.lost = 0; return check(); } } }
+    if(el && el !== T.scrolled){ T.scrolled = el; const r = el.getBoundingClientRect(); if(r.top < 60 || r.bottom > innerHeight - 70) el.scrollIntoView({block: r.height > innerHeight - 260 ? 'start' : 'center'}); }
+    lbl.textContent = `Show me · Step ${T.i + 1} of ${steps.length}`; next.hidden = !el || !(s.look || s.next);
+    const text = el ? s.say : T.lost && now - T.lost > 8000 ? 'I can’t find the next item on this screen. Tap Leave setup, then start it again.' : 'One moment…'; if(sayEl.textContent !== text) sayEl.textContent = text;
+  }
+  const put = (x, l, t, w, h) => x.style.cssText = w > 0 && h > 0 ? `left:${l}px;top:${t}px;width:${w}px;height:${h}px` : 'display:none';
+  (function paint(){
+    if(TOUR !== T) return; T.raf = requestAnimationFrame(paint); const vw = innerWidth, vh = innerHeight, s = steps[T.i];
+    const rect = el => { if(!tShown(el)) return null; const r = el.getBoundingClientRect(), o = {l:Math.max(0, r.left - 6), t:Math.max(0, r.top - 6), r:Math.min(vw, r.right + 6), b:Math.min(vh, r.bottom + 6)}; return o.r > o.l && o.b > o.t ? o : null; };
+    const hole = rect(T.area), m = rect(T.el);
+    if(!hole){ put(shades[0], 0, 0, vw, vh); shades.slice(1).forEach(x => put(x, 0, 0, 0, 0)); put(cover, 0, 0, 0, 0); }
+    else { put(shades[0], 0, 0, vw, hole.t); put(shades[1], 0, hole.b, vw, vh - hole.b); put(shades[2], 0, hole.t, hole.l, hole.b - hole.t); put(shades[3], hole.r, hole.t, vw - hole.r, hole.b - hole.t);
+      if(s.look || Date.now() < T.busy) put(cover, hole.l, hole.t, hole.r - hole.l, hole.b - hole.t); else put(cover, 0, 0, 0, 0); }
+    m ? put(ring, m.l, m.t, m.r - m.l, m.b - m.t) : put(ring, 0, 0, 0, 0);
+    const bw = bub.offsetWidth, bh = bub.offsetHeight, fit = y => y >= 8 && y + bh <= vh - 8; // off the whole form when there's room, else beside the lit item, else over the part of it farthest from the finger
+    const y = (hole && [hole.t - 14 - bh, hole.b + 14].find(fit)) ?? (m && [m.b + 14, m.t - 14 - bh].find(fit)) ?? vh - bh - 8;
+    bub.style.left = Math.min(Math.max(8, m ? m.l : (vw - bw) / 2), Math.max(8, vw - bw - 8)) + 'px'; bub.style.top = Math.max(8, y) + 'px';
+  })();
+  T.timer = setInterval(check, 150); check();
+}
+
 /* ---------------- events ---------------- */
 function twoTap(b, label, fn){
   if(b.dataset.armed){ delete b.dataset.armed; fn(); return; }
   const old = b.textContent; b.dataset.armed = '1'; b.textContent = label;
   setTimeout(() => { if(b.isConnected && b.dataset.armed){ delete b.dataset.armed; b.textContent = old; } }, 3500);
 }
-/* Levels and campaigns can email the person, so turning one on takes two taps. Turning one off takes one. */
-function tagTap(b, level){
-  const c = S.contacts.find(x => x.id === S.person), k = b.dataset.k, on = (c.tags || []).includes(k), names = level ? LEVELS : CAMPAIGNS, name = names.find(l => l[0] === k)[1];
-  const run = () => savePerson(c, {tags:(c.tags || []).filter(t => t !== k && !(level && LEVELS.some(l => l[0] === t))).concat(on ? [] : [k])}, on ? name + ' off' : name + ' on');
-  if(on || !c.email) run(); else twoTap(b, name + '? Tap again', run);
+/* Changing the level saves at once. The matching email is offered next, and only goes when it is tapped. */
+function setLevel(k){
+  const c = S.contacts.find(x => x.id === S.person), on = (c.tags || []).includes(k); S.ask = on ? null : k;
+  savePerson(c, {tags:(c.tags || []).filter(t => !LEVELS.some(l => l[0] === t)).concat(on ? [] : [k])}, LEVELS.find(l => l[0] === k)[1] + (on ? ' off' : ' on'));
 }
 /* =====================================================================
    WEBSITE ADMIN: the screens Digital Card does not have
    ===================================================================== */
-const NAV = [['today','Today','today'], ['crm','People','people'], ['clients','Clients','clients'], ['cal','Calendar','booking'], ['web','Website','web']];
+const NAV = [['today','Today','today'], ['crm','CRM','people'], ['clients','Clients','clients'], ['cal','Calendar','booking'], ['web','Website','web']];
 const GEAR = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B5719" stroke-width="2" stroke-linecap="round"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="3"/><circle cx="9" cy="16" r="3"/></svg>';
 /* Every part of the site that can be reworded. Names match data-e in the website's index.html, which holds the original wording.
    [name, label, rows (1 = one line), how the preview shows it] */
@@ -719,26 +1333,28 @@ async function start(){
   app.innerHTML = '<div class="center mute">Loading…</div>';
   try{
     if(!need(await sb.rpc('core_is_owner'))) return stopScreen('This page is only for the owner of turnerjonesmgmt.com. You are signed in as ' + S.user.email + '.');
-    await Promise.all([loadAll(), loadAdmin()]);
+    await Promise.all([loadAll(), loadAdmin(false)]);
     goTo(new URLSearchParams(location.search).get('go'), true); render();
-    loadBt().then(() => { if(S.bt) btSync(false); }).catch(() => {});
+    loadCrm().catch(() => { C.tried = true; }).then(adminRedraw); // reads the cards, so it runs after loadAll
+    loadBt().then(() => { adminRedraw(); if(S.bt) btSync(false); }).catch(() => {});
   }catch(e){ stopScreen('Could not load: ' + (e && e.message || e), true); }
 }
 function render(){
   const who = S.tab === 'crm' && S.person && S.contacts.find(c => c.id === S.person), q = S.tab === 'inq' && S.inqs.find(x => x.id === S.inq), pg = S.tab === 'edit' && PAGES[S.page];
   if(!who) S.person = null; if((S.tab === 'inq' && !q) || (S.tab === 'edit' && !pg)) S.tab = 'today';
-  const deep = who || q || pg || S.tab === 'control', title = who ? who.full_name : q ? q.name : pg ? pg[0] : S.tab === 'control' ? 'Settings' : NAV.find(t => t[0] === S.tab)[1];
+  if(S.tab !== 'crm' || who || !VIEWS[S.view] || (S.view === 'make' ? !B : S.view === 'look' ? !PV.id : !W || (W.done && S.view !== 'sent') || (S.view === 'sent' && !W.done))) S.view = null; // same rule as Digital Card
+  const deep = who || q || pg || (S.view && S.view !== 'sent') || S.tab === 'control' || S.tab === 'help', title = who ? who.full_name : q ? q.name : pg ? pg[0] : S.view ? viewTitle() : S.tab === 'control' ? 'Settings' : S.tab === 'help' ? 'Help' : NAV.find(t => t[0] === S.tab)[1];
   const under = q ? 'Website inquiry, ' + ago(q.created_at) : S.tab === 'today' ? new Date().toLocaleDateString('en-US', {timeZone: TZ, weekday:'long', month:'long', day:'numeric'}) : S.tab === 'web' ? 'turnerjonesmgmt.com' : '';
   const home = {inq:'today', edit:'web'}[S.tab] || S.tab;
   app.className = 'own';
-  app.innerHTML = `<div class="top">${deep ? '<button class="btn sm" data-act="back" aria-label="Back" style="font-size:20px;min-width:44px;padding:0">‹</button>' : ''}<div class="grow"><h1 class="ell">${esc(title)}</h1>${under ? `<div class="mute small">${esc(under)}</div>` : ''}</div>
+  app.innerHTML = `<div class="top">${deep ? '<button class="btn sm" data-act="back" aria-label="Back" style="font-size:20px;min-width:44px;padding:0">‹</button>' : ''}<div class="grow"><h1 class="ell"${S.view ? ' style="font-size:20px"' : ''}>${esc(title)}</h1>${under ? `<div class="mute small">${esc(under)}</div>` : ''}</div>
       ${who ? '<button class="btn sm" data-act="editperson">Edit</button>' : ''}${S.tab === 'today' ? '<button class="btn sm" data-act="find" aria-label="Search people" style="padding:0;min-width:44px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B5719" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></button>' : ''}
-      ${NAV.some(t => t[0] === S.tab) && S.tab !== 'web' && !who ? `<button class="btn sm" data-act="tab" data-tab="control" aria-label="Settings and alerts" style="padding:0;min-width:44px">${GEAR}</button>` : ''}
+      ${NAV.some(t => t[0] === S.tab) && S.tab !== 'web' && !who && !S.view ? `<button class="btn sm" data-act="tab" data-tab="control" aria-label="Settings and alerts" style="padding:0;min-width:44px">${GEAR}</button>` : ''}
       ${S.tab === 'clients' ? `<a class="btn sm pri" href="${CARD}portal.html">Add client</a>` : ''}${S.tab === 'cal' ? '<button class="btn sm pri" data-act="adddate">Add date</button>' : ''}
-      ${S.tab === 'web' ? '<a class="btn sm" href="../" target="_blank" rel="noopener">View site</a>' : ''}${pg ? '<button class="btn sm pri" data-act="weblive">Put it live</button>' : ''}</div>
+      ${S.tab === 'web' ? '<a class="btn sm" href="../" target="_blank" rel="noopener">View site</a>' : ''}${pg ? '<button class="btn sm pri" data-act="weblive">Put it live</button>' : ''}${S.tab === 'help' || S.tab === 'web' || q || pg ? '' : S.tab === 'clients' || S.tab === 'cal' ? '<span class="htop"><button data-act="help" aria-label="Help">?</button></span>' : helpTop(true)}</div>
     <div class="main" id="main"></div>
     <nav class="nav" aria-label="Main"><div>${NAV.map(t => `<button data-act="tab" data-tab="${t[0]}" class="${home === t[0] ? 'on' : ''}" ${home === t[0] ? 'aria-current="page"' : ''}>${svg(t[2])}${t[1]}${t[0] === 'today' ? '<i id="nbadge" hidden></i>' : ''}</button>`).join('')}</div></nav>`;
-  ({crm:who ? () => personPage(who) : tabCrm, today:tabToday, clients:tabClients, cal:tabCal, control:tabControl, web:tabWeb, inq:() => inqPage(q), edit:tabEdit})[S.tab]();
+  ({crm:who ? () => personPage(who) : tabCrm, today:tabToday, clients:tabClients, cal:tabCal, control:tabControl, help:tabHelp, web:tabWeb, inq:() => inqPage(q), edit:tabEdit})[S.tab]();
   badge();
 }
 
@@ -756,8 +1372,8 @@ function tabToday(){
   const rows = n.dates.map(e => li(e.title, evLine(e), '', {act:'tab2', id:'cal'})).concat(
     n.inqs.map(x => li(x.name, x.topic + ', ' + ago(x.created_at), `<button class="btn sm pri" data-act="inq" data-id="${x.id}" aria-label="Read ${esc(x.name)}">Read</button>`, {tag:tag('Website')})),
     n.forms.slice(0, cap).map(x => li((S.contacts.find(c => c.id === x.contact_id) || {}).full_name || x.name, FORMS[x.kind] + (x.data && x.data.Areas ? ': ' + x.data.Areas : x.data && x.data.Score ? ', score ' + x.data.Score : ''), '<button class="btn sm" data-act="crmto" data-crm="forms">Review</button>', {tag:tag('Form')})), more(n.forms.length, 'forms'),
-    n.fresh.slice(0, cap).map(c => li(c.full_name, srcLine(c) + ', ' + ago(c.created_at), reach(c), {act:'open', id:c.id, tag:lvTag(c)})), more(n.fresh.length, 'follow'),
-    n.due.slice(0, cap).map(c => li(c.full_name, 'Follow up ' + (c.follow_up_on < t ? 'was due ' + fmtDate(c.follow_up_on) : 'today'), reach(c) + `<button class="btn sm" data-act="fdone" data-id="${c.id}">Done</button>`, {act:'open', id:c.id, tag:lvTag(c)})), more(n.due.length, 'follow'));
+    n.fresh.slice(0, cap).map(c => li(c.full_name, srcLine(c) + ', ' + ago(c.created_at), reach(c), {act:'open', id:c.id, tag:lvTag(c)})), more(n.fresh.length, 'calls'),
+    n.due.slice(0, cap).map(c => li(c.full_name, 'Follow up ' + (c.follow_up_on < t ? 'was due ' + fmtDate(c.follow_up_on) : 'today'), reach(c) + `<button class="btn sm" data-act="fdone" data-id="${c.id}">Done</button>`, {act:'open', id:c.id, tag:lvTag(c)})), more(n.due.length, 'calls'));
   const num = [[(S.site.find(d => d.day === t) || {}).visits || 0, 'Visits today'], [S.inqs.filter(x => x.status === 'new').length, 'New inquiries'], [S.act.filter(a => a.kind === 'client' && /^Opened/.test(a.body) && dayOf(a.at) === t).length, 'Portal opens']];
   main().innerHTML = `<div class="strip">${num.map(x => `<div><b>${x[0].toLocaleString()}</b><span>${x[1]}</span></div>`).join('')}</div>
     <div class="sec" id="inst" ${installer ? '' : 'hidden'}>${li('Put this on your phone', 'Opens straight to Today', '<button class="btn sm pri" data-act="install">Install</button>')}</div>
@@ -816,20 +1432,20 @@ function tabControl(){
       <span class="mute small">These choices are shared with Digital Card. If alerts are on in both apps, this phone buzzes twice.</span></div>` : ''}
     <div class="sec" style="border:0"><h2>Switches</h2><div>${S.bt ? li('BoldTrail sync', S.btBusy ? 'Syncing…' : S.bt.last_error || (t ? 'Last run ' + ago(t) + ', no errors' : 'Not synced yet'), `<button class="btn sm" data-act="btsync2" ${S.btBusy ? 'disabled' : ''}>Sync now</button>`) : ''}
       ${S.pset ? li('Homes in the client portal', S.pset.listings_on ? 'On' : 'Off until the MLS says yes', sw('homes', S.pset.listings_on, 'Homes in the client portal')) : ''}</div></div>
-    <div class="sec" style="border:0"><h2>Manage</h2><div>${installed() ? '' : li('Put this on your phone', 'Opens straight to Today', '<button class="btn sm" data-act="install">Install</button>')}${link('Client portal', 'Logins, resources, monthly reports', CARD + 'portal.html')}${link('Digital Card', 'Your cards, share, QR', CARD)}</div></div>
+    <div class="sec" style="border:0"><h2>Manage</h2><div>${installed() ? '' : li('Put this on your phone', 'Opens straight to Today', '<button class="btn sm" data-act="install">Install</button>')}${link('Client portal', 'Logins, resources, monthly reports', CARD + 'portal.html')}${link('Digital Card', 'Your cards, share, QR', CARD)}${link('Site documents', 'How each site is built', 'docs.html')}</div></div>
     <div class="sec" style="border:0"><span class="mute small">${esc(S.user.email)} · build ${BUILD}</span><div class="row wrap"><button class="btn sm" data-act="chpw">Password</button><button class="btn sm" data-act="out">Sign out</button></div></div>`;
   paintPush();
 }
 
 /* Where an alert or the phone's back button lands. */
 function goTo(go, quiet){
-  if(!go) return; go = String(go); S.person = null;
+  if(!go) return; go = String(go); S.person = null; S.view = null;
   if(go === 'forms'){ S.tab = 'crm'; S.crm = 'forms'; } else if(NAV.some(t => t[0] === go)) S.tab = go;
   else if(S.contacts.some(c => c.id === go)){ S.tab = 'crm'; S.person = go; } else S.tab = 'today';
   if(location.search) history.replaceState(null, '', location.pathname); if(!quiet) render();
 }
-const mark = () => history.pushState({tab:S.tab, person:S.person, crm:S.crm, inq:S.inq, page:S.page}, '');
-addEventListener('popstate', e => { if(!S.user || !$('#main')) return; if(!sheetEl.hidden) closeSheet(); const s = e.state || {tab:'today'}; if(!s.tab) return; S.tab = s.tab; S.person = s.person || null; S.crm = s.crm || S.crm; S.inq = s.inq || null; S.page = s.page || null; render(); });
+const mark = () => history.pushState({tab:S.tab, person:S.person, crm:S.crm, view:S.view, inq:S.inq, page:S.page}, '');
+addEventListener('popstate', e => { if(!S.user || !$('#main')) return; if(!sheetEl.hidden) closeSheet(); const s = e.state || {tab:'today'}; if(!s.tab) return; S.tab = s.tab; S.person = s.person || null; S.crm = s.crm || S.crm; S.view = s.view || null; S.ask = null; S.inq = s.inq || null; S.page = s.page || null; render(); });
 app.addEventListener('input', e => {
   const t = e.target;
   if(t.id === 'q'){ S.q = t.value; drawContactList(); }
@@ -866,44 +1482,47 @@ const ACT = {
     try{ await saveWeb(p, data); delete S.draft[p]; toast(p === 'show' ? 'Notice saved' : 'Live on your website'); render(); }catch(e){ toast(e.message || 'Could not save'); b.disabled = false; }
   },
   webundo(b){ twoTap(b, 'Tap again to undo', async () => { try{ const r = need(await sb.rpc('site_undo', {p_page: S.page})); S.web[S.page] = Array.isArray(r) ? r[0] : r; delete S.draft[S.page]; toast('Put back'); render(); }catch(e){ toast(e.message); } }); },
-
-  tab(b){ S.tab = b.dataset.tab; S.person = null; if(S.tab === 'crm') S.crm = 'contacts'; mark(); window.scrollTo(0, 0); render(); },
+  tab(b){ S.tab = b.dataset.tab; S.person = null; S.view = null; if(S.tab === 'crm') S.crm = 'contacts'; mark(); window.scrollTo(0, 0); render(); },
   tab2(b){ ACT.tab({dataset:{tab:b.dataset.id}}); },
-  crmto(b){ S.tab = 'crm'; S.person = null; S.crm = b.dataset.crm; mark(); window.scrollTo(0, 0); render(); },
+  crmto(b){ S.tab = 'crm'; S.person = null; S.view = null; S.crm = b.dataset.crm; mark(); window.scrollTo(0, 0); render(); },
   crmto2(b){ ACT.crmto({dataset:{crm:b.dataset.id}}); },
-  back(){ if(history.state && history.state.person) history.back(); else { S.person = null; render(); } },
+  back(){ if(history.state) history.back(); else { S.person = null; S.view = null; S.tab = {inq:'today', edit:'web', control:'today', help:'today'}[S.tab] || S.tab; render(); } },
   editperson(){ contactSheet(S.person); },
   notefocus(){ $('#pnote').focus(); $('#pnote').scrollIntoView({block:'center'}); },
   af(b){ S.af = b.dataset.k; tabToday(); },
-  setlevel(b){ tagTap(b, true); }, setcamp(b){ tagTap(b, false); },
+  setlevel(b){ setLevel(b.dataset.k); },
+  hadd(){ houseSheet(S.contacts.find(c => c.id === S.person)); },
+  async hdel(b){ b.disabled = true; const x = await sb.from('card_contacts').update({household:null}).eq('id', b.dataset.id); if(x.error){ b.disabled = false; return toast(x.error.message); } const k = S.contacts.find(c => c.id === b.dataset.id); if(k) k.household = null; toast('Removed from the household. They’re still in your contacts.'); render(); },
   setfu(b){ savePerson(S.contacts.find(c => c.id === S.person), {follow_up_on: b.dataset.d || null}, b.dataset.d ? 'Follow-up saved' : 'Follow-up cleared'); },
   adddate(){ dateSheet(); },
   deldate(b){ twoTap(b, 'Sure?', async () => { const r = await sb.from('port_events').delete().eq('id', b.dataset.id); if(r.error) return toast(r.error.message); S.dates = S.dates.filter(e => e.id !== b.dataset.id); toast('Date deleted'); render(); }); },
   btsync2(b){ b.disabled = true; b.textContent = 'Syncing…'; btSync(true); },
-  crm(b){ S.crm = b.dataset.crm; tabCrm(); },
+  crm(b){ S.crm = b.dataset.crm; mark(); tabCrm(); },
   stage(b){ S.stage = b.dataset.stage; tabContacts(); },
   days(b){ S.days = +b.dataset.days; tabInsights(); },
-  open(b, e){ if(e.target.closest('a')) return; S.tab = 'crm'; S.person = b.dataset.id; mark(); window.scrollTo(0, 0); render(); },
+  open(b, e){ if(e.target.closest('a')) return; S.tab = 'crm'; S.person = b.dataset.id; S.view = null; S.ask = null; mark(); window.scrollTo(0, 0); render(); },
   addcontact(){ contactSheet(null); },
   async formlink(b){ try{ await navigator.clipboard.writeText(formUrl(b.dataset.k)); toast('Link copied'); }catch{ toast('Copy failed. Open the form and copy its address.'); } },
   formdone(b){ formSave(b, x => formSet(x, {status:'done'}), 'Done'); },
   formapply(b){ formSave(b, async x => {
-    const p = {full_name:x.name}; if(x.email) p.email = x.email; if(x.phone) p.phone = x.phone;
-    need(await sb.from('card_contacts').update(p).eq('id', x.contact_id));
+    const p = {full_name:x.name}; if(x.email) p.email = x.email; if(x.phone) p.phone = x.phone; Object.assign(p, bdayOf(x));
+    const c = S.contacts.find(k => k.id === x.contact_id); if(c){ const t = vetTags(x, c.tags || []); if(t.length > (c.tags || []).length) p.tags = t; }
+    need(await sb.from('card_contacts').update(p).eq('id', x.contact_id)); await addHouse(x.contact_id, x.data || {});
     if(Object.keys(x.data || {}).length) need(await sb.from('card_notes').insert({contact_id:x.contact_id, owner_id:S.user.id, body:formNote(x)}));
-    await formSet(x, {status:'done'});
+    await homeStart(x.contact_id); await formSet(x, {status:'done'});
   }, 'Contact updated'); },
   formadd(b){ formSave(b, async x => {
-    const c = need(await sb.from('card_contacts').insert({owner_id:S.user.id, card_id:x.card_id, full_name:x.name, email:x.email, phone:x.phone, source:'manual'}).select().single());
+    const c = need(await sb.from('card_contacts').insert({owner_id:S.user.id, card_id:x.card_id, full_name:x.name, email:x.email, phone:x.phone, source:'manual', tags:vetTags(x, []), ...bdayOf(x)}).select().single()); await formSet(x, {contact_id:c.id}); await addHouse(c.id, x.data || {});
     need(await sb.from('card_notes').insert({contact_id:c.id, owner_id:S.user.id, body:formNote(x)}));
-    await formSet(x, {contact_id:c.id, status:'done'});
+    await homeStart(c.id); await formSet(x, {contact_id:c.id, status:'done'});
   }, 'Contact added'); },
   btsync(){ btSync(true); },
-  async fdone(b){ const r = await sb.from('card_contacts').update({follow_up_on:null}).eq('id', b.dataset.id); if(r.error) return toast(r.error.message); const c = S.contacts.find(x => x.id === b.dataset.id); if(c) c.follow_up_on = null; toast('Done'); badge(); if(S.tab === 'today') tabToday(); else if(S.tab === 'cal') tabCal(); else tabFollow(); },
+  async fdone(b){ const r = await sb.from('card_contacts').update({follow_up_on:null}).eq('id', b.dataset.id); if(r.error) return toast(r.error.message); const c = S.contacts.find(x => x.id === b.dataset.id); if(c) c.follow_up_on = null; toast('Done'); badge(); if(S.tab === 'today') tabToday(); else if(S.tab === 'cal') tabCal(); else tabCalls(); },
   chpw(){ const box = passwordBox('Change password', () => { closeSheet(); toast('Password changed'); }, true); openSheet(box.html); box.wire(); },
   out(){ signOutLocal(); },
   outall(b){ twoTap(b, 'Tap again: signs out every device', () => sb.auth.signOut({scope:'global'}).then(() => { S.user = null; authScreen(); })); }
 };
+Object.assign(ACT, CRMACT, HELPACT);
 app.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if(b && ACT[b.dataset.act]) ACT[b.dataset.act](b, e); });
 app.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.matches('.crow')) ACT.open(e.target, e); });
 
